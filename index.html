@@ -571,7 +571,7 @@ async function api(islem, veri){
 async function genelBilgi(){
   if(DEMO){
     const simdi = Date.now();
-    return { muhurTarihi:new Date(simdi+18*864e5).toISOString(), acilisTarihi:addM(new Date(simdi+18*864e5),12).toISOString(), sayi:demoDB.sayi, kelimeler:demoDB.kelimeler, acik:false };
+    return { muhurTarihi:new Date(simdi+18*864e5).toISOString(), acilisTarihi:addM(new Date(simdi+18*864e5),12).toISOString(), sayi:demoDB.sayi, kelimeler:demoDB.kelimeler, acik:false, digerSecenegi:true };
   }
   const r = await fetch(C.API_URL); const j = await r.json(); if(!j.ok) throw new Error(j.hata); return j;
 }
@@ -673,6 +673,7 @@ function formuDoldur(g){
   const gorunum = g ? g.gorunum : 'ad';
   document.querySelector(`input[name=gorunum][value=${gorunum}]`).checked = true;
   $('gad').value = g ? (g.gorunenAd || '') : (ben && ben.kullanici.ad || '');
+  if(g && g.bolum && ![...$('bolum').options].some(o => o.value === g.bolum)) $('bolum').appendChild(new Option(g.bolum, g.bolum));
   $('bolum').value = g ? (g.bolum || '') : ''; $('sinif').value = g ? (g.sinif || '') : '';
   $('mektup').value = g ? (g.mektup || '') : ''; $('lc').textContent = $('mektup').value.length + ' / 10000';
   $('sarki').value = g ? (g.sarki || '') : ''; $('kelime').value = g ? (g.kelime || '') : '';
@@ -826,6 +827,7 @@ async function basla(){
     muhur = new Date(j.muhurTarihi); acilis = new Date(j.acilisTarihi); tarihleriYaz(); lastS = -2; sayac();
     $('letters').textContent = j.sayi + ' kişi';
     kelimeler(j.kelimeler || []);
+    if(j.digerSecenegi === false) [...$('bolum').options].forEach(o => { if(o.value === 'Diğer') o.remove() });
     if(j.acik){ galeri(j.girdiler || []); $('heroCta').textContent = 'KAPSÜLÜ GÖR'; $('heroCta').href = '#acilis'; $('introT').textContent = 'Senin gönderin'; $('introP').textContent = 'Giriş yaparak kapsüle ne bıraktığını görebilirsin.' }
   }catch(e){ $('letters').textContent = '—'; git('giris'); return hataYaz('Kapsüle bağlanılamadı. Sayfayı yenile.') }
   if(DEMO){

@@ -108,6 +108,8 @@ dl.bilgi dt{color:var(--mute)}dl.bilgi dd{margin:0;overflow-wrap:anywhere}
         <div><label for="acilis">Açılış (kapsülün açılacağı ve maillerin başlayacağı an)</label><input type="datetime-local" id="acilis"></div>
         <div class="tam"><label for="adminler">Yönetici (kilitli)</label><input id="adminler" readonly>
           <p class="not">Panel yalnızca kapsül hesabına (<span id="sahip"></span>) açıktır; başka yönetici eklenemez. Başka bir hesap girmeyi denerse engellenir ve sana e-posta gelir.</p></div>
+        <div class="tam"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" id="diger" style="width:18px;height:18px;min-height:0;margin:0;padding:0;flex:none"> Bölüm listesinde “Diğer” seçeneği görünsün</label>
+          <p class="not">Kapatırsan sitede bölüm seçerken “Diğer” çıkmaz. Daha önce “Diğer” seçenlerin kaydı değişmez.</p></div>
       </div>
       <div class="satir"><button class="btn" id="kaydet">Ayarları kaydet</button></div>
       <p class="mesaj" id="ayarMesaj"></p>
@@ -183,7 +185,7 @@ async function api(islem, v){
     if(islem === 'yonetimDosya') return { url: 'https://drive.google.com/' };
     if(islem === 'yonetimGizle'){ const g = demo.girdiler.find(x => x.id === v.id); g.durum = v.gizli ? 'gizli' : 'aktif'; return { durum: g.durum } }
     if(islem === 'yonetimSil'){ if(!v.neden) throw new Error('Silme nedenini yaz (kayıt için gerekli).'); demo.girdiler = demo.girdiler.filter(x => x.id !== v.id); return { silindi: true } }
-    if(islem === 'yonetimAyar'){ Object.assign(demo.ayarlar, { muhurTarihi: v.muhurTarihi, acilisTarihi: v.acilisTarihi, adminler: v.adminler.split(/[\s,;]+/).filter(Boolean) }); return JSON.parse(JSON.stringify(demo)) }
+    if(islem === 'yonetimAyar'){ Object.assign(demo.ayarlar, { muhurTarihi: v.muhurTarihi, acilisTarihi: v.acilisTarihi, adminler: v.adminler.split(/[\s,;]+/).filter(Boolean), digerSecenegi: v.digerSecenegi }); return JSON.parse(JSON.stringify(demo)) }
     if(islem === 'yonetimAc'){ if(v.onay !== 'KAPSULU AC') throw new Error('Onay metni hatalı.'); const n = new Date().toISOString(); demo.ayarlar.muhurTarihi = n; demo.ayarlar.acilisTarihi = n; demo.ayarlar.paylasildi = true; return JSON.parse(JSON.stringify(demo)) }
     if(islem === 'yonetimMail') return { gonderilen: 0, kalan: 0, kota: 100 };
     if(islem === 'yonetimKayit') return { kayitlar: [{ zaman:'28.11.2026 09:41', kim:'ali.veli@gmail.com', islem:'guncelledi', hedef:'a1b2c3d4', not:'1 dosya' }, { zaman:'27.11.2026 14:02', kim:'ali.veli@gmail.com', islem:'gonderdi', hedef:'a1b2c3d4', not:'1 dosya' }] };
@@ -226,7 +228,7 @@ function ciz(){
     .forEach(([t, n]) => { const d = el('div','sayi'); d.append(el('b',null,n), el('span',null,t)); S.append(d) });
   dagilim('dagBolum', G.map(x => x.bolum || 'Belirtilmemiş')); dagilim('dagSinif', G.map(x => x.sinif || 'Belirtilmemiş'));
   $('muhur').value = yerel(a.muhurTarihi); $('acilis').value = yerel(a.acilisTarihi);
-  $('adminler').value = a.adminler.join(', '); $('sahip').textContent = a.sahip;
+  $('adminler').value = a.adminler.join(', '); $('sahip').textContent = a.sahip; $('diger').checked = a.digerSecenegi !== false;
   $('acilisDurum').textContent = now < acilis
     ? 'Kapsül ' + fmt(a.acilisTarihi) + ' tarihinde kendiliğinden açılacak; mailler saatte bir otomatik gönderilir. Bugünkü mail kotası: ' + veri.kota + '.'
     : 'Kapsül açıldı. Bekleyen mailler saatte bir otomatik gönderilir (günde en fazla 100). Bugünkü kalan kota: ' + veri.kota + '.';
@@ -312,7 +314,7 @@ $('kaydet').onclick = async () => {
   const m = $('muhur').value, a = $('acilis').value;
   if(!m || !a) return mesaj('ayarMesaj', 'İki tarihi de doldur.', 'h');
   if(new Date(a) <= new Date(m)) return mesaj('ayarMesaj', 'Açılış, mühürlenmeden sonra olmalı.', 'h');
-  try{ veri = await api('yonetimAyar', { muhurTarihi: new Date(m).toISOString(), acilisTarihi: new Date(a).toISOString(), adminler: $('adminler').value }); ciz(); mesaj('ayarMesaj', 'Kaydedildi.', 'i') }
+  try{ veri = await api('yonetimAyar', { muhurTarihi: new Date(m).toISOString(), acilisTarihi: new Date(a).toISOString(), adminler: $('adminler').value, digerSecenegi: $('diger').checked }); ciz(); mesaj('ayarMesaj', 'Kaydedildi.', 'i') }
   catch(e){ mesaj('ayarMesaj', e.message, 'h') }
 };
 $('acBtn').onclick = () => { $('acOnay').hidden = false; $('acYazi').value = ''; $('acYazi').focus() };
