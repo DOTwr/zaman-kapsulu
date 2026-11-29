@@ -6,6 +6,6 @@ window.KAPSUL = {
 
   FAKULTE: 'İletişim Fakültesi',
   ILETISIM: 'bozokzamankapsulu@gmail.com',
-  BOLUMLER: ['Gazetecilik', 'Halkla İlişkiler ve Tanıtım', 'Radyo, Televizyon ve Sinema', 'Yeni Medya ve İletişim', 'Diğer'],
+  BOLUMLER: ['Gazetecilik', 'Halkla İlişkiler ve Reklamcılık', 'Radyo, Televizyon ve Sinema', 'Yeni Medya ve İletişim', 'Diğer'],
   SINIFLAR: ['Hazırlık', '1. sınıf', '2. sınıf', '3. sınıf', '4. sınıf', 'Yüksek lisans / Doktora', 'Mezun', 'Akademik / idari personel']
 };
