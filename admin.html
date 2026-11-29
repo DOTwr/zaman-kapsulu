@@ -87,7 +87,7 @@ dl.bilgi dt{color:var(--mute)}dl.bilgi dd{margin:0;overflow-wrap:anywhere}
 
   <section class="giris card" id="girisAlan">
     <h2>Yönetici girişi</h2>
-    <p>Sadece admin listesindeki Google hesapları girebilir. Panelde yapılan her işlem kayda geçer.</p>
+    <p>Sadece kapsül hesabı girebilir. Her giriş ve önemli işlem kayda geçer, kapsül hesabına e-postayla bildirilir.</p>
     <div id="gbtn" style="display:flex;justify-content:center;min-height:44px;margin:18px 0"></div>
     <button class="btn" id="demoGiris" hidden>Önizleme girişi</button>
     <p class="mesaj h" id="girisMesaj"></p>
@@ -105,8 +105,8 @@ dl.bilgi dt{color:var(--mute)}dl.bilgi dd{margin:0;overflow-wrap:anywhere}
       <div class="form3">
         <div><label for="muhur">Mühürlenme (gönderimlerin kapanacağı an)</label><input type="datetime-local" id="muhur"></div>
         <div><label for="acilis">Açılış (kapsülün açılacağı ve maillerin başlayacağı an)</label><input type="datetime-local" id="acilis"></div>
-        <div class="tam"><label for="adminler">Adminler (Gmail adresleri, virgülle ayır)</label><textarea id="adminler"></textarea>
-          <p class="not">Kapsül hesabı (<span id="sahip"></span>) her zaman admindir. Adminler tüm gönderileri ve anonimlerin kimliğini görebilir.</p></div>
+        <div class="tam"><label for="adminler">Yönetici (kilitli)</label><input id="adminler" readonly>
+          <p class="not">Panel yalnızca kapsül hesabına (<span id="sahip"></span>) açıktır; başka yönetici eklenemez. Başka bir hesap girmeyi denerse engellenir ve sana e-posta gelir.</p></div>
       </div>
       <div class="satir"><button class="btn" id="kaydet">Ayarları kaydet</button></div>
       <p class="mesaj" id="ayarMesaj"></p>
