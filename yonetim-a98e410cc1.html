@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapsül Yönetimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cinzel:wght@500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+[hidden]{display:none!important}
+/* VOICE: kontrol odası; sakin, net, her işlem kayıt altında
+   IDEA: kapsülün bakım paneli; çelik plakalar, sinyal lambaları
+   PICTURE: üstte durum lambaları ve sayılar, altında gönderi listesi
+   COLOUR+TYPE: site ile aynı siyah/çelik; Jost metin, Courier mektup içerikleri
+   LAYOUT: tek sütun, kartlar; geniş ekranda iki sütunlu istatistik */
+:root{color-scheme:dark;--bg:#07080a;--bg2:#0d0f12;--panel:#121519;--ink:#eceef0;--mute:#8b9198;--line:#23272c;--steel:#b9bfc5;--red:#ff3347;--bordo:#8a2433}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+header{border-bottom:1px solid var(--line);background:var(--bg2)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-block:14px}
+h1{font:600 17px Cinzel,serif;letter-spacing:.14em;margin:0}
+h2{font:600 15px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;color:var(--steel)}
+.who{display:flex;gap:12px;align-items:center;color:var(--mute);font-size:14px;flex-wrap:wrap}
+a{color:var(--steel)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid #0b0c0d;border-radius:6px;min-height:42px;padding:0 18px;font:600 12px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0c0d0e;
+ background:linear-gradient(#f1f3f4,#c2c7cc 46%,#9ba2a8 54%,#d1d5d9);box-shadow:inset 0 1px 0 #fff,0 2px 0 #050506}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff}
+.btn.koyu{color:var(--ink);background:linear-gradient(#2a2e32,#16191c);box-shadow:inset 0 1px 0 #ffffff1f,0 2px 0 #000}
+.btn.kirmizi{color:#fff;background:linear-gradient(#b0293c,#7a1424);border-color:#3a0a12;box-shadow:inset 0 1px 0 #ffffff40,0 2px 0 #000}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+main.wrap{padding-top:24px;padding-bottom:60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.lamba{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.lamba::before{content:"";width:10px;height:10px;border-radius:50%;background:#2a0a0f;box-shadow:inset 0 1px 2px #000}
+.lamba.on{color:var(--ink)}.lamba.on::before{background:var(--red);box-shadow:0 0 8px var(--red)}
+.lambalar{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:16px}
+.sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.sayi{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg2)}
+.sayi b{display:block;font:300 34px/1 Jost,sans-serif;font-variant-numeric:tabular-nums}
+.sayi span{font-size:12px;color:var(--mute);letter-spacing:.08em}
+.dag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:13px;margin:5px 0}
+.bar i{display:block;height:8px;background:var(--steel);border-radius:4px}
+.bar em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+input,select,textarea{width:100%;background:#0a0c0e;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:42px;font-size:15px}
+textarea{min-height:70px;resize:vertical}
+.form3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form3 .tam{grid-column:1/-1}
+.satir{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.not{font-size:13px;color:var(--mute)}
+.mesaj{font-size:14px;min-height:1.2em;margin-top:10px}.mesaj.h{color:#ff6b7a}.mesaj.i{color:#8fe3a8}
+.filtre{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.liste{display:grid;gap:8px}
+.g{border:1px solid var(--line);border-radius:8px;background:var(--bg2)}
+.g>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:12px 14px;cursor:pointer;min-height:56px}
+.g>button:focus-visible{outline:2px solid var(--steel)}
+.g .ad{font-weight:600}.g .gercek{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.etiket{display:inline-block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:2px 6px;margin:2px 4px 2px 0;color:var(--mute);white-space:nowrap}
+.etiket.k{border-color:#7a1424;color:#ff8a96}.etiket.y{border-color:#3d5a45;color:#8fe3a8}
+.detay{border-top:1px solid var(--line);padding:16px;display:none}
+.g.acik .detay{display:block}
+.mektup{font:15px/1.65 'Courier Prime',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#ebe4d3;color:#1f1c17;padding:16px;border-radius:2px;max-height:420px;overflow:auto}
+dl.bilgi{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:14px;margin:14px 0}
+dl.bilgi dt{color:var(--mute)}dl.bilgi dd{margin:0;overflow-wrap:anywhere}
+.dosya{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.onaykutu{border:1px solid #7a1424;border-radius:8px;padding:12px;margin-top:12px;background:#1a0b0e}
+.kayitlar{font-size:13px;max-height:420px;overflow:auto}
+.kayitlar div{display:grid;grid-template-columns:9.5em minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.6fr);gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.kayitlar span{overflow-wrap:anywhere}
+.giris{max-width:460px;margin:60px auto;text-align:center}
+.giris p{color:var(--mute)}
+.demo{background:var(--bordo);color:#fff;font-size:13px;padding:8px 12px;border-radius:6px;margin-bottom:16px}
+@media(max-width:760px){.dag,.form3,.filtre{grid-template-columns:minmax(0,1fr)}.g>button{grid-template-columns:minmax(0,1fr) auto}.g .gercek,.g .tarih{display:none}.kayitlar div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>KAPSÜL YÖNETİMİ</h1><div class="who" id="who" hidden><span id="whoName"></span><a href="index.html">Siteye dön</a><button class="btn koyu" id="cikis">Çıkış</button></div></div></header>
+
+<main class="wrap">
+  <div class="demo" id="demoBar" hidden>Önizleme modu: örnek verilerle çalışır, hiçbir şey kaydedilmez.</div>
+
+  <section class="giris card" id="girisAlan">
+    <h2>Yönetici girişi</h2>
+    <p>Sadece kapsül hesabı girebilir. Her giriş ve önemli işlem kayda geçer, kapsül hesabına e-postayla bildirilir.</p>
+    <div id="gbtn" style="display:flex;justify-content:center;min-height:44px;margin:18px 0"></div>
+    <button class="btn" id="demoGiris" hidden>Önizleme girişi</button>
+    <p class="mesaj h" id="girisMesaj"></p>
+  </section>
+
+  <div id="panel" hidden>
+    <section class="card">
+      <div class="lambalar" id="lambalar"></div>
+      <div class="sayilar" id="sayilar"></div>
+      <div class="dag"><div><h2 style="margin-top:18px">Bölümler</h2><div id="dagBolum"></div></div><div><h2 style="margin-top:18px">Sınıflar</h2><div id="dagSinif"></div></div></div>
+    </section>
+
+    <section class="card">
+      <h2>Kapsül ayarları</h2>
+      <div class="form3">
+        <div><label for="muhur">Mühürlenme (gönderimlerin kapanacağı an)</label><input type="datetime-local" id="muhur"></div>
+        <div><label for="acilis">Açılış (kapsülün açılacağı ve maillerin başlayacağı an)</label><input type="datetime-local" id="acilis"></div>
+        <div class="tam"><label for="adminler">Yönetici (kilitli)</label><input id="adminler" readonly>
+          <p class="not">Panel yalnızca kapsül hesabına (<span id="sahip"></span>) açıktır; başka yönetici eklenemez. Başka bir hesap girmeyi denerse engellenir ve sana e-posta gelir.</p></div>
+        <div class="tam"><label style="display:flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" id="diger" style="width:18px;height:18px;min-height:0;margin:0;padding:0;flex:none"> Bölüm listesinde “Diğer” seçeneği görünsün</label>
+          <p class="not">Kapatırsan sitede bölüm seçerken “Diğer” çıkmaz. Daha önce “Diğer” seçenlerin kaydı değişmez.</p></div>
+      </div>
+      <div class="satir"><button class="btn" id="kaydet">Ayarları kaydet</button></div>
+      <p class="mesaj" id="ayarMesaj"></p>
+    </section>
+
+    <section class="card">
+      <h2>Açılış ve mailler</h2>
+      <p class="not" id="acilisDurum"></p>
+      <div class="satir">
+        <button class="btn koyu" id="mailBtn">Açılış maillerini şimdi gönder</button>
+        <button class="btn kirmizi" id="acBtn">Kapsülü şimdi aç</button>
+      </div>
+      <div class="onaykutu" id="acOnay" hidden>
+        <p style="margin:0 0 8px">Kapsül hemen açılır: gönderimler kapanır, herkese açık gönderiler sitede yayınlanır ve dosyaları linke sahip herkese açılır. <b>Geri alınamaz.</b> Onaylamak için <b>KAPSULU AC</b> yaz.</p>
+        <input id="acYazi" autocomplete="off"><div class="satir"><button class="btn koyu" id="acVazgec">Vazgeç</button><button class="btn kirmizi" id="acEvet">Aç</button></div>
+      </div>
+      <p class="mesaj" id="acMesaj"></p>
+    </section>
+
+    <section class="card">
+      <h2>Gönderiler</h2>
+      <div class="filtre">
+        <input id="ara" placeholder="Ad, e-posta, mektup içinde ara" aria-label="Ara">
+        <select id="fDurum" aria-label="Durum"><option value="">Tüm durumlar</option><option value="aktif">Aktif</option><option value="gizli">Gizli</option></select>
+        <select id="fGor" aria-label="Görünürlük"><option value="">Herkes + özel</option><option value="herkes">Herkese açık</option><option value="ozel">Sadece sahibi</option></select>
+        <select id="fKim" aria-label="Görünüm"><option value="">Tüm görünümler</option><option value="ad">Adıyla</option><option value="takma">Takma ad</option><option value="anonim">Anonim</option></select>
+      </div>
+      <p class="not" id="listeSayi"></p>
+      <div class="liste" id="liste"></div>
+    </section>
+
+    <section class="card">
+      <h2>İşlem kayıtları</h2>
+      <p class="not">Kim neyi ne zaman yaptı: gönderimler, silmeler, gizlemeler, dosya açmalar, ayar değişiklikleri.</p>
+      <div class="satir" style="margin-top:0"><button class="btn koyu" id="kayitBtn">Kayıtları getir</button></div>
+      <div class="kayitlar" id="kayitlar"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const C = window.KAPSUL || {};
+const DEMO = !C.API_URL || !C.CLIENT_ID;
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e };
+const yerel = iso => { const d = new Date(iso); return new Date(d - d.getTimezoneOffset()*6e4).toISOString().slice(0,16) };
+const fmt = iso => new Date(iso).toLocaleString('tr-TR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+let token = null, veri = null, acikId = null;
+
+/* ───── önizleme verisi ───── */
+const demo = (() => {
+  const m = new Date(Date.now() + 18*864e5), a = new Date(m); a.setFullYear(a.getFullYear() + 1);
+  const g = (id, email, googleAd, gorunum, gorunenAd, bolum, sinif, gorunurluk, mektup, sarki, kelime, dosyalar, durum) =>
+    ({ id, email, googleAd, gorunum, gorunenAd, bolum, sinif, gorunurluk, mektup, sarki, kelime, dosyalar: dosyalar || [], durum: durum || 'aktif', mailIzni: true, olusturma: '27.11.2026 14:02', guncelleme: '28.11.2026 09:41', mailGonderildi: '' });
+  return {
+    ayarlar: { muhurTarihi: m.toISOString(), acilisTarihi: a.toISOString(), adminler: ['bozokzamankapsulu@gmail.com','arkadas@gmail.com'], sahip: 'bozokzamankapsulu@gmail.com', paylasildi: false },
+    kota: 100,
+    girdiler: [
+      g('a1b2c3d4','ali.veli@gmail.com','Ali Veli','ad','Ali V.','Yeni Medya ve İletişim','2. sınıf','herkes','Sevgili ben,\nBu dönem ilk kez bir kamera aldım. Umarım hâlâ çekiyorsundur.','Duman – Bu Akşam','umutlu',[{id:'f1',ad:'ilk-kare.jpg',tur:'jpg',boyut:842113}]),
+      g('e5f6a7b8','ayse.k@gmail.com','Ayşe Kaya','anonim','Anonim','Gazetecilik','3. sınıf','ozel','Kimse okumayacak ama: korkuyorum ve bu normal.','','huzurlu'),
+      g('c9d0e1f2','mert.demir@gmail.com','Mert Demir','takma','Gece Kuşu','Radyo, Televizyon ve Sinema','4. sınıf','herkes','Mezun olurken bunu okuyacağım. Kısa film bitti mi?','Mor ve Ötesi – Bir Derdim Var','mezun',[{id:'f2',ad:'senaryo-taslak.pdf',tur:'pdf',boyut:2311202}]),
+      g('a3b4c5d6','zeynep.y@gmail.com','Zeynep Yıldız','ad','Zeynep Yıldız','Halkla İlişkiler ve Tanıtım','1. sınıf','herkes','Yozgat çok soğuk ama insanlar sıcak.','','özgür',[], 'gizli'),
+      g('f7a8b9c0','emre.t@gmail.com','Emre Tunç','anonim','Anonim','','','herkes','Bu dönem en çok kantindeki çayı özleyeceğim.','Sezen Aksu – Gidiyorum','minnettar')
+    ]
+  };
+})();
+
+async function api(islem, v){
+  if(DEMO){
+    await new Promise(r => setTimeout(r, 250));
+    if(islem === 'yonetim') return JSON.parse(JSON.stringify(demo));
+    if(islem === 'yonetimDosya') return { url: 'https://drive.google.com/' };
+    if(islem === 'yonetimGizle'){ const g = demo.girdiler.find(x => x.id === v.id); g.durum = v.gizli ? 'gizli' : 'aktif'; return { durum: g.durum } }
+    if(islem === 'yonetimSil'){ if(!v.neden) throw new Error('Silme nedenini yaz (kayıt için gerekli).'); demo.girdiler = demo.girdiler.filter(x => x.id !== v.id); return { silindi: true } }
+    if(islem === 'yonetimAyar'){ Object.assign(demo.ayarlar, { muhurTarihi: v.muhurTarihi, acilisTarihi: v.acilisTarihi, adminler: v.adminler.split(/[\s,;]+/).filter(Boolean), digerSecenegi: v.digerSecenegi }); return JSON.parse(JSON.stringify(demo)) }
+    if(islem === 'yonetimAc'){ if(v.onay !== 'KAPSULU AC') throw new Error('Onay metni hatalı.'); const n = new Date().toISOString(); demo.ayarlar.muhurTarihi = n; demo.ayarlar.acilisTarihi = n; demo.ayarlar.paylasildi = true; return JSON.parse(JSON.stringify(demo)) }
+    if(islem === 'yonetimMail') return { gonderilen: 0, kalan: 0, kota: 100 };
+    if(islem === 'yonetimKayit') return { kayitlar: [{ zaman:'28.11.2026 09:41', kim:'ali.veli@gmail.com', islem:'guncelledi', hedef:'a1b2c3d4', not:'1 dosya' }, { zaman:'27.11.2026 14:02', kim:'ali.veli@gmail.com', islem:'gonderdi', hedef:'a1b2c3d4', not:'1 dosya' }] };
+  }
+  // Yoğunlukta ya da bağlantı koptuğunda 60 sn boyunca sessizce yeniden dener
+  const bas = Date.now(); let n = 0, j = null;
+  for(;;){
+    j = null;
+    try{
+      const ctrl = new AbortController(), zt = setTimeout(() => ctrl.abort(), 60000);
+      const r = await fetch(C.API_URL, { method:'POST', body: JSON.stringify({ islem, token, veri: v || {} }), signal: ctrl.signal, cache: 'no-store' });
+      const t = await r.text(); clearTimeout(zt); try{ j = JSON.parse(t) }catch(e){ j = null }
+    }catch(e){ j = null }
+    if(j && (j.ok || !j.tekrar)) break;
+    if(Date.now() - bas > 60000) throw new Error(j ? 'Sistem şu an çok yoğun, biraz sonra tekrar dene.' : 'Bağlantı kurulamadı, internetini kontrol et.');
+    n++; await new Promise(r => setTimeout(r, Math.min(8000, 600 * Math.pow(1.6, n)) * (0.6 + Math.random() * 0.8)));
+  }
+  if(!j.ok){ if(j.oturum) cikis('Oturumun sona erdi, tekrar giriş yap.'); throw new Error(j.hata || 'Bir hata oldu.') }
+  return j;
+}
+const mesaj = (id, t, tur) => { const m = $(id); m.textContent = t || ''; m.className = 'mesaj' + (tur ? ' ' + tur : '') };
+
+/* ───── giriş ───── */
+async function girisYapildi(t){
+  token = t; try{ sessionStorage.setItem('zk-t', t) }catch(e){}
+  mesaj('girisMesaj', 'Kontrol ediliyor…');
+  try{
+    veri = await api('yonetim');
+    $('girisAlan').hidden = true; $('panel').hidden = false; $('who').hidden = false;
+    try{ const p = JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))))); $('whoName').textContent = p.email } catch(e){ $('whoName').textContent = DEMO ? 'önizleme' : '' }
+    ciz();
+  }catch(e){ mesaj('girisMesaj', e.message, 'h') }
+}
+function cikis(m){
+  token = null; veri = null; try{ sessionStorage.removeItem('zk-t') }catch(e){}
+  $('panel').hidden = true; $('who').hidden = true; $('girisAlan').hidden = false; mesaj('girisMesaj', typeof m === 'string' ? m : '', 'h');
+  if(!DEMO && window.google && google.accounts) google.accounts.id.disableAutoSelect();
+}
+$('cikis').onclick = () => cikis();
+
+/* ───── çizim ───── */
+function ciz(){
+  const a = veri.ayarlar, now = new Date(), muhur = new Date(a.muhurTarihi), acilis = new Date(a.acilisTarihi), G = veri.girdiler;
+  const lamba = (t, on) => { const s = el('span','lamba' + (on ? ' on' : ''), t); return s };
+  const L = $('lambalar'); L.textContent = '';
+  L.append(lamba('Gönderim açık', now < muhur), lamba('Mühürlendi', now >= muhur && now < acilis), lamba('Açıldı', now >= acilis), lamba('Dosyalar paylaşıldı', a.paylasildi));
+  const S = $('sayilar'); S.textContent = '';
+  [['Toplam gönderi', G.length], ['Herkese açık', G.filter(x => x.gorunurluk === 'herkes').length], ['Anonim', G.filter(x => x.gorunum === 'anonim').length],
+   ['Dosyalı', G.filter(x => x.dosyalar.length).length], ['Mail izni', G.filter(x => x.mailIzni).length], ['Gizlenen', G.filter(x => x.durum === 'gizli').length],
+   ['Mail gönderildi', G.filter(x => x.mailGonderildi && !String(x.mailGonderildi).startsWith('HATA')).length], ['Mail hatası', G.filter(x => String(x.mailGonderildi || '').startsWith('HATA')).length]]
+    .forEach(([t, n]) => { const d = el('div','sayi'); d.append(el('b',null,n), el('span',null,t)); S.append(d) });
+  dagilim('dagBolum', G.map(x => x.bolum || 'Belirtilmemiş')); dagilim('dagSinif', G.map(x => x.sinif || 'Belirtilmemiş'));
+  $('muhur').value = yerel(a.muhurTarihi); $('acilis').value = yerel(a.acilisTarihi);
+  $('adminler').value = a.adminler.join(', '); $('sahip').textContent = a.sahip; $('diger').checked = a.digerSecenegi !== false;
+  $('acilisDurum').textContent = now < acilis
+    ? 'Kapsül ' + fmt(a.acilisTarihi) + ' tarihinde kendiliğinden açılacak; mailler saatte bir otomatik gönderilir. Bugünkü mail kotası: ' + veri.kota + '.'
+    : 'Kapsül açıldı. Bekleyen mailler saatte bir otomatik gönderilir (günde en fazla 100). Bugünkü kalan kota: ' + veri.kota + '.';
+  $('mailBtn').disabled = now < acilis; $('acBtn').disabled = now >= acilis;
+  liste();
+}
+function dagilim(id, arr){
+  const say = {}; arr.forEach(x => say[x] = (say[x] || 0) + 1);
+  const max = Math.max(1, ...Object.values(say)); const box = $(id); box.textContent = '';
+  if(!arr.length){ box.append(el('p','not','Henüz gönderi yok.')); return }
+  Object.entries(say).sort((a,b) => b[1] - a[1]).forEach(([k, n]) => {
+    const r = el('div','bar'); const i = el('i'); i.style.width = (100*n/max) + '%'; const w = el('div'); w.append(i);
+    r.append(el('span',null,k), w, el('em',null,n)); box.append(r);
+  });
+}
+function liste(){
+  const q = $('ara').value.trim().toLocaleLowerCase('tr-TR'), fd = $('fDurum').value, fg = $('fGor').value, fk = $('fKim').value;
+  const G = veri.girdiler.filter(x => (!fd || x.durum === fd) && (!fg || x.gorunurluk === fg) && (!fk || x.gorunum === fk) &&
+    (!q || [x.gorunenAd, x.googleAd, x.email, x.mektup, x.sarki, x.kelime, x.bolum, x.id].join(' ').toLocaleLowerCase('tr-TR').includes(q)));
+  $('listeSayi').textContent = G.length + ' / ' + veri.girdiler.length + ' gönderi gösteriliyor';
+  const box = $('liste'); box.textContent = '';
+  G.forEach(x => {
+    const g = el('article','g' + (x.id === acikId ? ' acik' : ''));
+    const b = el('button'); b.type = 'button'; b.setAttribute('aria-expanded', x.id === acikId);
+    const c1 = el('div'); c1.append(el('div','ad',x.gorunenAd), el('div','gercek',x.googleAd));
+    const c2 = el('div','gercek',x.email);
+    const c3 = el('div','gercek tarih',x.olusturma);
+    const c4 = el('div');
+    if(x.gorunum === 'anonim') c4.append(el('span','etiket','anonim'));
+    c4.append(el('span','etiket' + (x.gorunurluk === 'herkes' ? ' y' : ''), x.gorunurluk === 'herkes' ? 'herkese açık' : 'özel'));
+    if(x.durum === 'gizli') c4.append(el('span','etiket k','gizli'));
+    if(x.dosyalar.length) c4.append(el('span','etiket', x.dosyalar.length + ' dosya'));
+    b.append(c1, c2, c3, c4);
+    b.onclick = () => { acikId = acikId === x.id ? null : x.id; liste() };
+    g.append(b, detay(x)); box.append(g);
+  });
+  if(!G.length) box.append(el('p','not','Eşleşen gönderi yok.'));
+}
+function detay(x){
+  const d = el('div','detay');
+  if(x.mektup) d.append(el('div','mektup',x.mektup));
+  const dl = el('dl','bilgi');
+  [['Gerçek kimlik', x.googleAd + ' · ' + x.email], ['Görünüm', {ad:'Adıyla',takma:'Takma ad',anonim:'Anonim'}[x.gorunum] + (x.gorunum !== 'anonim' ? ': ' + x.gorunenAd : '')],
+   ['Bölüm / sınıf', [x.bolum, x.sinif].filter(Boolean).join(' · ') || '—'], ['Şarkı', x.sarki || '—'], ['Kelime', x.kelime || '—'],
+   ['Açılışta', x.gorunurluk === 'herkes' ? 'Herkes görebilir' : 'Sadece sahibi'], ['Mail izni', x.mailIzni ? 'Var' + (x.mailGonderildi ? (String(x.mailGonderildi).startsWith('HATA') ? ' · ' + x.mailGonderildi : ' · gönderildi ' + x.mailGonderildi) : '') : 'Yok'],
+   ['Gönderim', x.olusturma + (x.guncelleme && x.guncelleme !== x.olusturma ? ' · güncelleme ' + x.guncelleme : '')], ['Kayıt no', x.id]]
+    .forEach(([k, v]) => dl.append(el('dt',null,k), el('dd',null,v)));
+  d.append(dl);
+  x.dosyalar.forEach(f => {
+    const r = el('div','dosya'); r.append(el('span',null,'📎 ' + f.ad + ' · ' + (f.boyut/1048576).toFixed(2) + ' MB'));
+    const b = el('button','btn koyu','Dosyayı aç'); b.type = 'button';
+    b.onclick = async () => { b.disabled = true; try{ const r2 = await api('yonetimDosya', { id: x.id, dosyaId: f.id }); const a = el('a',null,'Drive\'da aç ↗'); a.href = r2.url; a.target = '_blank'; a.rel = 'noopener'; b.replaceWith(a) }catch(e){ mesajSatir(d, e.message, 'h'); b.disabled = false } };
+    r.append(b); d.append(r);
+  });
+  const s = el('div','satir');
+  const gb = el('button','btn koyu', x.durum === 'gizli' ? 'Görünür yap' : 'Gizle'); gb.type = 'button';
+  const sb = el('button','btn kirmizi','Sil'); sb.type = 'button';
+  s.append(gb, sb); d.append(s);
+  const kutu = el('div','onaykutu'); kutu.hidden = true;
+  const neden = el('input'); neden.placeholder = 'Neden? (kayda geçer)'; neden.setAttribute('aria-label','Neden');
+  const ks = el('div','satir'); const vz = el('button','btn koyu','Vazgeç'); vz.type = 'button'; const ev = el('button','btn kirmizi','Onayla'); ev.type = 'button';
+  ks.append(vz, ev); kutu.append(el('p',null,''), neden, ks); d.append(kutu);
+  let islem = null;
+  const ac = (t, metin) => { islem = t; kutu.hidden = false; kutu.firstChild.textContent = metin; neden.value = ''; neden.focus() };
+  gb.onclick = () => x.durum === 'gizli' ? calistir('goster') : ac('gizle', 'Gönderi açılış sayfasından gizlenecek (sahibine mail yine gider). Nedenini yaz:');
+  sb.onclick = () => ac('sil', 'Gönderi ve dosyaları kalıcı olarak silinecek. Geri alınamaz. Nedenini yaz:');
+  vz.onclick = () => { kutu.hidden = true };
+  ev.onclick = () => calistir(islem);
+  async function calistir(t){
+    try{
+      if(t === 'sil'){ if(!neden.value.trim()) return mesajSatir(d, 'Silme nedenini yaz.', 'h'); await api('yonetimSil', { id: x.id, neden: neden.value.trim() }); veri.girdiler = veri.girdiler.filter(y => y.id !== x.id); acikId = null }
+      else { const r = await api('yonetimGizle', { id: x.id, gizli: t === 'gizle', neden: neden.value.trim() }); x.durum = r.durum }
+      ciz();
+    }catch(e){ mesajSatir(d, e.message, 'h') }
+  }
+  return d;
+}
+function mesajSatir(kap, t, tur){ let m = kap.querySelector('.mesaj'); if(!m){ m = el('p','mesaj'); kap.append(m) } m.textContent = t; m.className = 'mesaj ' + tur }
+['ara','fDurum','fGor','fKim'].forEach(id => $(id).addEventListener('input', liste));
+
+/* ───── ayarlar ve açılış ───── */
+$('kaydet').onclick = async () => {
+  const m = $('muhur').value, a = $('acilis').value;
+  if(!m || !a) return mesaj('ayarMesaj', 'İki tarihi de doldur.', 'h');
+  if(new Date(a) <= new Date(m)) return mesaj('ayarMesaj', 'Açılış, mühürlenmeden sonra olmalı.', 'h');
+  try{ veri = await api('yonetimAyar', { muhurTarihi: new Date(m).toISOString(), acilisTarihi: new Date(a).toISOString(), adminler: $('adminler').value, digerSecenegi: $('diger').checked }); ciz(); mesaj('ayarMesaj', 'Kaydedildi.', 'i') }
+  catch(e){ mesaj('ayarMesaj', e.message, 'h') }
+};
+$('acBtn').onclick = () => { $('acOnay').hidden = false; $('acYazi').value = ''; $('acYazi').focus() };
+$('acVazgec').onclick = () => { $('acOnay').hidden = true };
+$('acEvet').onclick = async () => {
+  try{ veri = await api('yonetimAc', { onay: $('acYazi').value.trim() }); $('acOnay').hidden = true; ciz(); mesaj('acMesaj', 'Kapsül açıldı.', 'i') }
+  catch(e){ mesaj('acMesaj', e.message, 'h') }
+};
+$('mailBtn').onclick = async () => {
+  $('mailBtn').disabled = true;
+  try{ const r = await api('yonetimMail');
+    mesaj('acMesaj', r.mesgul ? 'Şu an zaten bir mail gönderimi çalışıyor; birkaç dakika sonra tekrar bak.' : r.gonderilen + ' mail gönderildi, ' + r.kalan + ' bekliyor' + (r.hatali ? ', ' + r.hatali + ' adrese gönderilemedi (kayıtlarda)' : '') + '. Kalan günlük kota: ' + r.kota + '.', 'i'); veri = await api('yonetim'); ciz() }
+  catch(e){ mesaj('acMesaj', e.message, 'h') }
+  finally{ $('mailBtn').disabled = false }
+};
+$('kayitBtn').onclick = async () => {
+  try{ const r = await api('yonetimKayit'); const box = $('kayitlar'); box.textContent = '';
+    if(!r.kayitlar.length) box.append(el('p','not','Kayıt yok.'));
+    r.kayitlar.forEach(k => { const d = el('div'); d.append(el('span',null,k.zaman), el('span',null,k.kim), el('span',null,k.islem), el('span',null,[k.hedef, k.not].filter(Boolean).join(' · '))); box.append(d) }) }
+  catch(e){ mesajSatir($('kayitlar').parentElement, e.message, 'h') }
+};
+
+/* ───── başlat ───── */
+if(DEMO){ $('demoBar').hidden = false; $('demoGiris').hidden = false; $('demoGiris').onclick = () => girisYapildi('demo') }
+else {
+  let k = null; try{ k = sessionStorage.getItem('zk-t') }catch(e){}
+  if(k){ try{ const p = JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); if(p.exp*1000 > Date.now() + 60000) girisYapildi(k) }catch(e){} }
+  const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+  s.onload = () => { google.accounts.id.initialize({ client_id: C.CLIENT_ID, callback: r => girisYapildi(r.credential), auto_select: true, use_fedcm_for_prompt: true });
+    google.accounts.id.renderButton($('gbtn'), { theme: 'filled_black', size: 'large', text: 'signin_with', locale: 'tr' }) };
+  document.head.appendChild(s);
+}
+}
+</script>
+</body>
+</html>
