@@ -167,6 +167,18 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
 .dosyalar button{background:none;border:0;color:#a3182c;cursor:pointer;font:700 13px 'Courier Prime',monospace;min-height:36px}
 .yukle{display:inline-flex;align-items:center;gap:8px;border:1px dashed #1f1c17;padding:12px 16px;cursor:pointer;font-weight:700;margin-top:4px;min-height:44px}
 .yukle input{position:absolute;opacity:0;width:1px;height:1px}
+.yukle svg,.birak svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.yukle:focus-within{outline:2px solid #8a2433;outline-offset:2px}
+.birak{margin-top:6px}
+.birak .masaustu{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:1.5px dashed #1f1c1799;border-radius:8px;padding:22px 16px;transition:background .15s,border-color .15s}
+.birak .masaustu>svg{width:30px;height:30px;opacity:.7}
+.birak .masaustu span,.birak small{font-size:13px;color:#5d5546}
+.birak kbd{font:700 11px 'Courier Prime',monospace;border:1px solid #1f1c1766;border-bottom-width:2px;border-radius:3px;padding:0 4px}
+.birak.uzerinde .masaustu{background:#8a243314;border-color:#8a2433}
+.birak .mobil{display:none;grid-template-columns:1fr;gap:8px}
+.birak .mobil .yukle{justify-content:flex-start;margin:0;width:100%;box-sizing:border-box;background:#fffdf6aa}
+@media (pointer:coarse){.birak .masaustu{display:none}.birak .mobil{display:grid}}
+@media (pointer:coarse) and (min-width:520px){.birak .mobil{grid-template-columns:repeat(3,1fr)}.birak .mobil .yukle{justify-content:center}}
 .ozet{border:1px solid #1f1c1733;padding:14px 16px;font-size:14px;background:#fffdf680}
 .ozet dt{font-weight:700;margin-top:8px}.ozet dt:first-child{margin-top:0}.ozet dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .gbtn{min-height:48px;margin:18px 0 6px}
@@ -393,7 +405,18 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
         <div class="field"><label>Dosya ekle <small style="font-weight:400">(isteğe bağlı)</small></label>
           <p class="hint">PDF, Word, JPG ya da PNG. En fazla 3 dosya, her biri 10 MB, toplam 20 MB. Büyük fotoğraflar hızlı yüklensin diye otomatik küçültülür.</p>
           <div id="eskiAlan" hidden><label class="chk" style="margin-top:0"><input type="checkbox" id="koru" checked><span>Önceki dosyalarımı koru: <b id="eskiListe"></b></span></label></div>
-          <label class="yukle"><input type="file" id="dosya" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png">+ Dosya seç</label>
+          <div class="birak" id="birakAlan">
+            <div class="masaustu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M4 19h16"/></svg><b>Dosyalarını buraya sürükle</b><span>ya da</span>
+              <label class="yukle"><input type="file" id="dosya" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png">Dosya seç</label>
+              <small>Ekran görüntüsünü <kbd>Ctrl</kbd>+<kbd>V</kbd> ile de yapıştırabilirsin.</small>
+            </div>
+            <div class="mobil">
+              <label class="yukle"><input type="file" id="dosyaBelge" multiple accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6z M14 2v4h4 M9 12h6 M9 16h6"/></svg>Belge ekle</label>
+              <label class="yukle"><input type="file" id="dosyaGaleri" multiple accept="image/*"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 16l5-5 4 4 3-3 6 6 M15.5 9.5a1.5 1.5 0 1 0 .01 0"/></svg>Fotoğraf seç</label>
+              <label class="yukle"><input type="file" id="dosyaKamera" accept="image/*" capture="environment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4l2-2h4l2 2h4v12H4z M12 10a3.5 3.5 0 1 0 .01 0"/></svg>Fotoğraf çek</label>
+            </div>
+          </div>
           <ul class="dosyalar" id="dosyaListe"></ul>
           <p class="hint" id="dosyaDurum" role="status" aria-live="polite" hidden></p>
         </div>
@@ -758,9 +781,10 @@ function dosyaListesi(){
 }
 /* Dosya türü: bazı telefonlar türü boş bildirir; o zaman uzantıdan bulunur. */
 const UZANTI = { pdf:'application/pdf', doc:'application/msword', docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png' };
+const HEIC = /^image\/hei[cf]/i;
 function turBul(f){ if(TURLER.includes(f.type)) return f.type; const u = (f.name.split('.').pop() || '').toLowerCase(); return UZANTI[u] || f.type || ''; }
 /* 1,5 MB'tan büyük fotoğraflar en uzun kenarı 2560 piksel olacak şekilde küçültülür (yükleme 5-10 kat hızlanır). */
-async function kucult(f){
+async function kucult(f, zorla){
   try{
     const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
     const olcek = Math.min(1, 2560 / Math.max(bmp.width, bmp.height));
@@ -768,20 +792,25 @@ async function kucult(f){
     const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
     const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, 0, 0, w, h); if(bmp.close) bmp.close();
     const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.85));
-    if(!blob || blob.size >= f.size) return f;
-    return new File([blob], f.name.replace(/\.(png|jpe?g)$/i, '') + '.jpg', { type: 'image/jpeg', lastModified: f.lastModified });
+    if(!blob || (!zorla && blob.size >= f.size)) return f;
+    return new File([blob], f.name.replace(/\.(png|jpe?g|heic|heif)$/i, '') + '.jpg', { type: 'image/jpeg', lastModified: f.lastModified });
   }catch(e){ return f }
 }
-$('dosya').addEventListener('change', async e => {
-  const yeni = [...e.target.files]; e.target.value = '';
+async function dosyaEkle(yeni){
   const devam = document.querySelector('[data-ileri="gorunurluk"]'), durum = $('dosyaDurum');
   devam.disabled = true;
   try{
     for(const ham of yeni){
-      const tur = turBul(ham);
-      if(!TURLER.includes(tur)) return hataYaz(ham.name + ': sadece PDF, Word, JPG ve PNG yükleyebilirsin.');
+      let tur = turBul(ham);
       if(secilen.length + eskiSayisi() >= LIM.sayi) return hataYaz('En fazla ' + LIM.sayi + ' dosya ekleyebilirsin.');
-      let f = ham.type === tur ? ham : new File([ham], ham.name, { type: tur, lastModified: ham.lastModified });
+      let f = ham;
+      if(HEIC.test(tur) || /\.(heic|heif)$/i.test(ham.name)){            // iPhone fotoğrafı: JPG'ye çevir
+        durum.hidden = false; durum.textContent = 'Fotoğraf hazırlanıyor…';
+        f = await kucult(ham, true); tur = f.type;
+        if(tur !== 'image/jpeg') return hataYaz(ham.name + ': bu fotoğraf biçimi (HEIC) açılamadı. Fotoğrafın ekran görüntüsünü alıp onu ekleyebilirsin.');
+      }
+      if(!TURLER.includes(tur)) return hataYaz(ham.name + ': sadece PDF, Word, JPG ve PNG yükleyebilirsin.');
+      if(f.type !== tur) f = new File([f], f.name, { type: tur, lastModified: f.lastModified });
       if(/^image\//.test(tur) && f.size > 1.5 * 1048576){ durum.hidden = false; durum.textContent = 'Fotoğraf hazırlanıyor…'; f = await kucult(f); }
       if(f.size > LIM.mb*1048576) return hataYaz(ham.name + ': her dosya en fazla ' + LIM.mb + ' MB olabilir.');
       const toplam = secilen.reduce((t,x) => t + x.size, 0) + f.size + (eskiGonderi && $('koru').checked ? eskiGonderi.dosyalar.reduce((t,x) => t + (x.boyut||0), 0) : 0);
@@ -789,7 +818,26 @@ $('dosya').addEventListener('change', async e => {
       secilen.push(f); hataYaz('');
     }
   }finally{ devam.disabled = false; durum.hidden = true; dosyaListesi(); }
-});
+}
+['dosya', 'dosyaBelge', 'dosyaGaleri', 'dosyaKamera'].forEach(id => $(id).addEventListener('change', e => { const l = [...e.target.files]; e.target.value = ''; dosyaEkle(l) }));
+(function(){
+  const alan = $('birakAlan'); let derinlik = 0;
+  const dosyaVar = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+  alan.addEventListener('dragenter', e => { if(!dosyaVar(e)) return; e.preventDefault(); derinlik++; alan.classList.add('uzerinde') });
+  alan.addEventListener('dragover', e => { if(!dosyaVar(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy' });
+  alan.addEventListener('dragleave', () => { if(--derinlik <= 0){ derinlik = 0; alan.classList.remove('uzerinde') } });
+  alan.addEventListener('drop', e => { e.preventDefault(); derinlik = 0; alan.classList.remove('uzerinde'); dosyaEkle([...e.dataTransfer.files]) });
+  // sayfanın başka yerine bırakılan dosya tarayıcıda açılıp formu silmesin
+  addEventListener('dragover', e => { if(dosyaVar(e)) e.preventDefault() });
+  addEventListener('drop', e => { if(dosyaVar(e) && !alan.contains(e.target)) e.preventDefault() });
+  // Ctrl+V ile ekran görüntüsü yapıştırma (sadece içerik adımındayken)
+  addEventListener('paste', e => {
+    const adim = document.querySelector('.p.on'); if(!adim || adim.dataset.p !== 'icerik') return;
+    const dosyalar = [...(e.clipboardData ? e.clipboardData.items : [])].filter(i => i.kind === 'file').map(i => i.getAsFile()).filter(Boolean)
+      .map((f, i) => f.name && f.name !== 'image.png' ? f : new File([f], 'ekran-goruntusu-' + (i + 1) + '.png', { type: f.type || 'image/png' }));
+    if(dosyalar.length){ e.preventDefault(); dosyaEkle(dosyalar) }
+  });
+})();
 $('koru').addEventListener('change', () => { if(secilen.length + eskiSayisi() > LIM.sayi){ $('koru').checked = false; hataYaz('Önce yeni dosyalardan birini kaldır.') } });
 $('gorunum').addEventListener('change', adAlani);
 $('mektup').addEventListener('input', () => $('lc').textContent = $('mektup').value.length + ' / 10000');
