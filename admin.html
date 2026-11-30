@@ -190,8 +190,19 @@ async function api(islem, v){
     if(islem === 'yonetimMail') return { gonderilen: 0, kalan: 0, kota: 100 };
     if(islem === 'yonetimKayit') return { kayitlar: [{ zaman:'28.11.2026 09:41', kim:'ali.veli@gmail.com', islem:'guncelledi', hedef:'a1b2c3d4', not:'1 dosya' }, { zaman:'27.11.2026 14:02', kim:'ali.veli@gmail.com', islem:'gonderdi', hedef:'a1b2c3d4', not:'1 dosya' }] };
   }
-  const r = await fetch(C.API_URL, { method:'POST', body: JSON.stringify({ islem, token, veri: v || {} }) });
-  const j = await r.json();
+  // Yoğunlukta ya da bağlantı koptuğunda 60 sn boyunca sessizce yeniden dener
+  const bas = Date.now(); let n = 0, j = null;
+  for(;;){
+    j = null;
+    try{
+      const ctrl = new AbortController(), zt = setTimeout(() => ctrl.abort(), 60000);
+      const r = await fetch(C.API_URL, { method:'POST', body: JSON.stringify({ islem, token, veri: v || {} }), signal: ctrl.signal, cache: 'no-store' });
+      const t = await r.text(); clearTimeout(zt); try{ j = JSON.parse(t) }catch(e){ j = null }
+    }catch(e){ j = null }
+    if(j && (j.ok || !j.tekrar)) break;
+    if(Date.now() - bas > 60000) throw new Error(j ? 'Sistem şu an çok yoğun, biraz sonra tekrar dene.' : 'Bağlantı kurulamadı, internetini kontrol et.');
+    n++; await new Promise(r => setTimeout(r, Math.min(8000, 600 * Math.pow(1.6, n)) * (0.6 + Math.random() * 0.8)));
+  }
   if(!j.ok){ if(j.oturum) cikis('Oturumun sona erdi, tekrar giriş yap.'); throw new Error(j.hata || 'Bir hata oldu.') }
   return j;
 }
@@ -224,7 +235,7 @@ function ciz(){
   const S = $('sayilar'); S.textContent = '';
   [['Toplam gönderi', G.length], ['Herkese açık', G.filter(x => x.gorunurluk === 'herkes').length], ['Anonim', G.filter(x => x.gorunum === 'anonim').length],
    ['Dosyalı', G.filter(x => x.dosyalar.length).length], ['Mail izni', G.filter(x => x.mailIzni).length], ['Gizlenen', G.filter(x => x.durum === 'gizli').length],
-   ['Mail gönderildi', G.filter(x => x.mailGonderildi).length]]
+   ['Mail gönderildi', G.filter(x => x.mailGonderildi && !String(x.mailGonderildi).startsWith('HATA')).length], ['Mail hatası', G.filter(x => String(x.mailGonderildi || '').startsWith('HATA')).length]]
     .forEach(([t, n]) => { const d = el('div','sayi'); d.append(el('b',null,n), el('span',null,t)); S.append(d) });
   dagilim('dagBolum', G.map(x => x.bolum || 'Belirtilmemiş')); dagilim('dagSinif', G.map(x => x.sinif || 'Belirtilmemiş'));
   $('muhur').value = yerel(a.muhurTarihi); $('acilis').value = yerel(a.acilisTarihi);
@@ -273,7 +284,7 @@ function detay(x){
   const dl = el('dl','bilgi');
   [['Gerçek kimlik', x.googleAd + ' · ' + x.email], ['Görünüm', {ad:'Adıyla',takma:'Takma ad',anonim:'Anonim'}[x.gorunum] + (x.gorunum !== 'anonim' ? ': ' + x.gorunenAd : '')],
    ['Bölüm / sınıf', [x.bolum, x.sinif].filter(Boolean).join(' · ') || '—'], ['Şarkı', x.sarki || '—'], ['Kelime', x.kelime || '—'],
-   ['Açılışta', x.gorunurluk === 'herkes' ? 'Herkes görebilir' : 'Sadece sahibi'], ['Mail izni', x.mailIzni ? 'Var' + (x.mailGonderildi ? ' · gönderildi ' + x.mailGonderildi : '') : 'Yok'],
+   ['Açılışta', x.gorunurluk === 'herkes' ? 'Herkes görebilir' : 'Sadece sahibi'], ['Mail izni', x.mailIzni ? 'Var' + (x.mailGonderildi ? (String(x.mailGonderildi).startsWith('HATA') ? ' · ' + x.mailGonderildi : ' · gönderildi ' + x.mailGonderildi) : '') : 'Yok'],
    ['Gönderim', x.olusturma + (x.guncelleme && x.guncelleme !== x.olusturma ? ' · güncelleme ' + x.guncelleme : '')], ['Kayıt no', x.id]]
     .forEach(([k, v]) => dl.append(el('dt',null,k), el('dd',null,v)));
   d.append(dl);
@@ -325,7 +336,8 @@ $('acEvet').onclick = async () => {
 };
 $('mailBtn').onclick = async () => {
   $('mailBtn').disabled = true;
-  try{ const r = await api('yonetimMail'); mesaj('acMesaj', r.gonderilen + ' mail gönderildi, ' + r.kalan + ' bekliyor. Kalan günlük kota: ' + r.kota + '.', 'i'); veri = await api('yonetim'); ciz() }
+  try{ const r = await api('yonetimMail');
+    mesaj('acMesaj', r.mesgul ? 'Şu an zaten bir mail gönderimi çalışıyor; birkaç dakika sonra tekrar bak.' : r.gonderilen + ' mail gönderildi, ' + r.kalan + ' bekliyor' + (r.hatali ? ', ' + r.hatali + ' adrese gönderilemedi (kayıtlarda)' : '') + '. Kalan günlük kota: ' + r.kota + '.', 'i'); veri = await api('yonetim'); ciz() }
   catch(e){ mesaj('acMesaj', e.message, 'h') }
   finally{ $('mailBtn').disabled = false }
 };

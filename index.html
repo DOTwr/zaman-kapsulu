@@ -157,6 +157,10 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
 .iki{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .uyari{font-size:13px;color:#6d6558;border-left:3px solid #8a2433;padding:4px 0 4px 10px;margin:12px 0 0}
 .hata{color:#a3182c;font-weight:700;font-size:14px;margin:12px 0 0;min-height:1em}
+.kuyruk{font-size:14px;line-height:1.5;margin:12px 0 0;padding:10px 12px;border:1px dashed #5d636988;border-radius:6px;color:#3a352c}
+.kuyruk b{display:block;margin-bottom:2px}
+.uyari{background:#8a2433;color:#fff;font:14px/1.5 Jost,sans-serif;padding:12px 14px;border-radius:6px;margin:0 0 14px}
+.uyari b{display:block;margin-bottom:4px}.uyari .row{margin-top:10px;gap:8px}.uyari .btn{min-height:40px;font-size:11px}
 .dosyalar{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .dosyalar li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px dashed #1f1c1740;padding:6px 0;font-size:14px}
 .dosyalar li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -200,7 +204,7 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
   <div class="wrap">
     <div class="brand" id="brandT">BOZOK ZAMAN KAPSÜLÜ</div>
     <div class="ctrl">
-      <div class="who" id="who" hidden><span id="whoName"></span><a id="adminLink" href="admin.html" hidden>Yönetim</a><button class="linkbtn" id="cikis">Çıkış</button></div>
+      <div class="who" id="who" hidden><span id="whoName"></span><button class="linkbtn" id="cikis">Çıkış</button></div>
       <button class="snd" id="snd" aria-pressed="false" aria-label="Sesi aç">Ses</button>
     </div>
   </div>
@@ -332,11 +336,13 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
       <div class="head"><span>BOZOK ARŞİVİ / ZAMAN KAPSÜLÜ</span><b id="no">KAYIT</b></div>
       <div class="demo" id="demoBar" hidden>Önizleme modu: veriler kaydedilmez. Kurulumda config.js doldurulunca gerçek sisteme bağlanır.</div>
 
-      <div class="p on" data-p="yukleniyor"><p>Kapsüle bağlanılıyor…</p></div>
+      <div class="p on" data-p="yukleniyor"><p id="yukT">Kapsüle bağlanılıyor…</p></div>
 
       <div class="p" data-p="giris">
         <label>Kapsüle katılmak için Google hesabınla giriş yap.</label>
         <p class="hint">Adın ve e-posta adresin hesabından otomatik alınır. Hiçbir yere şifre yazmazsın.</p>
+        <div class="uyari" id="iab" hidden><b>Bu uygulamanın içinden Google ile giriş yapılamıyor.</b>Instagram, Facebook, TikTok gibi uygulamaların kendi tarayıcısını Google engelliyor. Sağ üstteki <b style="display:inline">⋯</b> menüsünden <b style="display:inline">“Tarayıcıda aç”</b>ı seç ya da linki kopyalayıp Chrome/Safari'ye yapıştır.
+          <div class="row"><button type="button" class="btn ghost" id="iabKopya" style="color:#fff;border-color:#fff8">Linki kopyala</button><a class="btn ghost" id="iabChrome" hidden style="color:#fff;border-color:#fff8">Chrome'da aç</a></div></div>
         <div class="gbtn" id="gbtn"></div>
         <button type="button" class="btn" id="demoGiris" hidden>Önizleme girişi</button>
         <p class="hata" data-hata></p>
@@ -403,7 +409,8 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
         <label style="margin-top:18px">Kapsüle girecekler</label>
         <dl class="ozet" id="ozet"></dl>
         <p class="hata" data-hata></p>
-        <div class="row"><button type="button" class="btn ghost" data-geri="icerik">Geri</button><button type="submit" class="btn" id="gonder">Kapsüle bırak</button></div>
+        <div class="kuyruk" id="kuyruk" role="status" aria-live="polite" hidden></div>
+        <div class="row"><button type="button" class="btn ghost" data-geri="icerik" id="gonderGeri">Geri</button><button type="submit" class="btn" id="gonder">Kapsüle bırak</button></div>
       </div>
 
       <div class="p done" data-p="tamam">
@@ -556,24 +563,48 @@ function setSound(on){ soundOn = on; if(on) initAudio(); $('snd').setAttribute('
 
 /* ───── sunucu ───── */
 const demoDB = { gonderi: null, sayi: 41, kelimeler: [['huzurlu',9],['özgür',7],['gururlu',8],['mezun',6],['umutlu',6],['mutlu',7],['cesur',4],['minnettar',4],['hafif',3]] };
-async function api(islem, veri){
+async function api(islem, veri, secenek){
   if(DEMO){
     await new Promise(r=>setTimeout(r,350));
     if(islem==='ben') return { kullanici:{email:'demo@ornek.com',ad:'Demo Kullanıcı'}, admin:false, muhurTarihi:muhur.toISOString(), acilisTarihi:acilis.toISOString(), gonderi:demoDB.gonderi };
     if(islem==='gonder'){ const yeni=!demoDB.gonderi; demoDB.gonderi=Object.assign({},veri,{gorunenAd:veri.gorunum==='anonim'?'':veri.gorunenAd,kelime:(veri.kelime||'').split(/\s+/)[0],tarih:new Date().toLocaleString('tr-TR'),durum:'aktif',dosyalar:(veri.eskiDosyalariKoru&&eskiGonderi?eskiGonderi.dosyalar:[]).concat((veri.dosyalar||[]).map(f=>({ad:f.ad,boyut:f.boyut||0})))}); if(yeni) demoDB.sayi++; return { gonderi:demoDB.gonderi, sira: yeni?demoDB.sayi:null } }
     if(islem==='sil'){ demoDB.gonderi=null; demoDB.sayi--; return {silindi:true} }
   }
-  const r = await fetch(C.API_URL, { method:'POST', body: JSON.stringify({ islem, token, veri }) });
-  const j = await r.json();
-  if(!j.ok){ if(j.oturum) cikis(true); throw new Error(j.hata || 'Bir hata oldu.') }
-  return j;
+  try{
+    return await istek({ method:'POST', body: JSON.stringify({ islem, token, veri }) },
+      Object.assign({ sure: islem === 'gonder' ? 300000 : 90000, zamanAsimi: islem === 'gonder' ? 240000 : 45000 }, secenek || {}));
+  }catch(e){ if(e.oturum) cikis(true); throw e }
+}
+/* Yoğunlukta ya da bağlantı koptuğunda isteği sessizce, artan aralıklarla yeniden dener.
+   Sunucu "kullanıcı hatası" derse (ör. eksik alan) hemen durur; "tekrar dene" derse ya da hiç cevap gelmezse sıraya alır. */
+const bekle = ms => new Promise(r => setTimeout(r, ms));
+async function istek(ayar, { sure = 90000, zamanAsimi = 45000, bildir } = {}){
+  const bas = Date.now(); let n = 0, son = '';
+  for(;;){
+    if(navigator.onLine === false){ son = 'ag'; if(bildir) bildir(n, 'ag'); await new Promise(r => { const f = () => { removeEventListener('online', f); r() }; addEventListener('online', f); setTimeout(f, 5000) }); }
+    let j = null;
+    try{
+      const ctrl = new AbortController(), zt = setTimeout(() => ctrl.abort(), zamanAsimi);
+      const r = await fetch(C.API_URL, Object.assign({ signal: ctrl.signal, cache: 'no-store' }, ayar));
+      const metin = await r.text(); clearTimeout(zt);
+      try{ j = JSON.parse(metin) }catch(e){ j = null }
+    }catch(e){ j = null }
+    // Google yoğunken bazen JSON yerine hata sayfası döndürür ya da bağlantıyı keser; bu, internet kopması değildir.
+    son = navigator.onLine === false ? 'ag' : 'yogun';
+    if(j && j.ok) return j;
+    if(j && !j.ok && !j.tekrar){ const e = new Error(j.hata || 'Bir hata oldu.'); e.oturum = !!j.oturum; throw e }
+    n++;
+    if(Date.now() - bas > sure) throw new Error(son === 'ag' ? 'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene; yazdıkların bu cihazda saklı.' : 'Kapsül şu an çok yoğun. Birazdan tekrar “Kapsüle bırak”a bas; yazdıkların bu cihazda saklı.');
+    if(bildir) bildir(n, son);
+    await bekle(Math.min(12000, 700 * Math.pow(1.6, n)) * (0.6 + Math.random() * 0.8));
+  }
 }
 async function genelBilgi(){
   if(DEMO){
     const simdi = Date.now();
     return { muhurTarihi:new Date(simdi+18*864e5).toISOString(), acilisTarihi:addM(new Date(simdi+18*864e5),12).toISOString(), sayi:demoDB.sayi, kelimeler:demoDB.kelimeler, acik:false, digerSecenegi:true };
   }
-  const r = await fetch(C.API_URL); const j = await r.json(); if(!j.ok) throw new Error(j.hata); return j;
+  return istek({ method:'GET' }, { sure: 60000, zamanAsimi: 20000, bildir: n => { const y = $('yukT'); if(y) y.textContent = 'Kapsül çok yoğun, bağlanılıyor… ⏳' } });
 }
 
 /* ───── sayaç ───── */
@@ -649,9 +680,9 @@ async function girisYapildi(t){
   token = t; try{ sessionStorage.setItem('zk-t', t) }catch(e){}
   git('yukleniyor');
   try{
-    ben = await api('ben');
+    ben = await api('ben', null, { bildir: () => { $('yukT').textContent = 'Kapsül çok yoğun, sıran geliyor… ⏳' } });
+    $('yukT').textContent = 'Kapsüle bağlanılıyor…';
     $('who').hidden = false; $('whoName').textContent = ben.kullanici.ad || ben.kullanici.email;
-    $('adminLink').hidden = !ben.admin;
     yonlendir();
   }catch(e){ git('giris'); hataYaz(e.message) }
 }
@@ -661,6 +692,7 @@ function yonlendir(){
   formuDoldur(null); git('onay');
 }
 function cikis(sessiz){
+  if(sessiz !== true) taslakSil();
   token = null; ben = null; try{ sessionStorage.removeItem('zk-t') }catch(e){}
   $('who').hidden = true;
   if(!DEMO && window.google && google.accounts) google.accounts.id.disableAutoSelect();
@@ -681,8 +713,29 @@ function formuDoldur(g){
   const eski = g && g.dosyalar && g.dosyalar.length;
   $('eskiAlan').hidden = !eski; $('koru').checked = true;
   $('eskiListe').textContent = eski ? g.dosyalar.map(f => f.ad).join(', ') : '';
+  if(!g) taslakYukle();
   adAlani(); dosyaListesi();
 }
+const taslakAnahtar = () => ben && ben.kullanici ? 'zk-taslak-' + ben.kullanici.email : null;
+function taslakKaydet(){
+  const k = taslakAnahtar(); if(!k || eskiGonderi) return;
+  const d = { mektup: $('mektup').value, sarki: $('sarki').value, kelime: $('kelime').value, gad: $('gad').value, bolum: $('bolum').value, sinif: $('sinif').value,
+    gorunum: document.querySelector('input[name=gorunum]:checked').value, gorunurluk: document.querySelector('input[name=gorunurluk]:checked').value, mailIzni: $('mailIzni').checked };
+  try{ if(d.mektup || d.sarki || d.kelime) localStorage.setItem(k, JSON.stringify(d)) }catch(e){}
+}
+function taslakYukle(){
+  const k = taslakAnahtar(); if(!k) return;
+  let d = null; try{ d = JSON.parse(localStorage.getItem(k) || 'null') }catch(e){}
+  if(!d) return;
+  ['mektup','sarki','kelime','gad','bolum','sinif'].forEach(x => { if(typeof d[x] === 'string' && (x !== 'bolum' || [...$('bolum').options].some(o => o.value === d[x]))) $(x).value = d[x] });
+  ['gorunum','gorunurluk'].forEach(x => { const r = document.querySelector(`input[name=${x}][value="${d[x]}"]`); if(r) r.checked = true });
+  if(typeof d.mailIzni === 'boolean') $('mailIzni').checked = d.mailIzni;
+  $('lc').textContent = $('mektup').value.length + ' / 10000';
+}
+function taslakSil(){ const k = taslakAnahtar(); try{ if(k) localStorage.removeItem(k) }catch(e){} }
+let taslakZ = null;
+$('form').addEventListener('input', () => { clearTimeout(taslakZ); taslakZ = setTimeout(taslakKaydet, 400) });
+$('form').addEventListener('change', () => { clearTimeout(taslakZ); taslakZ = setTimeout(taslakKaydet, 400) });
 function adAlani(){
   const v = document.querySelector('input[name=gorunum]:checked').value;
   $('adAlan').hidden = v === 'anonim';
@@ -758,19 +811,33 @@ const oku = f => new Promise((ok, red) => { const r = new FileReader(); r.onload
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const b = $('gonder'); if(b.disabled) return;
-  b.disabled = true; b.textContent = secilen.length ? 'Dosyalar yükleniyor…' : 'Kapsüle bırakılıyor…';
+  b.disabled = true; $('gonderGeri').disabled = true; b.textContent = secilen.length ? 'Dosyalar yükleniyor…' : 'Kapsüle bırakılıyor…';
+  const kuyruk = $('kuyruk'); hataYaz('');
+  gonderiliyor = true;
   try{
     const v = formVerisi();
+    const imza = JSON.stringify([v, secilen.map(f => [f.name, f.size, f.lastModified])]);
+    if(!sonIstek || sonIstek.imza !== imza) sonIstek = { imza, id: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) };
+    v.istekId = sonIstek.id;
     v.dosyalar = await Promise.all(secilen.map(async f => ({ ad: f.name, tur: f.type, veri: await oku(f), boyut: f.size })));
-    const r = await api('gonder', v);
+    const r = await api('gonder', v, { bildir: (n, neden) => {
+      b.textContent = 'Sırada… ⏳';
+      kuyruk.hidden = false;
+      kuyruk.innerHTML = neden === 'ag'
+        ? '<b>Bağlantı bekleniyor.</b>İnternet gelince gönderin otomatik iletilecek. Bu sayfayı kapatma.'
+        : '<b>Kapsül şu an çok yoğun — gönderin sırada.</b>Otomatik olarak iletilecek, bir şey yapmana gerek yok. Bu sayfayı kapatma.';
+    } });
+    sonIstek = null; taslakSil();
     ben.gonderi = r.gonderi;
     $('siraT').textContent = r.sira ? 'Kapsüle giren ' + r.sira + '. kişisin.' : 'Gönderin güncellendi.';
     $('tamamT').textContent = 'Açılış günü: ' + fmt(acilis) + '.' + (v.mailIzni ? ' Bıraktıkların o gün e-postana dönecek.' : '');
     git('tamam'); if(soundOn){ tick(); setTimeout(tick, 220) }
-    genelBilgi().then(j => { $('letters').textContent = j.sayi + ' kişi'; kelimeler(j.kelimeler || []) }).catch(() => {});
+    if(r.sira) $('letters').textContent = Math.max(r.sira, parseInt($('letters').textContent) || 0) + ' kişi';
   }catch(err){ hataYaz(err.message) }
-  finally{ b.disabled = false; b.textContent = 'Kapsüle bırak' }
+  finally{ gonderiliyor = false; b.disabled = false; $('gonderGeri').disabled = false; b.textContent = 'Kapsüle bırak'; kuyruk.hidden = true }
 });
+let sonIstek = null, gonderiliyor = false;
+addEventListener('beforeunload', e => { if(gonderiliyor){ e.preventDefault(); e.returnValue = '' } });
 
 function mevcutGoster(){
   const g = ben.gonderi; const kapali = new Date() >= muhur;
@@ -795,6 +862,15 @@ $('cikis').onclick = () => cikis();
 (C.SINIFLAR || []).forEach(b => $('sinif').appendChild(new Option(b, b)));
 $('iletisimT').textContent = C.ILETISIM || '';
 $('footF').textContent = 'Bozok Üniversitesi ' + (C.FAKULTE || '');
+
+/* ───── uygulama içi tarayıcı uyarısı ───── */
+(function(){
+  const ua = navigator.userAgent || '';
+  if(!/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|TikTok|BytedanceWebview|musical_ly|Snapchat|LinkedInApp|Twitter|Pinterest|; wv\)/i.test(ua)) return;
+  $('iab').hidden = false;
+  $('iabKopya').onclick = async () => { try{ await navigator.clipboard.writeText(location.href); $('iabKopya').textContent = 'Kopyalandı ✓' }catch(e){ prompt('Linki kopyala:', location.href) } };
+  if(/Android/i.test(ua)){ const a = $('iabChrome'); a.hidden = false; a.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end' }
+})();
 
 /* ───── Google girişi ───── */
 function googleHazir(){
