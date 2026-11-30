@@ -391,10 +391,11 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
           <div class="field" style="margin-top:0"><label for="kelime">Açılış günü tek kelimeyle</label><input type="text" id="kelime" maxlength="24" placeholder="Huzurlu"></div>
         </div>
         <div class="field"><label>Dosya ekle <small style="font-weight:400">(isteğe bağlı)</small></label>
-          <p class="hint">PDF, Word, JPG ya da PNG. En fazla 3 dosya, her biri 10 MB, toplam 20 MB.</p>
+          <p class="hint">PDF, Word, JPG ya da PNG. En fazla 3 dosya, her biri 10 MB, toplam 20 MB. Büyük fotoğraflar hızlı yüklensin diye otomatik küçültülür.</p>
           <div id="eskiAlan" hidden><label class="chk" style="margin-top:0"><input type="checkbox" id="koru" checked><span>Önceki dosyalarımı koru: <b id="eskiListe"></b></span></label></div>
           <label class="yukle"><input type="file" id="dosya" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png">+ Dosya seç</label>
           <ul class="dosyalar" id="dosyaListe"></ul>
+          <p class="hint" id="dosyaDurum" role="status" aria-live="polite" hidden></p>
         </div>
         <p class="hata" data-hata></p>
         <div class="row"><button type="button" class="btn ghost" data-geri="kimlik">Geri</button><button type="button" class="btn" data-ileri="gorunurluk">Devam</button></div>
@@ -571,8 +572,11 @@ async function api(islem, veri, secenek){
     if(islem==='sil'){ demoDB.gonderi=null; demoDB.sayi--; return {silindi:true} }
   }
   try{
-    return await istek({ method:'POST', body: JSON.stringify({ islem, token, veri }) },
-      Object.assign({ sure: islem === 'gonder' ? 300000 : 90000, zamanAsimi: islem === 'gonder' ? 240000 : 45000 }, secenek || {}));
+    const govde = JSON.stringify({ islem, token, veri });
+    // Yavaş internette (en kötü ~250 kbps) büyük gönderim yarıda kesilmesin diye bekleme süresi boyuta göre uzar
+    const zaman = islem === 'gonder' ? Math.max(240000, 60000 + govde.length * 8 / 250) : 45000;
+    return await istek({ method:'POST', body: govde },
+      Object.assign({ sure: islem === 'gonder' ? zaman + 300000 : 90000, zamanAsimi: zaman }, secenek || {}));
   }catch(e){ if(e.oturum) cikis(true); throw e }
 }
 /* Yoğunlukta ya da bağlantı koptuğunda isteği sessizce, artan aralıklarla yeniden dener.
@@ -752,17 +756,39 @@ function dosyaListesi(){
     li.appendChild(b); ul.appendChild(li);
   });
 }
-$('dosya').addEventListener('change', e => {
+/* Dosya türü: bazı telefonlar türü boş bildirir; o zaman uzantıdan bulunur. */
+const UZANTI = { pdf:'application/pdf', doc:'application/msword', docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document', jpg:'image/jpeg', jpeg:'image/jpeg', png:'image/png' };
+function turBul(f){ if(TURLER.includes(f.type)) return f.type; const u = (f.name.split('.').pop() || '').toLowerCase(); return UZANTI[u] || f.type || ''; }
+/* 1,5 MB'tan büyük fotoğraflar en uzun kenarı 2560 piksel olacak şekilde küçültülür (yükleme 5-10 kat hızlanır). */
+async function kucult(f){
+  try{
+    const bmp = await createImageBitmap(f, { imageOrientation: 'from-image' });
+    const olcek = Math.min(1, 2560 / Math.max(bmp.width, bmp.height));
+    const w = Math.round(bmp.width * olcek), h = Math.round(bmp.height * olcek);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, 0, 0, w, h); if(bmp.close) bmp.close();
+    const blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', 0.85));
+    if(!blob || blob.size >= f.size) return f;
+    return new File([blob], f.name.replace(/\.(png|jpe?g)$/i, '') + '.jpg', { type: 'image/jpeg', lastModified: f.lastModified });
+  }catch(e){ return f }
+}
+$('dosya').addEventListener('change', async e => {
   const yeni = [...e.target.files]; e.target.value = '';
-  for(const f of yeni){
-    if(!TURLER.includes(f.type)) return hataYaz(f.name + ': sadece PDF, Word, JPG ve PNG yükleyebilirsin.');
-    if(f.size > LIM.mb*1048576) return hataYaz(f.name + ': her dosya en fazla ' + LIM.mb + ' MB olabilir.');
-    if(secilen.length + eskiSayisi() >= LIM.sayi) return hataYaz('En fazla ' + LIM.sayi + ' dosya ekleyebilirsin.');
-    const toplam = secilen.reduce((t,x) => t + x.size, 0) + f.size + (eskiGonderi && $('koru').checked ? eskiGonderi.dosyalar.reduce((t,x) => t + (x.boyut||0), 0) : 0);
-    if(toplam > LIM.toplam*1048576) return hataYaz('Dosyaların toplamı en fazla ' + LIM.toplam + ' MB olabilir.');
-    secilen.push(f); hataYaz('');
-  }
-  dosyaListesi();
+  const devam = document.querySelector('[data-ileri="gorunurluk"]'), durum = $('dosyaDurum');
+  devam.disabled = true;
+  try{
+    for(const ham of yeni){
+      const tur = turBul(ham);
+      if(!TURLER.includes(tur)) return hataYaz(ham.name + ': sadece PDF, Word, JPG ve PNG yükleyebilirsin.');
+      if(secilen.length + eskiSayisi() >= LIM.sayi) return hataYaz('En fazla ' + LIM.sayi + ' dosya ekleyebilirsin.');
+      let f = ham.type === tur ? ham : new File([ham], ham.name, { type: tur, lastModified: ham.lastModified });
+      if(/^image\//.test(tur) && f.size > 1.5 * 1048576){ durum.hidden = false; durum.textContent = 'Fotoğraf hazırlanıyor…'; f = await kucult(f); }
+      if(f.size > LIM.mb*1048576) return hataYaz(ham.name + ': her dosya en fazla ' + LIM.mb + ' MB olabilir.');
+      const toplam = secilen.reduce((t,x) => t + x.size, 0) + f.size + (eskiGonderi && $('koru').checked ? eskiGonderi.dosyalar.reduce((t,x) => t + (x.boyut||0), 0) : 0);
+      if(toplam > LIM.toplam*1048576) return hataYaz('Dosyaların toplamı en fazla ' + LIM.toplam + ' MB olabilir.');
+      secilen.push(f); hataYaz('');
+    }
+  }finally{ devam.disabled = false; durum.hidden = true; dosyaListesi(); }
 });
 $('koru').addEventListener('change', () => { if(secilen.length + eskiSayisi() > LIM.sayi){ $('koru').checked = false; hataYaz('Önce yeni dosyalardan birini kaldır.') } });
 $('gorunum').addEventListener('change', adAlani);
@@ -820,8 +846,11 @@ $('form').addEventListener('submit', async e => {
     if(!sonIstek || sonIstek.imza !== imza) sonIstek = { imza, id: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)) };
     v.istekId = sonIstek.id;
     v.dosyalar = await Promise.all(secilen.map(async f => ({ ad: f.name, tur: f.type, veri: await oku(f), boyut: f.size })));
+    const bas = Date.now(); let sirada = false;
+    sayacZ = setInterval(() => { const sn = Math.round((Date.now() - bas) / 1000); if(sn >= 3) b.textContent = (sirada ? 'Sırada… ⏳ ' : (secilen.length ? 'Yükleniyor… ' : 'Bırakılıyor… ')) + sn + ' sn' }, 1000);
+    if(secilen.length){ kuyruk.hidden = false; kuyruk.innerHTML = '<b>Dosyaların yükleniyor.</b>İnternet hızına göre birkaç saniye ile bir dakika arası sürebilir. Bu sayfayı kapatma.' }
     const r = await api('gonder', v, { bildir: (n, neden) => {
-      b.textContent = 'Sırada… ⏳';
+      sirada = true; b.textContent = 'Sırada… ⏳ ' + Math.round((Date.now() - bas) / 1000) + ' sn';
       kuyruk.hidden = false;
       kuyruk.innerHTML = neden === 'ag'
         ? '<b>Bağlantı bekleniyor.</b>İnternet gelince gönderin otomatik iletilecek. Bu sayfayı kapatma.'
@@ -834,9 +863,9 @@ $('form').addEventListener('submit', async e => {
     git('tamam'); if(soundOn){ tick(); setTimeout(tick, 220) }
     if(r.sira) $('letters').textContent = Math.max(r.sira, parseInt($('letters').textContent) || 0) + ' kişi';
   }catch(err){ hataYaz(err.message) }
-  finally{ gonderiliyor = false; b.disabled = false; $('gonderGeri').disabled = false; b.textContent = 'Kapsüle bırak'; kuyruk.hidden = true }
+  finally{ clearInterval(sayacZ); gonderiliyor = false; b.disabled = false; $('gonderGeri').disabled = false; b.textContent = 'Kapsüle bırak'; kuyruk.hidden = true }
 });
-let sonIstek = null, gonderiliyor = false;
+let sonIstek = null, gonderiliyor = false, sayacZ = null;
 addEventListener('beforeunload', e => { if(gonderiliyor){ e.preventDefault(); e.returnValue = '' } });
 
 function mevcutGoster(){
