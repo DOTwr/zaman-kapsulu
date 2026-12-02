@@ -216,6 +216,20 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
 .oynat:hover{border-color:#1f1c17}
 .sarkiSecili{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px;border:1px solid #1f1c1740;background:#fffdf640}
 .sarkiSecili div{flex:1}
+.guven{border:1px dashed #1f1c1766;padding:12px 16px;margin:8px 0 16px;font-size:14px;line-height:1.55;background:#fffdf633}
+.guven b{display:block;font-size:15px;margin-bottom:4px}
+.guven ul{margin:0 0 8px;padding-left:18px}.guven li{margin:2px 0}
+.guven small{color:var(--mute);font-size:13px}.guven a{color:#8a2433}
+.sss{border-top:1px solid var(--line)}
+.sss .liste{margin-top:22px;max-width:860px;border-bottom:1px solid var(--line)}
+.sss details{border-top:1px solid var(--line)}
+.sss summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 2px;font-size:clamp(16px,1.6vw,19px);font-weight:500}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"+";color:var(--steel);font-weight:300;font-size:24px;line-height:1}
+.sss details[open] summary::after{content:"−"}
+.sss details p{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.hikaye{margin-top:16px}
+#hikayeNot{margin:12px auto 0;max-width:40ch}
 @media(max-width:600px){.iki{grid-template-columns:minmax(0,1fr)}.top .who span{display:none}}
 </style>
 </head>
@@ -370,7 +384,11 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
 
       <div class="p" data-p="giris">
         <label>Kapsüle katılmak için Google hesabınla giriş yap.</label>
-        <p class="hint">Adın ve e-posta adresin hesabından otomatik alınır. Hiçbir yere şifre yazmazsın.</p>
+        <div class="guven"><b>Neden Google ile giriş?</b>
+          <ul><li>Giriş Google'ın kendi penceresinde yapılır; şifren bize hiç ulaşmaz.</li>
+          <li>Yalnızca adın ve e-posta adresin alınır: kapsül açılınca bıraktıkların bu adrese dönsün diye.</li>
+          <li>Maillerine, dosyalarına ya da hesabındaki başka hiçbir şeye erişimimiz yok.</li></ul>
+          <small>Bozok Üniversitesi İletişim Fakültesi · Etkinlik Yönetimi dersi öğrenci projesi · <a href="#sss">Sık sorulanlar</a></small></div>
         <div class="uyari" id="iab" hidden><b>Bu uygulamanın içinden Google ile giriş yapılamıyor.</b>Instagram, Facebook, TikTok gibi uygulamaların kendi tarayıcısını Google engelliyor. Sağ üstteki <b style="display:inline">⋯</b> menüsünden <b style="display:inline">“Tarayıcıda aç”</b>ı seç ya da linki kopyalayıp Chrome/Safari'ye yapıştır.
           <div class="row"><button type="button" class="btn ghost" id="iabKopya" style="color:#fff;border-color:#fff8">Linki kopyala</button><a class="btn ghost" id="iabChrome" hidden style="color:#fff;border-color:#fff8">Chrome'da aç</a></div></div>
         <div class="gbtn" id="gbtn"></div>
@@ -461,7 +479,8 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
         <h3>Kapsüle düştü.</h3>
         <p class="sira" id="siraT"></p>
         <p id="tamamT" style="color:var(--mute)"></p>
-        <div class="acts"><button type="button" class="btn ghost" data-git="mevcut">Gönderimi gör</button></div>
+        <div class="acts"><button type="button" class="btn" id="hikayeBtn">Hikâyende paylaş</button><button type="button" class="btn ghost" data-git="mevcut">Gönderimi gör</button></div>
+        <p class="hint" id="hikayeNot" hidden></p>
       </div>
 
       <div class="p" data-p="mevcut">
@@ -499,6 +518,20 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
       <li><b>II</b><h3>Mühürle</h3><p>Kapsül kapanır. Sayaç açılış gününe doğru akmaya başlar; kimse içeriği değiştiremez.</p></li>
       <li><b>III</b><h3>Aç</h3><p>Açılış günü bıraktıkların e-postana döner; herkese açık bıraktıkların bu sayfada sergilenir.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="band sss" id="sss">
+  <div class="wrap">
+    <h2 class="t">Sık sorulanlar</h2>
+    <div class="liste">
+      <details><summary>Bu site kimin?</summary><p>Bozok Üniversitesi İletişim Fakültesi öğrencilerinin Etkinlik Yönetimi dersi için hazırladığı bir proje. Hiçbir şirketle bağlantısı yok; reklam yok, ücret yok, verilerin satılmaz ya da başka bir amaçla kullanılmaz.</p></details>
+      <details><summary>QR kodu okutmak güvenli mi?</summary><p>QR kod seni yalnızca bu sayfaya getirir. Adres çubuğunda <b>dotwr.github.io/zaman-kapsulu</b> yazdığını kontrol et; başka bir adres görürsen giriş yapma. Afişteki adresi elle yazarak da gelebilirsin.</p></details>
+      <details><summary>Neden Google ile giriş yapıyorum? Şifrem güvende mi?</summary><p>Giriş Google'ın kendi ekranında yapılır; şifren bize hiç ulaşmaz. Google bize yalnızca adını ve e-posta adresini doğrular. Bu, kapsül açıldığında bıraktıklarını sana geri gönderebilmek ve başkasının senin adına gönderi bırakmasını engellemek için gerekli. Maillerine, dosyalarına ya da hesabındaki başka bir bilgiye erişimimiz yok.</p></details>
+      <details><summary>Bıraktıklarımı kim görebilir?</summary><p>Kapsül, projenin kendi Google hesabındaki kilitli bir klasörde durur ve kimseyle paylaşılmaz; erişimi yalnızca proje yöneticisindedir. Açılış günü “Herkes” seçtiklerin bu sayfada seçtiğin adla sergilenir; “Sadece ben” seçtiklerin yalnızca sana e-postayla döner. Ders sunumunda yalnızca katılımcı sayısı ve kelime bulutu gibi toplu, isimsiz bilgiler kullanılır.</p></details>
+      <details><summary>Fikrimi değiştirirsem ne olur?</summary><p>Mühür gününe kadar tekrar giriş yapıp gönderini düzenleyebilir ya da tamamen silebilirsin. Mühürden sonra silinmesini istersen kendi Gmail adresinden <span class="iletisimY"></span> adresine yazman yeterli.</p></details>
+      <details><summary>Kapsül ne zaman açılacak?</summary><p>Sayfanın en üstündeki sayaç mühür ve açılış tarihlerini gösterir. Açılış günü bıraktıkların e-postana otomatik olarak gelir; ayrıca bir şey yapman gerekmez.</p></details>
+    </div>
   </div>
 </section>
 
@@ -924,7 +957,7 @@ $('form').addEventListener('submit', async e => {
         : '<b>Kapsül şu an çok yoğun — gönderin sırada.</b>Otomatik olarak iletilecek, bir şey yapmana gerek yok. Bu sayfayı kapatma.';
     } });
     sonIstek = null; taslakSil();
-    ben.gonderi = r.gonderi;
+    ben.gonderi = r.gonderi; if(r.sira) sonSira = r.sira; $('hikayeNot').hidden = true;
     $('siraT').textContent = r.sira ? 'Kapsüle giren ' + r.sira + '. kişisin.' : 'Gönderin güncellendi.';
     $('tamamT').textContent = 'Açılış günü: ' + fmt(acilis) + '.' + (v.mailIzni ? ' Bıraktıkların o gün e-postana dönecek.' : '');
     git('tamam'); if(soundOn){ tick(); setTimeout(tick, 220) }
@@ -1046,6 +1079,62 @@ $('sarkiSonuc').addEventListener('keydown', e => {
 });
 document.addEventListener('click', e => { if(!e.target.closest || !e.target.closest('.sarkiKutu')) sarkiListeKapat() });
 $('iletisimT').textContent = C.ILETISIM || '';
+document.querySelectorAll('.iletisimY').forEach(e => e.textContent = C.ILETISIM || 'kapsül');
+
+/* ───── "Ben de bıraktım" hikâye kartı ───── */
+var sonSira = 0;
+async function hikayeKarti(){
+  try{ await Promise.all(['600 60px Cinzel', '700 70px "Courier Prime"', '400 40px "Courier Prime"', '300 70px Jost', '400 34px Jost'].map(f => document.fonts.load(f))) }catch(e){}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(W/2, 820, 60, W/2, 900, 1250); g.addColorStop(0, '#1c2026'); g.addColorStop(1, '#040506');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = '#ffffff1f'; x.lineWidth = 2; x.strokeRect(56, 56, W - 112, H - 112);
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  const aralik = (t, y, harf) => { if('letterSpacing' in x){ x.letterSpacing = harf + 'px'; x.fillText(t, W/2 + harf/2, y); x.letterSpacing = '0px' } else x.fillText(t, W/2, y) };
+  x.fillStyle = '#b9bfc5'; x.font = '600 50px Cinzel, serif'; aralik('BOZOK ZAMAN KAPSÜLÜ', 330, 12);
+  x.fillStyle = '#8b9198'; x.font = '400 30px Jost, sans-serif'; aralik(C.FAKULTE ? C.FAKULTE.toLocaleUpperCase('tr-TR') : '', 385, 6);
+  // kâğıt kart
+  x.save(); x.translate(W/2, 860); x.rotate(-0.025);
+  x.shadowColor = '#000000b0'; x.shadowBlur = 60; x.shadowOffsetY = 24;
+  x.fillStyle = '#ece5d2'; x.fillRect(-390, -330, 780, 660); x.shadowColor = 'transparent';
+  x.strokeStyle = '#1f1c1733'; x.lineWidth = 2; x.strokeRect(-360, -300, 720, 600);
+  x.fillStyle = '#6d6558'; x.font = '400 26px "Courier Prime", monospace'; x.textAlign = 'left'; x.fillText('BOZOK ARŞİVİ / ZAMAN KAPSÜLÜ', -330, -240);
+  x.textAlign = 'right'; x.fillText(sonSira ? 'NO. ' + String(sonSira).padStart(4, '0') : 'KAYIT', 330, -240);
+  x.textAlign = 'left'; x.fillStyle = '#1f1c17'; x.font = '700 76px "Courier Prime", monospace';
+  ['Bu dönemi', 'kapsüle', 'bıraktım.'].forEach((t, i) => x.fillText(t, -330, -120 + i*92));
+  x.font = '400 34px "Courier Prime", monospace'; x.fillStyle = '#3a352c';
+  if(sonSira) x.fillText('Kapsüle giren ' + sonSira + '. kişiyim.', -330, 200);
+  x.fillStyle = '#6d6558'; x.fillText(acilis ? 'Açılış: ' + fmt(acilis) : 'Açılış: bir yıl sonra', -330, sonSira ? 250 : 200);
+  x.beginPath(); x.arc(255, 30, 74, 0, Math.PI*2); x.fillStyle = '#8a2433'; x.fill();
+  x.beginPath(); x.arc(255, 30, 60, 0, Math.PI*2); x.strokeStyle = '#ffffff55'; x.lineWidth = 2; x.stroke();
+  x.fillStyle = '#f3e9e9'; x.textAlign = 'center'; x.font = '600 22px Cinzel, serif'; x.fillText('MÜHÜR', 255, 38);
+  x.restore();
+  x.textAlign = 'center';
+  x.fillStyle = '#eceef0'; x.font = '300 74px Jost, sans-serif'; x.fillText('Sen de bırak.', W/2, 1390);
+  x.fillStyle = '#d9dde1'; x.font = '700 40px "Courier Prime", monospace'; x.fillText('dotwr.github.io/zaman-kapsulu', W/2, 1470);
+  x.fillStyle = '#8b9198'; x.font = '400 30px Jost, sans-serif'; x.fillText('Etkinlik Yönetimi dersi öğrenci projesi', W/2, 1560);
+  return c;
+}
+$('hikayeBtn').onclick = async () => {
+  const b = $('hikayeBtn'), not = $('hikayeNot'), eski = b.textContent;
+  b.disabled = true; b.textContent = 'Hazırlanıyor…'; not.hidden = true;
+  try{
+    const c = await hikayeKarti();
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    if(!blob) throw 0;
+    const f = new File([blob], 'bozok-zaman-kapsulu.png', { type: 'image/png' });
+    if(navigator.canShare && navigator.share && navigator.canShare({ files: [f] })){
+      try{ await navigator.share({ files: [f], title: 'Bozok Zaman Kapsülü' });
+        not.textContent = 'Instagram hikâyende “Bağlantı” çıkartmasıyla siteyi eklemeyi unutma.'; not.hidden = false; return }
+      catch(e){ if(e && e.name === 'AbortError') return }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+    not.textContent = 'Görsel indirildi. Hikâyene ekle, “Bağlantı” çıkartmasıyla siteyi bağla.'; not.hidden = false;
+  }catch(e){ not.textContent = 'Görsel hazırlanamadı, tekrar dene.'; not.hidden = false }
+  finally{ b.disabled = false; b.textContent = eski }
+};
 $('footF').textContent = 'Bozok Üniversitesi ' + (C.FAKULTE || '');
 
 /* ───── uygulama içi tarayıcı uyarısı ───── */

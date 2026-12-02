@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bozok Zaman Kapsülü · Canlı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cinzel:wght@500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#050607;color:#eceef0;font-family:Jost,system-ui,sans-serif;overflow:hidden;cursor:default}
+body{background:radial-gradient(ellipse at 38% 45%,#171b20 0%,#08090b 60%,#030304 100%)}
+.ekran{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:2vh 4vw;padding:5vh 5vw}
+.ust{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #23272c;padding-bottom:2vh}
+.ust h1{margin:0;font:500 clamp(18px,2.4vw,40px) Cinzel,serif;letter-spacing:.28em;color:#b9bfc5}
+.ust span{font-size:clamp(12px,1.1vw,18px);letter-spacing:.2em;color:#8b9198;text-transform:uppercase}
+.sol{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.sayi{font:300 clamp(90px,17vw,300px)/.9 Jost,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;transition:color .6s}
+.sayi.artti{color:#d9a7ae}
+.alt{font-size:clamp(16px,2vw,34px);color:#8b9198;letter-spacing:.06em;margin-top:1vh}
+.yeni{display:inline-block;margin-left:.6em;color:#8a2433;font-weight:500;opacity:0;transition:opacity .4s}
+.yeni.gor{opacity:1}
+.sayac{margin-top:5vh}
+.sayac small{display:block;font-size:clamp(11px,1vw,16px);letter-spacing:.3em;color:#8b9198;margin-bottom:1vh}
+.sayac b{font:300 clamp(28px,4.4vw,76px) Jost,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.sayac b i{font-style:normal;font-size:.4em;color:#8b9198;margin:0 .5em 0 .15em;letter-spacing:.1em}
+.sag{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;min-width:0}
+.qr{width:min(30vw,52vh);aspect-ratio:1;background:#ece5d2;border-radius:10px;padding:0;box-shadow:0 30px 80px #000a}
+.qr svg{display:block;width:100%;height:100%}
+.adres{font:700 clamp(14px,1.6vw,28px) 'Courier Prime',monospace;color:#eceef0;text-align:center;word-break:break-all}
+.cagri{font-size:clamp(14px,1.4vw,24px);color:#8b9198;text-align:center;letter-spacing:.06em}
+.bulut{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.4em 1.1em;min-height:12vh;max-height:22vh;overflow:hidden;border-top:1px solid #23272c;padding-top:2vh}
+.bulut span{color:#b9bfc5;transition:opacity .8s,transform .8s;line-height:1.1}
+.bulut span.taze{opacity:0;transform:translateY(12px)}
+.durum{position:fixed;right:1.5vw;bottom:1.2vh;font-size:12px;color:#5d6369;letter-spacing:.1em}
+.durum i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3d7a4f;margin-right:6px;vertical-align:middle}
+.durum.kopuk i{background:#8a2433}
+.ipucu{position:fixed;left:50%;bottom:1.2vh;transform:translateX(-50%);font-size:13px;color:#5d6369;transition:opacity 1s}
+.muhurlu .sayac b{color:#d9a7ae}
+@media(max-aspect-ratio:1/1){.ekran{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;overflow:auto}.qr{width:min(60vw,40vh)}}
+</style>
+</head>
+<body>
+<div class="ekran" id="ekran">
+  <div class="ust"><h1>BOZOK ZAMAN KAPSÜLÜ</h1><span id="fak">İletişim Fakültesi</span></div>
+  <div class="sol">
+    <div class="sayi" id="sayi">—</div>
+    <div class="alt">kişi kapsüle bıraktı<span class="yeni" id="yeni"></span></div>
+    <div class="sayac"><small id="sayacL">MÜHÜRE KALAN</small><b id="sayac">—</b></div>
+  </div>
+  <div class="sag">
+    <div class="qr" id="qr" aria-label="Siteye giden QR kod" role="img"></div>
+    <div class="adres">dotwr.github.io/zaman-kapsulu</div>
+    <div class="cagri">Okut, bu dönemi kapsüle bırak.</div>
+  </div>
+  <div class="bulut" id="bulut"></div>
+</div>
+<div class="durum" id="durum"><i></i><span id="durumT">bağlanıyor</span></div>
+<div class="ipucu" id="ipucu">Tam ekran için ekrana tıkla ya da F'ye bas</div>
+<script>
+const C = window.KAPSUL || {};
+const $ = id => document.getElementById(id);
+if(C.FAKULTE) $('fak').textContent = C.FAKULTE;
+
+/* QR: afişteki tasarımın aynısı (H düzeyi hata düzeltme, kare bulucular, ortada kapsül simgesi) */
+(function(){
+  const satirlar = '1fda04ea7f|10574adf41|174c9b415d|1754fad05d|175d05e65d|10563da341|1fd555557f|0004afa800|02438b163b|1ca39c82eb|1b6721415f|0c3fa6ca12|05e4a3b9c8|1caa475069|00f69ab455|0420b9ee72|1efd0130ef|0e14ec3551|09d6efa14b|1e2750b637|07dbd83d79|0d082038c5|0ac1c4acbf|1dbaf968d8|0f5540c761|0fbd2766a7|14eeaf27cd|0e945d6953|1cdb9583f6|001e1ebf13|1fcb950f57|104498a115|1749e8b9f8|175c2a309b|174bb27795|1048d03948|1fcfec3be3'.split('|');
+  const M = satirlar.map(h => [...h].map(c => parseInt(c, 16).toString(2).padStart(4, '0')).join('').slice(-satirlar.length));
+  const n = M.length, b = 4, t = n + 2*b, mr = n >> 1, y = 3, k = '#15181c', d = 0.07;
+  const bul = (r,c) => (r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7), orta = (r,c) => Math.abs(r-mr)<=y && Math.abs(c-mr)<=y;
+  let g = '';
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(M[r][c]==='1' && !bul(r,c) && !orta(r,c)) g += '<rect x="'+(c+d)+'" y="'+(r+d)+'" width=".86" height=".86" rx=".3" fill="'+k+'"/>';
+  [[0,0],[0,n-7],[n-7,0]].forEach(([r0,c0]) => { g += '<rect x="'+(c0+.5)+'" y="'+(r0+.5)+'" width="6" height="6" fill="none" stroke="'+k+'" stroke-width="1"/><rect x="'+(c0+2)+'" y="'+(r0+2)+'" width="3" height="3" fill="'+k+'"/>' });
+  const x0 = mr - y, s = 2*y + 1;
+  g += '<g transform="translate('+x0+','+x0+')"><rect x=".6" y="2.2" width="'+(s-1.2)+'" height="'+(s-4.4)+'" rx="1.3" fill="'+k+'"/><rect x="1.6" y="1.8" width=".7" height="'+(s-3.6)+'" rx=".3" fill="'+k+'"/><rect x="'+(s-2.3)+'" y="1.8" width=".7" height="'+(s-3.6)+'" rx=".3" fill="'+k+'"/><circle cx="'+(s/2)+'" cy="'+(s/2)+'" r=".85" fill="#8a2433"/></g>';
+  $('qr').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+t+' '+t+'"><g transform="translate('+b+','+b+')">'+g+'</g></svg>';
+})();
+
+let muhur = null, acilis = null, sonSayi = null, yeniZ = null, gorulen = new Set();
+const pad = v => String(v).padStart(2, '0');
+function sayac(){
+  if(!muhur) return;
+  const simdi = Date.now(), muhurlu = simdi >= muhur, hedef = muhurlu ? acilis : muhur;
+  document.body.classList.toggle('muhurlu', muhurlu);
+  $('sayacL').textContent = muhurlu ? (simdi >= acilis ? 'KAPSÜL AÇILDI' : 'MÜHÜRLENDİ · AÇILIŞA KALAN') : 'MÜHÜRE KALAN';
+  let f = Math.max(0, Math.floor((hedef - simdi) / 1000));
+  const g = Math.floor(f / 86400); f %= 86400;
+  const s = Math.floor(f / 3600), d = Math.floor(f % 3600 / 60), sn = f % 60;
+  $('sayac').innerHTML = (g ? g + '<i>GÜN</i>' : '') + pad(s) + '<i>SA</i>' + pad(d) + '<i>DK</i>' + pad(sn) + '<i>SN</i>';
+}
+function bulut(list){
+  const kap = $('bulut');
+  if(!list || !list.length){ kap.textContent = ''; return }
+  const max = Math.max(...list.map(x => x[1]));
+  const yeni = new Set(list.map(x => x[0]));
+  kap.textContent = '';
+  [...list].sort((a,b) => a[0].localeCompare(b[0], 'tr')).slice(0, 60).forEach(([w, n]) => {
+    const sp = document.createElement('span'); sp.textContent = w;
+    sp.style.fontSize = 'calc(' + (1.1 + 2.6*n/max).toFixed(2) + 'vw + 6px)'; sp.style.opacity = (.45 + .55*n/max).toFixed(2);
+    if(gorulen.size && !gorulen.has(w)){ sp.classList.add('taze'); requestAnimationFrame(() => requestAnimationFrame(() => sp.classList.remove('taze'))) }
+    kap.appendChild(sp);
+  });
+  gorulen = yeni;
+}
+async function yenile(){
+  try{
+    if(!C.API_URL) throw 0;
+    const ctrl = new AbortController(), z = setTimeout(() => ctrl.abort(), 20000);
+    const r = await fetch(C.API_URL, { cache: 'no-store', signal: ctrl.signal });
+    const j = JSON.parse(await r.text()); clearTimeout(z);
+    if(!j || !j.ok) throw 0;
+    muhur = new Date(j.muhurTarihi).getTime(); acilis = new Date(j.acilisTarihi).getTime(); sayac();
+    const n = +j.sayi || 0;
+    if(sonSayi !== null && n > sonSayi){
+      $('yeni').textContent = '+' + (n - sonSayi); $('yeni').classList.add('gor'); $('sayi').classList.add('artti');
+      clearTimeout(yeniZ); yeniZ = setTimeout(() => { $('yeni').classList.remove('gor'); $('sayi').classList.remove('artti') }, 6000);
+    }
+    sonSayi = n; $('sayi').textContent = n;
+    bulut(j.kelimeler || []);
+    $('durum').classList.remove('kopuk'); $('durumT').textContent = 'canlı · ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }catch(e){ $('durum').classList.add('kopuk'); $('durumT').textContent = 'bağlantı bekleniyor' }
+}
+function tamEkran(){ const e = document.documentElement; if(!document.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}) }
+document.addEventListener('click', tamEkran);
+document.addEventListener('keydown', e => { if(e.key === 'f' || e.key === 'F') tamEkran() });
+setTimeout(() => $('ipucu').style.opacity = 0, 6000);
+setInterval(sayac, 1000);
+yenile(); setInterval(yenile, 12000);
+</script>
+</body>
+</html>
