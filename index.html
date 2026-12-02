@@ -198,6 +198,24 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
 .kart .ek{font-size:14px;margin-top:10px;border-top:1px dashed #1f1c1740;padding-top:10px}
 .kart .ek a{color:#8a2433}
 .bosgaleri{color:var(--mute);margin-top:18px}
+.cipler{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cip{font:14px/1.3 'Courier Prime',ui-monospace,monospace;color:#1f1c17;background:#fffdf640;border:1px solid #1f1c1740;padding:9px 13px;min-height:42px;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,color .2s}
+.cip:hover{border-color:#1f1c17}
+.cip[aria-pressed=true]{background:#1f1c17;border-color:#1f1c17;color:#f6f1e4}
+.sarkiKutu{position:relative}
+.sarkiSonuc{position:absolute;left:0;right:0;top:100%;z-index:20;list-style:none;margin:4px 0 0;padding:4px;background:#f6f1e4;border:1px solid #1f1c17;box-shadow:0 10px 30px #0006;max-height:340px;overflow:auto}
+.sarkiSonuc li{display:flex;align-items:center;gap:4px}
+.sarkiSonuc li.bos{padding:10px;color:var(--mute);font-size:14px}
+.sarkiSonuc .sec{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:6px;cursor:pointer;text-align:left;color:#1f1c17;font:inherit}
+.sarkiSonuc .sec:hover,.sarkiSonuc .sec:focus-visible{background:#1f1c1714}
+.sarkiSonuc img,.sarkiSecili img{width:44px;height:44px;flex:none;object-fit:cover;background:#1f1c1720}
+.sarkiSonuc b,.sarkiSecili b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sarkiSonuc small,.sarkiSecili small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sarkiSonuc .sec span,.sarkiSecili div{min-width:0}
+.oynat{flex:none;width:40px;height:40px;border:1px solid #1f1c1759;background:transparent;color:#1f1c17;cursor:pointer;font-size:13px}
+.oynat:hover{border-color:#1f1c17}
+.sarkiSecili{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px;border:1px solid #1f1c1740;background:#fffdf640}
+.sarkiSecili div{flex:1}
 @media(max-width:600px){.iki{grid-template-columns:minmax(0,1fr)}.top .who span{display:none}}
 </style>
 </head>
@@ -386,10 +404,8 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
         </div>
         <div class="field" id="adAlan"><label for="gad" id="gadL">Görünecek ad</label><input type="text" id="gad" maxlength="60"></div>
         <p class="uyari">Diğer katılımcılara seçtiğin şekilde görünürsün; yöneticiler kimliğini her durumda görebilir.</p>
-        <div class="iki" style="margin-top:18px">
-          <div class="field"><label for="bolum">Bölüm <small style="font-weight:400">(isteğe bağlı)</small></label><select id="bolum"><option value="">Seç</option></select></div>
-          <div class="field" style="margin-top:0"><label for="sinif">Sınıf <small style="font-weight:400">(isteğe bağlı)</small></label><select id="sinif"><option value="">Seç</option></select></div>
-        </div>
+        <div class="field" style="margin-top:18px"><label id="bolumL">Bölümün <small style="font-weight:400">(isteğe bağlı)</small></label><select id="bolum" hidden aria-hidden="true" tabindex="-1"><option value=""></option></select><div class="cipler" id="bolumCip" role="group" aria-labelledby="bolumL"></div></div>
+        <div class="field"><label id="sinifL">Sınıfın <small style="font-weight:400">(isteğe bağlı)</small></label><select id="sinif" hidden aria-hidden="true" tabindex="-1"><option value=""></option></select><div class="cipler" id="sinifCip" role="group" aria-labelledby="sinifL"></div></div>
         <p class="hata" data-hata></p>
         <div class="row"><button type="button" class="btn ghost" data-geri="onay">Geri</button><button type="button" class="btn" data-ileri="icerik">Devam</button></div>
       </div>
@@ -398,10 +414,12 @@ select{width:100%;font:16px 'Courier Prime',monospace;color:#1f1c17;background:t
         <div class="field"><label for="mektup">Gelecekteki sana mektup</label>
           <p class="hint">Şu an neyle uğraşıyorsun, neyden korkuyorsun, o gün neyi hatırlamak istersin?</p>
           <textarea id="mektup" maxlength="10000" placeholder="Sevgili ben,"></textarea><div class="cl" id="lc">0 / 10000</div></div>
-        <div class="iki">
-          <div class="field"><label for="sarki">Bu dönemin şarkısı</label><input type="text" id="sarki" maxlength="150" placeholder="Sanatçı – Şarkı"></div>
-          <div class="field" style="margin-top:0"><label for="kelime">Açılış günü tek kelimeyle</label><input type="text" id="kelime" maxlength="24" placeholder="Huzurlu"></div>
+        <div class="field"><label for="sarki">Bu dönemin şarkısı</label>
+          <p class="hint">Yazmaya başla, listeden seç. ▶ ile dinleyebilirsin. Bulamazsan yazdığın haliyle kaydedilir.</p>
+          <div class="sarkiKutu"><input type="text" id="sarki" maxlength="150" placeholder="Şarkı ya da sanatçı ara…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sarkiSonuc"><ul class="sarkiSonuc" id="sarkiSonuc" role="listbox" hidden></ul></div>
+          <div class="sarkiSecili" id="sarkiSecili" hidden><img alt=""><div><b></b><small></small></div><button type="button" class="oynat" aria-label="Önizlemeyi dinle">▶</button></div>
         </div>
+        <div class="field"><label for="kelime">Açılış günü tek kelimeyle</label><input type="text" id="kelime" maxlength="24" placeholder="Huzurlu"></div>
         <div class="field"><label>Dosya ekle <small style="font-weight:400">(isteğe bağlı)</small></label>
           <p class="hint">PDF, Word, JPG ya da PNG. En fazla 3 dosya, her biri 10 MB, toplam 20 MB. Büyük fotoğraflar hızlı yüklensin diye otomatik küçültülür.</p>
           <div id="eskiAlan" hidden><label class="chk" style="margin-top:0"><input type="checkbox" id="koru" checked><span>Önceki dosyalarımı koru: <b id="eskiListe"></b></span></label></div>
@@ -694,6 +712,7 @@ function galeri(list){
 /* ───── akış ───── */
 const SIRA = ['giris','onay','kimlik','icerik','gorunurluk'];
 function git(p){
+  sarkiDur(); sarkiListeKapat();
   document.querySelectorAll('.p').forEach(e => e.classList.toggle('on', e.dataset.p === p));
   const i = SIRA.indexOf(p);
   [...$('bar').children].forEach((li,j) => li.classList.toggle('on', i >= 0 ? j <= i : p === 'tamam' || p === 'mevcut'));
@@ -741,7 +760,7 @@ function formuDoldur(g){
   $('eskiAlan').hidden = !eski; $('koru').checked = true;
   $('eskiListe').textContent = eski ? g.dosyalar.map(f => f.ad).join(', ') : '';
   if(!g) taslakYukle();
-  adAlani(); dosyaListesi();
+  adAlani(); dosyaListesi(); cipleriCiz(); sarkiSeciliGoster(null); sarkiListeKapat();
 }
 const taslakAnahtar = () => ben && ben.kullanici ? 'zk-taslak-' + ben.kullanici.email : null;
 function taslakKaydet(){
@@ -937,6 +956,95 @@ $('cikis').onclick = () => cikis();
 /* ───── seçim listeleri ve metinler ───── */
 (C.BOLUMLER || []).forEach(b => $('bolum').appendChild(new Option(b, b)));
 (C.SINIFLAR || []).forEach(b => $('sinif').appendChild(new Option(b, b)));
+cipleriCiz();
+
+/* ───── bölüm / sınıf düğmeleri ───── */
+function cipCiz(id){
+  const s = $(id), kap = $(id + 'Cip'); if(!s || !kap) return;
+  kap.textContent = '';
+  [...s.options].filter(o => o.value).forEach(o => {
+    const b = el('button', 'cip', o.textContent); b.type = 'button';
+    b.setAttribute('aria-pressed', String(s.value === o.value));
+    b.onclick = () => { s.value = s.value === o.value ? '' : o.value; cipCiz(id); taslakKaydet() };
+    kap.appendChild(b);
+  });
+}
+function cipleriCiz(){ cipCiz('bolum'); cipCiz('sinif') }
+
+/* ───── şarkı arama (iTunes) ───── */
+var sarkiSes = null, sarkiCalan = null, sarkiSira = 0, sarkiZaman = null, sarkiSecim = null;
+function sarkiDur(){
+  if(sarkiSes){ try{ sarkiSes.pause() }catch(e){} }
+  if(sarkiCalan){ sarkiCalan.textContent = '▶'; sarkiCalan.classList.remove('calan'); sarkiCalan = null }
+}
+function sarkiCal(btn, url){
+  if(sarkiCalan === btn){ sarkiDur(); return }
+  sarkiDur(); if(!url) return;
+  if(!sarkiSes){ sarkiSes = new Audio(); sarkiSes.preload = 'none'; sarkiSes.onended = sarkiDur }
+  sarkiSes.src = url; sarkiCalan = btn; btn.textContent = '❚❚'; btn.classList.add('calan');
+  const p = sarkiSes.play(); if(p && p.catch) p.catch(() => { if(sarkiCalan === btn) sarkiDur() });
+}
+function sarkiListeKapat(){
+  const ul = $('sarkiSonuc'); if(!ul) return;
+  if(sarkiCalan && ul.contains(sarkiCalan)) sarkiDur();
+  ul.hidden = true; $('sarki').setAttribute('aria-expanded', 'false');
+}
+function sarkiYaz(s){ return (s.sanatci + ' – ' + s.ad).slice(0, 150) }
+function sarkiSeciliGoster(s){
+  const k = $('sarkiSecili'); if(!k) return;
+  sarkiSecim = s || null;
+  if(!s){ if(sarkiCalan && k.contains(sarkiCalan)) sarkiDur(); k.hidden = true; return }
+  const im = k.querySelector('img'); im.hidden = !s.kapak; if(s.kapak) im.src = s.kapak;
+  k.querySelector('b').textContent = s.ad; k.querySelector('small').textContent = s.sanatci;
+  const o = k.querySelector('.oynat'); o.hidden = !s.onizleme; o.textContent = '▶'; o.onclick = () => sarkiCal(o, s.onizleme);
+  k.hidden = false;
+}
+function sarkiSec(s){ $('sarki').value = sarkiYaz(s); sarkiListeKapat(); sarkiSeciliGoster(s); taslakKaydet() }
+async function sarkiAra(q){
+  const no = ++sarkiSira; let j;
+  try{
+    const r = await fetch('https://itunes.apple.com/search?' + new URLSearchParams({ term: q, media: 'music', entity: 'song', limit: '6', country: 'tr' }));
+    if(!r.ok) throw 0; j = await r.json();
+  }catch(e){ if(no === sarkiSira) sarkiListeKapat(); return }
+  if(no !== sarkiSira || $('sarki').value.trim() !== q || !document.querySelector('.p.on[data-p="icerik"]')) return;
+  const ul = $('sarkiSonuc'); sarkiDur(); ul.textContent = '';
+  const liste = (j && j.results || []).filter(x => x && x.trackName && x.artistName).slice(0, 6).map(x => ({
+    ad: String(x.trackName), sanatci: String(x.artistName),
+    kapak: /^https:\/\//.test(x.artworkUrl100 || '') ? x.artworkUrl100 : '',
+    onizleme: /^https:\/\//.test(x.previewUrl || '') ? x.previewUrl : '' }));
+  if(!liste.length) ul.appendChild(el('li', 'bos', 'Bulunamadı. Yazdığın haliyle kaydedilir.'));
+  liste.forEach(s => {
+    const li = el('li'); li.setAttribute('role', 'option');
+    const b = el('button', 'sec'); b.type = 'button';
+    if(s.kapak){ const im = el('img'); im.src = s.kapak; im.alt = ''; im.loading = 'lazy'; b.appendChild(im) }
+    const t = el('span'); t.appendChild(el('b', null, s.ad)); t.appendChild(el('small', null, s.sanatci)); b.appendChild(t);
+    b.onclick = () => sarkiSec(s);
+    li.appendChild(b);
+    if(s.onizleme){ const o = el('button', 'oynat', '▶'); o.type = 'button'; o.setAttribute('aria-label', s.ad + ' önizlemesini dinle'); o.onclick = () => sarkiCal(o, s.onizleme); li.appendChild(o) }
+    ul.appendChild(li);
+  });
+  ul.hidden = false; $('sarki').setAttribute('aria-expanded', 'true');
+}
+$('sarki').addEventListener('input', () => {
+  const q = $('sarki').value.trim();
+  if(sarkiSecim && $('sarki').value !== sarkiYaz(sarkiSecim)) sarkiSeciliGoster(null);
+  clearTimeout(sarkiZaman); sarkiSira++;
+  if(q.length < 2){ sarkiListeKapat(); return }
+  sarkiZaman = setTimeout(() => sarkiAra(q), 350);
+});
+$('sarki').addEventListener('keydown', e => {
+  const ul = $('sarkiSonuc'), ilk = ul.hidden ? null : ul.querySelector('button.sec');
+  if(e.key === 'Enter'){ e.preventDefault(); if(ilk) ilk.click() }
+  else if(e.key === 'Escape') sarkiListeKapat();
+  else if(e.key === 'ArrowDown' && ilk){ e.preventDefault(); ilk.focus() }
+});
+$('sarkiSonuc').addEventListener('keydown', e => {
+  const tum = [...$('sarkiSonuc').querySelectorAll('button.sec')], i = tum.indexOf(document.activeElement);
+  if(e.key === 'Escape'){ sarkiListeKapat(); $('sarki').focus() }
+  else if(e.key === 'ArrowDown' && i >= 0){ e.preventDefault(); (tum[i + 1] || tum[i]).focus() }
+  else if(e.key === 'ArrowUp' && i >= 0){ e.preventDefault(); i ? tum[i - 1].focus() : $('sarki').focus() }
+});
+document.addEventListener('click', e => { if(!e.target.closest || !e.target.closest('.sarkiKutu')) sarkiListeKapat() });
 $('iletisimT').textContent = C.ILETISIM || '';
 $('footF').textContent = 'Bozok Üniversitesi ' + (C.FAKULTE || '');
 
@@ -980,7 +1088,7 @@ async function basla(){
     muhur = new Date(j.muhurTarihi); acilis = new Date(j.acilisTarihi); tarihleriYaz(); lastS = -2; sayac();
     $('letters').textContent = j.sayi + ' kişi';
     kelimeler(j.kelimeler || []);
-    if(j.digerSecenegi === false) [...$('bolum').options].forEach(o => { if(o.value === 'Diğer') o.remove() });
+    if(j.digerSecenegi === false){ [...$('bolum').options].forEach(o => { if(o.value === 'Diğer' && $('bolum').value !== 'Diğer') o.remove() }); cipleriCiz() }
     if(j.acik){ galeri(j.girdiler || []); $('heroCta').textContent = 'KAPSÜLÜ GÖR'; $('heroCta').href = '#acilis'; $('introT').textContent = 'Senin gönderin'; $('introP').textContent = 'Giriş yaparak kapsüle ne bıraktığını görebilirsin.' }
   }catch(e){ $('letters').textContent = '—'; git('giris'); return hataYaz('Kapsüle bağlanılamadı. Sayfayı yenile.') }
   if(DEMO){
