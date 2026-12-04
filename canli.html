@@ -67,7 +67,7 @@ if(C.FAKULTE) $('fak').textContent = C.FAKULTE;
 
 /* QR: afişteki tasarımın aynısı (H düzeyi hata düzeltme, kare bulucular, ortada kapsül simgesi) */
 (function(){
-  const satirlar = '1fda04ea7f|10574adf41|174c9b415d|1754fad05d|175d05e65d|10563da341|1fd555557f|0004afa800|02438b163b|1ca39c82eb|1b6721415f|0c3fa6ca12|05e4a3b9c8|1caa475069|00f69ab455|0420b9ee72|1efd0130ef|0e14ec3551|09d6efa14b|1e2750b637|07dbd83d79|0d082038c5|0ac1c4acbf|1dbaf968d8|0f5540c761|0fbd2766a7|14eeaf27cd|0e945d6953|1cdb9583f6|001e1ebf13|1fcb950f57|104498a115|1749e8b9f8|175c2a309b|174bb27795|1048d03948|1fcfec3be3'.split('|');
+  const satirlar = '1fd717d1a7f|1057f563941|175d94f6f5d|174fe11225d|1744b21d65d|10537c1b141|1fd5555557f|0013efb2700|075d992aae7|149cac88f77|14721b66960|08bd67843da|0d774b1eb4d|129165c38b7|05615f309b8|12090119078|08f8e2ec8ad|069fb2a1677|1e790aaf59c|1591b8001d9|06fcfc4a4b4|1d9069fdbd7|0e6d2a3f938|061bbc1f013|1ccef04da21|1b942c75afb|1b7ff6bfd90|0e3885b971b|13c5ec7faad|1b11c8a6d3b|16444697ed2|11858b363cb|1748adbaff5|0010118db13|1fc352dbb58|10438e47f1b|17552f6c1fd|175577dd4af|175b08e33f6|1040f89255e|1fcf9d6faf0'.split('|');
   const M = satirlar.map(h => [...h].map(c => parseInt(c, 16).toString(2).padStart(4, '0')).join('').slice(-satirlar.length));
   const n = M.length, b = 4, t = n + 2*b, mr = n >> 1, y = 3, k = '#15181c', d = 0.07;
   const bul = (r,c) => (r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7), orta = (r,c) => Math.abs(r-mr)<=y && Math.abs(c-mr)<=y;
