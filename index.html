@@ -837,7 +837,7 @@ $('silBtn').onclick = () => { $('silOnay').hidden = false };
 $('silVazgec').onclick = () => { $('silOnay').hidden = true };
 $('silEvet').onclick = async () => { try{ await api('sil'); ben.gonderi = null; toast('Gönderin silindi.'); genelYenile(); await formuDoldur(null) }catch(err){ hataYaz(err.message) } };
 $('cikis').onclick = () => cikis();
-$('ozetimBtn').onclick = async () => { $('ozetimBtn').disabled = true; try{ const r = await api('ozetim'); kisiselWrapped(r.ozet, true) }catch(e){ hataYaz(e.message) } finally{ $('ozetimBtn').disabled = false } };
+$('ozetimBtn').onclick = async () => { $('ozetimBtn').disabled = true; try{ const r = await api('ozetim'); kisiselWrapped(r.ozet, false) }catch(e){ hataYaz(e.message) } finally{ $('ozetimBtn').disabled = false } };
 
 /* ───── hikâye oynatıcı: dokun = sonraki/önceki, basılı tut = durdur ───── */
 const RENK = ['#3a1a2a', '#1d2a3a', '#2a2a1a', '#1a2f2a', '#2b1530', '#1d2233'];
