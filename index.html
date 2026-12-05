@@ -333,7 +333,7 @@ h1{font-size:clamp(34px,10vw,46px)}h2{font-size:clamp(27px,8vw,36px)}
 #acilisA .yaz{position:absolute;left:0;right:0;bottom:calc(14% + env(safe-area-inset-bottom));text-align:center;font:600 13px Jost,sans-serif;letter-spacing:.32em;color:var(--altin);opacity:0;transition:opacity .5s}
 #acilisA.titre .yaz,#acilisA.ac .yaz{opacity:1}
 #acilisA .gec{position:absolute;right:18px;top:calc(18px + env(safe-area-inset-top));font:500 13px Jost,sans-serif;color:#ffffff8c}
-.oniz .canliRozet{visibility:hidden}
+.oniz .canliRozet{visibility:hidden}.oniz #gKutu{display:none}
 .onizBant{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translateX(-50%);z-index:40;background:#e8c27a;color:#1a1408;font:600 12px Jost,sans-serif;padding:5px 12px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 14px #0007}
 </style>
   <section class="kart galeriK" data-k="galeri">
@@ -523,7 +523,7 @@ let OLC = null, sonAdim = '', gonderiliyor = false;
   let kuyruk = [], son = Date.now();
   const ekle = (t, a, d) => { const z = Math.round((Date.now() - son) / 1000); son = Date.now(); if(kuyruk.length < 60) kuyruk.push({ t, a: a || '', z, d: d || '' }) };
   const yolla = beacon => {
-    if(DEMO || !kuyruk.length) return;
+    if(DEMO || ONIZ || !kuyruk.length) return;
     if(!beacon && gonderiliyor) return setTimeout(() => yolla(), 4000);
     const govde = JSON.stringify({ islem: 'olcum', veri: { o, k, s: stil, c: cihaz, i: sistem, b: tarayici, e: kuyruk.splice(0, 30) } });
     try{
