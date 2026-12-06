@@ -211,6 +211,7 @@ h1{font-size:clamp(34px,10vw,46px)}h2{font-size:clamp(27px,8vw,36px)}
     <div class="ilham" id="ilham"><button type="button">Şu an seni en çok ne yoruyor?</button><button type="button">Bu yıl öğrendiğin en önemli şey</button><button type="button">Bir yıl sonra nerede olmak istersin?</button><button type="button">Şu an kime teşekkür etmek istersin?</button><button type="button">Unutmak istemediğin bir an</button></div>
     <textarea class="mektup" id="mektup" maxlength="10000" placeholder="Sevgili ben, umarım…" aria-label="Gelecekteki sana mektup"></textarea>
     <div class="sayac" id="lc">0 / 10000</div>
+    <p class="ozelUyari">Sağlık, din, siyasi görüş gibi özel bilgilerini ya da başkalarının kişisel bilgilerini yazma.</p>
     <div class="ekler">
       <label>
         <input type="file" id="dosyaFoto" accept="image/*" multiple hidden><b>＋</b>Fotoğraf</label>
@@ -240,6 +241,7 @@ h1{font-size:clamp(34px,10vw,46px)}h2{font-size:clamp(27px,8vw,36px)}
 @keyframes salla{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .muhurle i{position:absolute;inset:0;background:#ffffff2e;transform-origin:left;transform:scaleX(0)}
 .muhurle span{position:relative}
+.ozelUyari{font-size:11.5px;line-height:1.35;color:#8a909b;margin:4px 0 0}
 .dersNot{font-size:11.5px;line-height:1.45;color:#8a909b;border-top:1px solid #ffffff14;padding-top:10px;margin:4px 0 0}.dersNot b{color:var(--sis);font-weight:500}
 .kuyruk{font-size:13px;color:var(--krem);background:#ffffff0d;border-radius:12px;padding:10px 12px;margin-top:8px}
 .kuyruk b{display:block}
@@ -254,10 +256,11 @@ h1{font-size:clamp(34px,10vw,46px)}h2{font-size:clamp(27px,8vw,36px)}
       <div><p class="etik">Nasıl görüneceksin?</p><div class="ikili" id="gorunum"><button type="button" data-v="ad" aria-pressed="true">Adımla</button><button type="button" data-v="anonim" aria-pressed="false">İsimsiz</button></div></div>
       <div><p class="etik">Açılış günü kim görsün?</p><div class="ikili" id="gorunurluk"><button type="button" data-v="ozel" aria-pressed="true">Sadece ben</button><button type="button" data-v="herkes" aria-pressed="false">Herkes</button></div></div>
     </div>
-    <label class="onayK"><input type="checkbox" id="onay"> <span><b>Aydınlatma metnini okudum, kabul ediyorum.</b> <button type="button" id="kuralAc2">Metni oku</button></span></label>
+    <label class="onayK"><input type="checkbox" id="onay"> <span><b>18 yaşından büyüğüm, aydınlatma metnini okudum.</b> <button type="button" id="kuralAc2">Metni oku</button></span></label>
+    <label class="onayK"><input type="checkbox" id="riza"> <span><b>Bıraktıklarımın işlenmesine ve Google sunucularında (yurt dışı) saklanmasına açık rıza veriyorum.</b></span></label>
     <label class="onayK"><input type="checkbox" id="mailIzni" checked> <span>Açılış günü bıraktıklarım e-postama gelsin.</span></label>
     <label class="onayK" id="alintiSatir"><input type="checkbox" id="alintiIzni"> <span>İsteğe bağlı: yazdığım cümle ders sunumunda <b>isimsiz</b> alıntılanabilir.</span></label>
-    <p class="dersNot">Bu etkinlik, Bozok Üniversitesi İletişim Fakültesi <b>Etkinlik Yönetimi</b> dersi kapsamında öğrenciler tarafından hazırlanan bir ders projesidir; üniversitenin resmî bir uygulaması değildir. Katılım tamamen gönüllüdür, hiçbir ders notunu etkilemez. Mühürlenene kadar istediğin an düzenleyip silebilirsin; mühürlendikten sonra silme talebi, şikâyet ya da önerin için <b class="iletisimY"></b> adresine yazabilirsin.</p>
+    <p class="dersNot">Etkinlik Yönetimi dersi kapsamında öğrencilerin hazırladığı bir ders projesidir; üniversitenin resmî uygulaması değildir. Katılım gönüllüdür, not etkilemez. Mühürlenene kadar düzenleyip silebilirsin; sonrasında silme talebi, şikâyet ya da önerin için: <b class="iletisimY"></b></p>
     <p class="hata" data-hata></p>
     <div class="kuyruk" id="kuyruk" role="status" aria-live="polite" hidden></div>
 </div>
@@ -378,12 +381,12 @@ h1{font-size:clamp(34px,10vw,46px)}h2{font-size:clamp(27px,8vw,36px)}
 </style>
   <div class="alt-sayfa" id="kuralSayfa" role="dialog" aria-modal="true" aria-labelledby="kuralBaslik"><div>
     <h3 id="kuralBaslik">Aydınlatma metni ve kurallar</h3>
-    <p style="margin-bottom:6px"><b>Bu site, Bozok Üniversitesi İletişim Fakültesi Etkinlik Yönetimi dersi için öğrenciler tarafından hazırlanan bir ders projesidir.</b> Üniversitenin resmî bir uygulaması değildir; katılım gönüllüdür ve hiçbir notu etkilemez.</p><h4>1. Ne topluyoruz?</h4><p>Google hesabından adın ve e-posta adresin; senin bıraktığın kelime, şarkı, mektup, bölüm bilgisi ve yüklediğin dosyalar (fotoğraf, ses kaydı, belge). Gönderinle birlikte hangi afiş ya da linkten geldiğin de kaydedilir. Ayrıca siteyi geliştirmek ve ders raporu için <b>isimsiz kullanım istatistikleri</b> tutulur (cihaz türü, hangi adıma kadar ilerlendiği, isteğe bağlı memnuniyet puanı). IP adresi ya da konum toplanmaz.</p>
-    <h4>2. Neden?</h4><p>Kapsülü oluşturmak, açılış günü bıraktıklarını e-postana geri göndermek ve seçersen açılışta diğer katılımcılarla paylaşmak. Ders projesinin sunumunda yalnızca toplu ve isimsiz bilgiler kullanılır (katılımcı sayısı, kelime ve şarkı listeleri, bölüm dağılımı, hangi afişten gelindiği). Ayrıca izin verirsen, yazdığın cümle sunumda <b>isimsiz</b> alıntılanabilir; bu izin isteğe bağlıdır ve mühürlenene kadar geri alınabilir.</p>
+    <p style="margin-bottom:6px"><b>Bu site, Bozok Üniversitesi İletişim Fakültesi Etkinlik Yönetimi dersi için öğrenciler tarafından hazırlanan bir ders projesidir.</b> Üniversitenin resmî bir uygulaması değildir; katılım gönüllüdür ve hiçbir notu etkilemez. <b>Veri sorumlusu</b> bu dersin öğrenci proje ekibidir; iletişim: <b class="iletisimY"></b>. Katılmak için 18 yaşından büyük olmalısın.</p><h4>1. Ne topluyoruz?</h4><p>Google hesabından adın ve e-posta adresin; senin bıraktığın kelime, şarkı, mektup, bölüm bilgisi ve yüklediğin dosyalar (fotoğraf, ses kaydı, belge). Gönderinle birlikte hangi afiş ya da linkten geldiğin de kaydedilir. Ayrıca siteyi geliştirmek ve ders raporu için <b>isimsiz kullanım istatistikleri</b> tutulur (cihaz türü, hangi adıma kadar ilerlendiği, isteğe bağlı memnuniyet puanı). IP adresi ya da konum toplanmaz. Mektubuna sağlık, din, siyasi görüş gibi <b>özel nitelikli</b> bilgiler ya da başkalarının kişisel bilgilerini yazmamanı rica ederiz.</p>
+    <h4>2. Neden?</h4><p>Kapsülü oluşturmak, açılış günü bıraktıklarını e-postana geri göndermek ve seçersen açılışta diğer katılımcılarla paylaşmak. Ders projesinin sunumunda yalnızca toplu ve isimsiz bilgiler kullanılır (katılımcı sayısı, kelime ve şarkı listeleri, bölüm dağılımı, hangi afişten gelindiği). Ayrıca izin verirsen, yazdığın cümle sunumda <b>isimsiz</b> alıntılanabilir; bu izin isteğe bağlıdır ve mühürlenene kadar geri alınabilir. Hukuki sebep: KVKK m.5/1 uyarınca senin <b>açık rızan</b>.</p>
     <h4>3. Kim görür?</h4><p>İçeriğini yalnızca kapsül yöneticisi görebilir. İsimsiz katılsan bile yönetici kimliğini görebilir; bu, kötüye kullanıma karşı bir güvenlik önlemidir. "Sadece ben" seçersen açılışta içeriğin yalnızca sana döner.</p>
     <h4>4. Kurallar</h4><p>Hakaret, nefret söylemi, taciz, başkasına ait kişisel bilgi ya da izinsiz fotoğraf ve yasa dışı içerik yasaktır. Kurallara aykırı içerik silinir; gerekli durumlarda kimlik bilgisi üniversite yönetimiyle paylaşılabilir.</p>
-    <h4>5. Saklama</h4><p>Veriler kapsülün kendi Google hesabında (Drive ve E-Tablolar) gizli olarak saklanır ve açılıştan 3 ay sonra silinir.</p>
-    <h4>6. Hakların</h4><p>Mühürlenene kadar gönderini düzenleyebilir ya da silebilirsin. Sonrasında silinmesini <b class="iletisimY"></b> adresine yazarak isteyebilirsin. <a href="gizlilik.html" target="_blank" rel="noopener">Metnin tamamı</a></p>
+    <h4>5. Saklama ve yurt dışına aktarım</h4><p>Veriler kapsülün kendi Google hesabında (Drive ve E-Tablolar) gizli olarak saklanır ve açılıştan 3 ay sonra silinir. Google'ın sunucuları yurt dışında olabildiği için verilerin yurt dışında saklanır; bunun için KVKK m.9 uyarınca ayrıca <b>açık rızanı</b> istiyoruz. Satılmaz, reklamda kullanılmaz.</p>
+    <h4>6. Hakların (KVKK m.11)</h4><p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme, itiraz etme ve zararın giderilmesini talep etme hakların var. Mühürlenene kadar gönderini kendin düzenleyebilir ya da silebilirsin; açık rızanı da geri alabilirsin. Sonrası için <b class="iletisimY"></b> adresine yaz; en geç 30 gün içinde yanıtlarız. Kişisel Verileri Koruma Kurulu'na şikâyet hakkın saklıdır. <a href="gizlilik.html" target="_blank" rel="noopener">Metnin tamamı</a></p>
     <div class="alttaki"><button class="dugme" type="button" id="kuralKapat">Tamam</button></div>
   </div></div>
 </div></div>
@@ -449,6 +452,7 @@ h2{font-size:clamp(21px,min(8vw,calc(var(--vh)*4.8)),36px);margin-bottom:calc(va
 /* çok kısa ekranlar (iPhone SE, yatay telefon) */
 @media (max-width:350px){.ikiSoru{gap:7px}.ikiSoru .ikili{gap:4px}.ikiSoru .ikili button{font-size:12px}.kart{padding-left:16px;padding-right:16px}}
 @media (max-height:680px){
+  #bolumCip{margin-bottom:6px!important}.kart[data-k=muhur] h2{margin-bottom:6px}.kart[data-k=muhur] .onayK{margin-bottom:5px!important}
   .kapsulAlan{width:min(70vw,calc(var(--vh)*28))}
   .kapak h1{font-size:calc(var(--vh)*5.8)}
   .kapak .alt{font-size:13.5px;margin-bottom:calc(var(--vh)*1)}
@@ -717,7 +721,7 @@ async function formuDoldur(g){
     gorunum: g && g.gorunum === 'anonim' ? 'anonim' : 'ad', gorunurluk: g ? g.gorunurluk || 'ozel' : 'ozel', mailIzni: g ? g.mailIzni !== false : true, alintiIzni: g ? !!g.alintiIzni : false });
   if(g && g.bolum && !BOLUMLER.includes(g.bolum)) BOLUMLER.splice(BOLUMLER.length - 1, 0, g.bolum);
   bolumCiz();
-  $('onay').checked = !!g;
+  $('onay').checked = !!g; $('riza').checked = !!g;
   const eski = g && g.dosyalar && g.dosyalar.length;
   $('eskiAlan').hidden = !eski; $('koru').checked = true; $('eskiListe').textContent = eski ? g.dosyalar.map(f => f.ad).join(', ') : '';
   let adim = 'kelime';
@@ -883,8 +887,9 @@ function bolumCiz(){ $('bolumCip').innerHTML = BOLUMLER.filter(b => digerAcik ||
 $('bolumCip').onclick = e => { const b = e.target.closest('button'); if(!b) return; durum.bolum = durum.bolum === b.dataset.v ? '' : b.dataset.v; secimCiz(); taslakKaydet() };
 ['gorunum', 'gorunurluk'].forEach(id => $(id).onclick = e => { const b = e.target.closest('button'); if(!b) return; durum[id] = b.dataset.v; secimCiz(); taslakKaydet() });
 ['mailIzni', 'alintiIzni'].forEach(id => $(id).onchange = () => { durum[id] = $(id).checked; taslakKaydet() });
-const muhurHazir = () => { $('muhurBtn').classList.toggle('bekle', !$('onay').checked) };
-$('onay').onchange = muhurHazir;
+const onayTam = () => $('onay').checked && $('riza').checked;
+const muhurHazir = () => { $('muhurBtn').classList.toggle('bekle', !onayTam()) };
+$('onay').onchange = muhurHazir; $('riza').onchange = muhurHazir;
 const kuralAc = () => { $('kuralSayfa').classList.add('on'); $('kuralKapat').focus() };
 $('kuralAc1').onclick = $('kuralAc2').onclick = e => { e.preventDefault(); kuralAc() };
 $('kuralKapat').onclick = () => $('kuralSayfa').classList.remove('on');
@@ -893,23 +898,24 @@ let basZ = null, basT = 0;
 const dolum = $('dolum');
 const birak = () => { cancelAnimationFrame(basZ); basZ = null; dolum.style.transition = 'transform .3s'; dolum.style.transform = 'scaleX(0)'; if(!gonderiliyor) $('muhurT').textContent = 'Basılı tut, mühürle' };
 function onayUyar(){
-  const l = $('onay').closest('label'); l.classList.remove('salla'); void l.offsetWidth; l.classList.add('salla');
-  l.scrollIntoView({ block: 'center', behavior: 'smooth' }); toast('Önce “okudum, kabul ediyorum” kutusuna dokun 👆');
+  const k = !$('onay').checked ? $('onay') : $('riza'); const l = k.closest('label'); l.classList.remove('salla'); void l.offsetWidth; l.classList.add('salla');
+  l.scrollIntoView({ block: 'center', behavior: 'smooth' }); toast(!$('onay').checked ? 'Önce “aydınlatma metnini okudum” kutusuna dokun 👆' : 'Mühürlemek için açık rıza kutusunu da işaretle 👆');
   if(navigator.vibrate) navigator.vibrate([30, 40, 30]);
 }
 $('muhurBtn').addEventListener('pointerdown', e => {
   if(gonderiliyor) return; e.preventDefault();
-  if(!$('onay').checked) return onayUyar();
+  if(!onayTam()) return onayUyar();
   basT = performance.now(); dolum.style.transition = 'none'; $('muhurT').textContent = 'Mühürleniyor…';
   const f = t => { const o = Math.min(1, (t - basT) / 1100); dolum.style.transform = `scaleX(${o})`; if(o < 1) basZ = requestAnimationFrame(f); else { basZ = null; if(navigator.vibrate) navigator.vibrate(40); gonder() } };
   basZ = requestAnimationFrame(f);
 });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(x => $('muhurBtn').addEventListener(x, () => { if(!basZ) return; const kisa = performance.now() - basT < 600; birak(); if(kisa && x === 'pointerup'){ $('muhurBtn').classList.remove('ipucu'); void $('muhurBtn').offsetWidth; $('muhurBtn').classList.add('ipucu'); toast('Parmağını biraz basılı tut, dolunca mühürlenir ⏳') } }));
-$('muhurBtn').addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(!$('onay').checked) return onayUyar(); gonder() } });
+$('muhurBtn').addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(!onayTam()) return onayUyar(); gonder() } });
 $('muhurBtn').addEventListener('contextmenu', e => e.preventDefault());
 
 function dogrula(){
-  if(!$('onay').checked) return 'Mühürlemek için aydınlatma metnini onaylamalısın.';
+  if(!$('onay').checked) return 'Mühürlemek için aydınlatma metnini okuduğunu onaylamalısın.';
+  if(!$('riza').checked) return 'Mühürlemek için açık rıza kutusunu işaretlemelisin.';
   if(!$('kelime').value.trim() && !$('sarki').value.trim() && !$('mektup').value.trim() && !secilen.length && !eskiSayisi()) return 'Kapsüle en az bir şey bırak: tek bir kelime bile yeter.';
   return '';
 }
