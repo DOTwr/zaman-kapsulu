@@ -241,6 +241,8 @@ h1{font-size:clamp(34px,10vw,46px)}h2{font-size:clamp(27px,8vw,36px)}
 @keyframes salla{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .muhurle i{position:absolute;inset:0;background:#ffffff2e;transform-origin:left;transform:scaleX(0)}
 .muhurle span{position:relative}
+.muhurle.ilerliyor i{background:#e8c27a55;transition:transform .4s ease-out}
+.muhurle.birak i{background:#ffffff40}
 .ozelUyari{font-size:11.5px;line-height:1.35;color:#8a909b;margin:4px 0 0}
 .dersNot{font-size:11.5px;line-height:1.45;color:#8a909b;border-top:1px solid #ffffff14;padding-top:10px;margin:4px 0 0}.dersNot b{color:var(--sis);font-weight:500}
 .kuyruk{font-size:13px;color:var(--krem);background:#ffffff0d;border-radius:12px;padding:10px 12px;margin-top:8px}
@@ -551,8 +553,11 @@ function tik(){ if(!sesAcik || !ac || !bufs) return; const s = ac.createBufferSo
 function gum(){ if(!sesAcik || !ac) return; const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(140, ac.currentTime); o.frequency.exponentialRampToValueAtTime(45, ac.currentTime + .5); g.gain.setValueAtTime(.6, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .6); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .65) }
 function cin(){ if(!sesAcik || !ac) return; [1318, 1760, 2093].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09; o.frequency.value = f; g.gain.setValueAtTime(.08, t); g.gain.exponentialRampToValueAtTime(.0001, t + .6); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .62) }) }
 function sesAyarla(v){ sesAcik = v; if(v) sesKur(); document.querySelectorAll('.dalga').forEach(d => d.setAttribute('opacity', v ? '1' : '.3')); ['sesB', 'sesK'].forEach(id => $(id).setAttribute('aria-label', v ? 'Sesi kapat' : 'Tik-tak sesini aç')); try{ localStorage.setItem('zk-ses', v ? '1' : '0') }catch(e){} }
-$('sesB').onclick = $('sesK').onclick = e => { e.stopPropagation(); sesAyarla(!sesAcik) };
-addEventListener('pointerdown', function ilk(e){ removeEventListener('pointerdown', ilk, true); let tercih = null; try{ tercih = localStorage.getItem('zk-ses') }catch(x){} if(tercih !== '0' && !e.target.closest('#sesB,#sesK')) sesAyarla(true) }, true);
+$('sesB').onclick = $('sesK').onclick = e => { e.stopPropagation(); const d = document.querySelector('.dalga'); sesAyarla(!(d && d.getAttribute('opacity') === '1')) };
+let sesTercih = null; try{ sesTercih = localStorage.getItem('zk-ses') }catch(x){}
+if(sesTercih !== '0') document.querySelectorAll('.dalga').forEach(d => d.setAttribute('opacity', '1'));
+function ilkDokunus(e){ removeEventListener('pointerdown', ilkDokunus, true); removeEventListener('keydown', ilkDokunus, true); if(sesTercih !== '0' && !(e.target.closest && e.target.closest('#sesB,#sesK'))) sesAyarla(true) }
+addEventListener('pointerdown', ilkDokunus, true); addEventListener('keydown', ilkDokunus, true);
 
 /* ───── kar ❄ (yönetim panelinden: kapali / hafif / yogun / tipi) ───── */
 const KAR = (function(){
@@ -906,7 +911,7 @@ $('muhurBtn').addEventListener('pointerdown', e => {
   if(gonderiliyor) return; e.preventDefault();
   if(!onayTam()) return onayUyar();
   basT = performance.now(); dolum.style.transition = 'none'; $('muhurT').textContent = 'Mühürleniyor…';
-  const f = t => { const o = Math.min(1, (t - basT) / 1100); dolum.style.transform = `scaleX(${o})`; if(o < 1) basZ = requestAnimationFrame(f); else { basZ = null; if(navigator.vibrate) navigator.vibrate(40); gonder() } };
+  const f = t => { const o = Math.min(1, (t - basT) / 1100); dolum.style.transform = `scaleX(${o})`; if(o < 1) basZ = requestAnimationFrame(f); else { basZ = null; if(navigator.vibrate) navigator.vibrate(40); $('muhurBtn').classList.add('birak'); $('muhurT').textContent = '✓ Tamam, bırakabilirsin'; gonder() } };
   basZ = requestAnimationFrame(f);
 });
 ['pointerup', 'pointerleave', 'pointercancel'].forEach(x => $('muhurBtn').addEventListener(x, () => { if(!basZ) return; const kisa = performance.now() - basT < 600; birak(); if(kisa && x === 'pointerup'){ $('muhurBtn').classList.remove('ipucu'); void $('muhurBtn').offsetWidth; $('muhurBtn').classList.add('ipucu'); toast('Parmağını biraz basılı tut, dolunca mühürlenir ⏳') } }));
@@ -925,8 +930,10 @@ async function gonder(){
   const h = dogrula(); if(h){ birak(); return hataYaz(h) }
   if(gonderiliyor) return;
   gonderiliyor = true; const t = $('muhurT'), kuyruk = $('kuyruk'); hataYaz('');
-  t.textContent = secilen.length ? 'Dosyalar yükleniyor…' : 'Mühürleniyor…';
-  let sayacZ = null;
+  const btn = $('muhurBtn'); let sayacZ = null, ilerZ = null, ilerYuzde = 0;
+  const ilerle = y => { ilerYuzde = y; dolum.style.transition = 'transform .4s ease-out'; dolum.style.transform = `scaleX(${y / 100})` };
+  setTimeout(() => { if(gonderiliyor){ btn.classList.remove('birak'); btn.classList.add('ilerliyor'); ilerle(3) } }, 900);
+  if(!btn.classList.contains('birak')) t.textContent = secilen.length ? 'Dosyalar yükleniyor…' : 'Mühürleniyor…';
   try{
     const v = { onay: true, onaySurumu: SURUM, mailIzni: $('mailIzni').checked, alintiIzni: $('alintiIzni').checked, gorunum: durum.gorunum,
       gorunenAd: durum.gorunum === 'anonim' ? '' : (ben && ben.kullanici.ad || ''), bolum: durum.bolum, sinif: '',
@@ -938,15 +945,17 @@ async function gonder(){
     v.istekId = sonIstek.id;
     v.dosyalar = await Promise.all(secilen.map(async f => ({ ad: f.name, tur: f.type, veri: await oku(f), boyut: f.size })));
     const bas = Date.now(); let sirada = false;
-    sayacZ = setInterval(() => { const sn = Math.round((Date.now() - bas) / 1000); if(sn >= 3) t.textContent = (sirada ? 'Sırada… ⏳ ' : secilen.length ? 'Yükleniyor… ' : 'Mühürleniyor… ') + sn + ' sn' }, 1000);
+    const toplam = secilen.reduce((a, f) => a + f.size, 0), tahmin = 4000 + toplam / 120;
+    sayacZ = setInterval(() => { const ms = Date.now() - bas; if(ms < 900) return; const y = Math.max(ilerYuzde, Math.round(3 + 89 * (1 - Math.exp(-2 * ms / tahmin)))); ilerle(y); t.textContent = (sirada ? 'Sırada… ⏳ ' : secilen.length ? 'Yükleniyor… ' : 'Mühürleniyor… ') + '%' + y }, 300);
     if(secilen.length){ kuyruk.hidden = false; kuyruk.innerHTML = '<b>Dosyaların yükleniyor.</b>İnternet hızına göre birkaç saniye ile bir dakika sürebilir. Sayfayı kapatma; kapanırsa bıraktıkların bu cihazda saklı.' }
     const r = await api('gonder', v, { bildir: (n, neden) => { sirada = true; kuyruk.hidden = false; kuyruk.innerHTML = neden === 'ag' ? '<b>Bağlantı bekleniyor.</b>İnternet gelince otomatik iletilecek.' : '<b>Kapsül şu an çok yoğun, sıradasın.</b>Otomatik iletilecek; bir şey yapmana gerek yok.' } });
+    clearInterval(sayacZ); ilerle(100); t.textContent = 'Mühürlendi ✓ %100'; await new Promise(r => setTimeout(r, 450));
     sonIstek = null; taslakSil(); secilen = [];
     ben.gonderi = r.gonderi; genelYenile();
     if(OLC){ OLC.ekle(r.sira ? 'gonderdi' : 'guncelledi'); OLC.yolla() }
     muhurAnimasyonu(() => kisiselWrapped(r.ozet || null, !r.sira));
   }catch(err){ hataYaz(err.message); birak(); if(OLC) OLC.ekle('hata', 'muhur', /yoğun/i.test(err.message) ? 'yogun' : /bağlantı|internet/i.test(err.message) ? 'ag' : /oturum/i.test(err.message) ? 'oturum' : 'diger') }
-  finally{ clearInterval(sayacZ); gonderiliyor = false; kuyruk.hidden = true; t.textContent = 'Basılı tut, mühürle'; dolum.style.transform = 'scaleX(0)' }
+  finally{ clearInterval(sayacZ); gonderiliyor = false; kuyruk.hidden = true; btn.classList.remove('birak', 'ilerliyor'); t.textContent = 'Basılı tut, mühürle'; dolum.style.transition = 'none'; dolum.style.transform = 'scaleX(0)' }
 }
 addEventListener('beforeunload', e => { if(gonderiliyor){ e.preventDefault(); e.returnValue = '' } });
 function muhurAnimasyonu(sonra){
