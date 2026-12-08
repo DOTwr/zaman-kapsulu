@@ -9,11 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="config.js"></script>
-<script>/* Kapı deneyi (A/B): her ziyaretçiye rastgele karanlık (gece) ya da aydınlık (safak) açılış; cihazda hatırlanır */
-(function(){var v='',z=false;try{var q=new URLSearchParams(location.search).get('kapi');if(q==='gece'||q==='safak'){v=q;z=true}else v=localStorage.getItem('zk-kapi')||''}catch(e){}
-if(v!=='gece'&&v!=='safak'){var a=new Uint8Array(1);try{crypto.getRandomValues(a)}catch(e){a[0]=Math.random()*256}v=(a[0]&1)?'safak':'gece'}
-if(!z)try{localStorage.setItem('zk-kapi',v)}catch(e){}
-window.KAPI=v;window.KAPI_ZORLA=z;document.documentElement.classList.add('kapi-'+v)})();</script>
 <style>
 [hidden]{display:none!important}
 :root{color-scheme:dark;--gece:#0b0d12;--gece2:#151925;--altin:#e8c27a;--bordo:#a3243b;--krem:#f3ead8;--sis:#9aa1ad;--hata:#ff8a96}
@@ -53,28 +48,6 @@ h1{font-size:clamp(34px,10vw,46px)}h2{font-size:clamp(27px,8vw,36px)}
 .toast{position:absolute;left:50%;top:calc(62px + env(safe-area-inset-top));transform:translate(-50%,-12px);opacity:0;background:#1d2233;border:1px solid #e8c27a55;border-radius:12px;padding:10px 16px;font-size:14px;z-index:20;transition:.35s;pointer-events:none;max-width:90%;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 #kar{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-/* Kapı deneyi: aydınlık (şafak) açılış — yalnızca kapak ekranında; kapaktan çıkınca gece akışına yumuşakça geçer */
-.sahne::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 26%,#fff8ea 0%,#f7e6c8 42%,#ecc9a2 100%);opacity:0;transition:opacity .9s ease;pointer-events:none}
-html.kapi-safak .sahne:has(.kart.kapak.on)::before{opacity:1}
-html.kapi-safak .kapak{color:#2b2116}
-html.kapi-safak .kapak .alt{color:#6a5a47}
-html.kapi-safak .kapak .yil,html.kapi-safak .kapak .adimlar em{color:#a06b14}
-html.kapi-safak .kapak .adimlar{color:#2b2116}
-html.kapi-safak .kapak .adimlar span{background:#2b21160a;border-color:#2b21161f}
-html.kapi-safak .kapak .geri small,html.kapi-safak .kapak .geri b span{color:#7a6a56}
-html.kapi-safak .kapak .sesK{border-color:#2b211633;background:#2b21160a;color:#2b2116}
-html.kapi-safak .kapak .canliRozet{background:#ffffffa6;border-color:#2b21161f;color:#2b2116}
-html.kapi-safak .kapak .kapsulAlan .hale{background:radial-gradient(closest-side,#ffd27a66,transparent)}
-html.kapi-safak .kapak .kapsulAlan .yorunge{border-color:#a06b1455}
-html.kapi-safak .kapak .kapsul ellipse[fill="#000"]{opacity:.22}
-html.kapi-safak .kapak .dugme.koyu{background:#2b2116;color:#f3ead8}
-html.kapi-safak .kapak .altLink,html.kapi-safak .kapak .altLink a,html.kapi-safak .kapak .altLink button{color:#6a5a47}
-html.kapi-safak .kapak .hata{color:#b0283f}
-html.kapi-safak .kapak .iab{color:#2b2116;background:#a3243b14}
-html.kapi-safak .kapak .iab .satirB a,html.kapi-safak .kapak .iab .satirB button{color:#2b2116;border-color:#2b211633;background:#ffffff80}
-html.kapi-safak .telefon:has(.kart.kapak.on) .kivilcim i{background:#d99a2b}
-#kar{transition:opacity .6s}
-html.kapi-safak body:has(.kart.kapak.on) #kar{opacity:0}
 </style>
 </head>
 <body>
@@ -410,7 +383,7 @@ html.kapi-safak body:has(.kart.kapak.on) #kar{opacity:0}
 </style>
   <div class="alt-sayfa" id="kuralSayfa" role="dialog" aria-modal="true" aria-labelledby="kuralBaslik"><div>
     <h3 id="kuralBaslik">Aydınlatma metni ve kurallar</h3>
-    <p style="margin-bottom:6px"><b>Bu site, Bozok Üniversitesi İletişim Fakültesi Etkinlik Yönetimi dersi için öğrenciler tarafından hazırlanan bir ders projesidir.</b> Üniversitenin resmî bir uygulaması değildir; katılım gönüllüdür ve hiçbir notu etkilemez. <b>Veri sorumlusu</b> bu dersin öğrenci proje ekibidir; iletişim: <b class="iletisimY"></b>. Katılmak için 18 yaşından büyük olmalısın.</p><h4>1. Ne topluyoruz?</h4><p>Google hesabından adın ve e-posta adresin; senin bıraktığın kelime, şarkı, mektup, bölüm bilgisi ve yüklediğin dosyalar (fotoğraf, ses kaydı, belge). Gönderinle birlikte hangi afiş ya da linkten geldiğin de kaydedilir. Ayrıca siteyi geliştirmek ve ders raporu için <b>isimsiz kullanım istatistikleri</b> tutulur (cihaz türü, hangi adıma kadar ilerlendiği, isteğe bağlı memnuniyet puanı, açılışta rastgele gösterilen karanlık/aydınlık tasarım). IP adresi ya da konum toplanmaz. Mektubuna sağlık, din, siyasi görüş gibi <b>özel nitelikli</b> bilgiler ya da başkalarının kişisel bilgilerini yazmamanı rica ederiz.</p>
+    <p style="margin-bottom:6px"><b>Bu site, Bozok Üniversitesi İletişim Fakültesi Etkinlik Yönetimi dersi için öğrenciler tarafından hazırlanan bir ders projesidir.</b> Üniversitenin resmî bir uygulaması değildir; katılım gönüllüdür ve hiçbir notu etkilemez. <b>Veri sorumlusu</b> bu dersin öğrenci proje ekibidir; iletişim: <b class="iletisimY"></b>. Katılmak için 18 yaşından büyük olmalısın.</p><h4>1. Ne topluyoruz?</h4><p>Google hesabından adın ve e-posta adresin; senin bıraktığın kelime, şarkı, mektup, bölüm bilgisi ve yüklediğin dosyalar (fotoğraf, ses kaydı, belge). Gönderinle birlikte hangi afiş ya da linkten geldiğin de kaydedilir. Ayrıca siteyi geliştirmek ve ders raporu için <b>isimsiz kullanım istatistikleri</b> tutulur (cihaz türü, hangi adıma kadar ilerlendiği, isteğe bağlı memnuniyet puanı). IP adresi ya da konum toplanmaz. Mektubuna sağlık, din, siyasi görüş gibi <b>özel nitelikli</b> bilgiler ya da başkalarının kişisel bilgilerini yazmamanı rica ederiz.</p>
     <h4>2. Neden?</h4><p>Kapsülü oluşturmak, açılış günü bıraktıklarını e-postana geri göndermek ve seçersen açılışta diğer katılımcılarla paylaşmak. Ders projesinin sunumunda yalnızca toplu ve isimsiz bilgiler kullanılır (katılımcı sayısı, kelime ve şarkı listeleri, bölüm dağılımı, hangi afişten gelindiği). Ayrıca izin verirsen, yazdığın cümle sunumda <b>isimsiz</b> alıntılanabilir; bu izin isteğe bağlıdır ve mühürlenene kadar geri alınabilir. Hukuki sebep: KVKK m.5/1 uyarınca senin <b>açık rızan</b>.</p>
     <h4>3. Kim görür?</h4><p>İçeriğini yalnızca kapsül yöneticisi görebilir. İsimsiz katılsan bile yönetici kimliğini görebilir; bu, kötüye kullanıma karşı bir güvenlik önlemidir. "Sadece ben" seçersen açılışta içeriğin yalnızca sana döner.</p>
     <h4>4. Kurallar</h4><p>Hakaret, nefret söylemi, taciz, başkasına ait kişisel bilgi ya da izinsiz fotoğraf ve yasa dışı içerik yasaktır. Kurallara aykırı içerik silinir; gerekli durumlarda kimlik bilgisi üniversite yönetimiyle paylaşılabilir.</p>
@@ -552,7 +525,7 @@ let OLC = null, sonAdim = '', gonderiliyor = false;
   const sistem = ios ? 'ios' : /Android/.test(ua) ? 'android' : /Windows/.test(ua) ? 'windows' : /Macintosh/.test(ua) ? 'mac' : /Linux/.test(ua) ? 'linux' : 'diger';
   const tarayici = /Instagram/.test(ua) ? 'instagram' : /WhatsApp/i.test(ua) ? 'whatsapp' : /FBAN|FBAV|FB_IAB|FBIOS/.test(ua) ? 'facebook' : /musical_ly|BytedanceWebview|TikTok/i.test(ua) ? 'tiktok' : /Twitter/i.test(ua) ? 'twitter' : /SamsungBrowser/.test(ua) ? 'samsung' : /Edg\//.test(ua) ? 'edge' : /Firefox|FxiOS/.test(ua) ? 'firefox' : /Chrome|CriOS/.test(ua) ? 'chrome' : /Safari/.test(ua) ? 'safari' : 'diger';
   const cihaz = (/iPad|Tablet/.test(ua) || (ios && !/iPhone|iPod/.test(ua)) || (/Android/.test(ua) && !/Mobile/.test(ua))) ? 'tablet' : /Mobi|iPhone|Android/.test(ua) ? 'telefon' : 'bilgisayar';
-  const stil = window.KAPI_ZORLA ? '' : (window.KAPI || ''); /* kapı deneyi kolu: gece | safak (afiş stili kanal kodundan okunur) */
+  const stil = (k.match(/-(gizem|tatli)$/) || [])[1] || '';
   let kuyruk = [], son = Date.now();
   const ekle = (t, a, d) => { const z = Math.round((Date.now() - son) / 1000); son = Date.now(); if(kuyruk.length < 60) kuyruk.push({ t, a: a || '', z, d: d || '' }) };
   const yolla = beacon => {
