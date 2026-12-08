@@ -53,7 +53,7 @@ body{background:radial-gradient(ellipse at 38% 45%,#171b20 0%,#08090b 60%,#03030
   </div>
   <div class="sag">
     <div class="qr" id="qr" aria-label="Siteye giden QR kod" role="img"></div>
-    <div class="adres">dotwr.github.io/zaman-kapsulu</div>
+    <div class="adres">yilinkapsulu.github.io</div>
     <div class="cagri">Okut, bu dönemi kapsüle bırak.</div>
   </div>
   <div class="bulut" id="bulut"></div>
@@ -67,7 +67,7 @@ if(C.FAKULTE) $('fak').textContent = C.FAKULTE;
 
 /* QR: afişteki tasarımın aynısı (H düzeyi hata düzeltme, kare bulucular, ortada kapsül simgesi) */
 (function(){
-  const satirlar = '1fd717d1a7f|1057f563941|175d94f6f5d|174fe11225d|1744b21d65d|10537c1b141|1fd5555557f|0013efb2700|075d992aae7|149cac88f77|14721b66960|08bd67843da|0d774b1eb4d|129165c38b7|05615f309b8|12090119078|08f8e2ec8ad|069fb2a1677|1e790aaf59c|1591b8001d9|06fcfc4a4b4|1d9069fdbd7|0e6d2a3f938|061bbc1f013|1ccef04da21|1b942c75afb|1b7ff6bfd90|0e3885b971b|13c5ec7faad|1b11c8a6d3b|16444697ed2|11858b363cb|1748adbaff5|0010118db13|1fc352dbb58|10438e47f1b|17552f6c1fd|175577dd4af|175b08e33f6|1040f89255e|1fcf9d6faf0'.split('|');
+  const satirlar = '1fcdc5d77f|105516dd41|174ac3b65d|174a2dff5d|1742766e5d|105ed74d41|1fd555557f|001d484400|01ea13de62|0f90bf711c|1561f47d94|0b810da4b5|1ef16752c7|0fb9e5b394|1f5155578c|059f46d016|1750bc13ee|14be634394|0fd79bbe34|0ca13bb515|05f82f94c7|029e3cb616|15cb1b8f46|1e171069a5|0ff68f1aec|171e31c410|00706242a0|061f911747|1fd182f3f6|00166b6d18|1fd515355c|105cbd1714|175c1625fc|174a1f156c|1749383f6a|1049ef2486|1fcc634657'.split('|');
   const M = satirlar.map(h => [...h].map(c => parseInt(c, 16).toString(2).padStart(4, '0')).join('').slice(-satirlar.length));
   const n = M.length, b = 4, t = n + 2*b, mr = n >> 1, y = 3, k = '#15181c', d = 0.07;
   const bul = (r,c) => (r<7&&c<7)||(r<7&&c>=n-7)||(r>=n-7&&c<7), orta = (r,c) => Math.abs(r-mr)<=y && Math.abs(c-mr)<=y;

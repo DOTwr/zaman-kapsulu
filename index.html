@@ -1093,7 +1093,7 @@ async function hikayeKarti(o){
   x.fillStyle = '#f3ead8'; let fs = 150; x.font = `700 ${fs}px Cinzel, serif`; while(x.measureText(o.kelime || '2026').width > 900 && fs > 60){ fs -= 8; x.font = `700 ${fs}px Cinzel, serif` } x.fillText(o.kelime || '2026', W / 2, 1180);
   if(o.sira){ x.fillStyle = '#e8c27a'; x.font = '300 64px Jost, sans-serif'; x.fillText('Kapsüle giren ' + o.sira + '. kişiyim', W / 2, 1320) }
   x.fillStyle = '#9aa1ad'; x.font = '400 36px Jost, sans-serif'; x.fillText((acilis ? acilis.getFullYear() : 2027) + "'de açılıyor · Sen de bırak", W / 2, 1420);
-  x.fillStyle = '#f3ead8'; x.font = '500 40px Jost, sans-serif'; x.fillText('dotwr.github.io/zaman-kapsulu', W / 2, 1600);
+  x.fillStyle = '#f3ead8'; x.font = '500 40px Jost, sans-serif'; x.fillText('yilinkapsulu.github.io', W / 2, 1600);
   x.fillStyle = '#9aa1ad'; x.font = '400 28px Jost, sans-serif'; x.fillText('Bozok Üniversitesi İletişim Fakültesi', W / 2, 1660);
   return c;
 }
