@@ -283,7 +283,7 @@ const demoOlcum = (() => {
     if(ok && rnd() < (k === 'stant' ? .95 : .82)){ e.push('gonderdi||' + Math.floor(5 + rnd() * 20) + '|', 'wrapped||1|kisisel');
       if(rnd() < .7) e.push('puan||20|' + (rnd() < .55 ? 5 : rnd() < .7 ? 4 : 3)); if(rnd() < .6) e.push('his||4|' + H[Math.floor(rnd() * 5)]); if(rnd() < .25) e.push('paylas||6|paylas') }
     if(rnd() < .2) e.push('wrapped||3|ortak');
-    r.push([t.toISOString(), o, k, (k.match(/-(gizem|tatli)$/) || [])[1] || '', rnd() < .86 ? 'telefon' : 'bilgisayar', rnd() < .45 ? 'ios' : rnd() < .9 ? 'android' : 'windows', ig ? 'instagram' : rnd() < .5 ? 'chrome' : 'safari', e.join(';')]);
+    r.push([t.toISOString(), o, k, rnd() < .5 ? 'gece' : 'safak', rnd() < .86 ? 'telefon' : 'bilgisayar', rnd() < .45 ? 'ios' : rnd() < .9 ? 'android' : 'windows', ig ? 'instagram' : rnd() < .5 ? 'chrome' : 'safari', e.join(';')]);
   }
   return r;
 })();
@@ -762,6 +762,10 @@ function raporCiz(){
     const bl = {}; O.filter(s => s.kc.bolge).forEach(s => { const b = BOLGE_AD[s.kc.bolge] || s.kc.bolge; bl[b] = bl[b] || { gizem: 0, tatli: 0 }; if(s.kc.stil) bl[b][s.kc.stil]++ });
     const blr = Object.entries(bl).map(([k, v]) => [k, v.gizem + v.tatli, 'gizemli ' + v.gizem + ' · tatlı ' + v.tatli]).sort((a, b) => b[1] - a[1]);
     R.append(figur('Bölgelere göre okutma', yatay(blr), 'Hangi bölgede kaç kez okutuldu; yanında iki tasarımın payı.')); ozet('Bölge', blr) }
+  const KAPI_AD = { gece: 'Karanlık açılış (gece)', safak: 'Aydınlık açılış (şafak)' };
+  const kp = {}; O.filter(s => KAPI_AD[s.stil]).forEach(s => { const a = KAPI_AD[s.stil]; kp[a] = kp[a] || [0, 0, 0]; kp[a][0]++; if(s.giris) kp[a][1]++; if(s.gonderdi) kp[a][2]++ });
+  if(Object.keys(kp).length){ const kpr = Object.entries(kp).sort((a, b) => a[0] < b[0] ? 1 : -1).map(([k, [z, g, m]]) => [k, z, g + ' girişe bastı (' + yuzde(g, z) + ') · ' + m + ' mühürledi (' + yuzde(m, z) + ')']);
+    R.append(figur('Kapı deneyi: karanlık mı, aydınlık mı?', yatay(kpr, '#e8c27a'), 'Siteyi açan herkese rastgele iki açılıştan biri gösterildi. Çubuk ziyaret sayısı; yanında girişe basma ve mühürleme oranı. Az kişide fark şans eseri olabilir; “eğilim” olarak yorumla.')); ozet('Kapı deneyi', kpr) }
   const puanlar = O.map(s => s.puan).filter(Boolean);
   if(puanlar.length){ const pr = [5, 4, 3, 2, 1].map(p => ['★'.repeat(p), puanlar.filter(x => x === p).length]);
     R.append(figur('Memnuniyet puanı', yatay(pr, '#e8c27a'), puanlar.length + ' kişi puan verdi (isteğe bağlı, isimsiz). Ortalama ' + (puanlar.reduce((a, b) => a + b, 0) / puanlar.length).toFixed(1).replace('.', ',') + ' / 5.')); ozet('Puan', pr.map(x => [x[0], x[1], ''])) }
