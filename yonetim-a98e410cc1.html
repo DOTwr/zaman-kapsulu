@@ -253,7 +253,7 @@ const demo = (() => {
   const m = new Date(Date.now() + 18*864e5), a = new Date(m); a.setFullYear(a.getFullYear() + 1);
   const g = (id, email, googleAd, gorunum, gorunenAd, bolum, sinif, gorunurluk, mektup, sarki, kelime, dosyalar, durum) =>
     ({ id, email, googleAd, gorunum, gorunenAd, bolum, sinif, gorunurluk, mektup, sarki, kelime, dosyalar: dosyalar || [], durum: durum || 'aktif', mailIzni: true, olusturma: '27.11.2026 14:02', guncelleme: '28.11.2026 09:41', mailGonderildi: '',
-      alintiIzni: /a1b2|c9d0|f7a8/.test(id), renk: { a1b2c3d4: 'gok,mor', e5f6a7b8: 'kehribar', c9d0e1f2: 'kul,gece', a3b4c5d6: 'bordo,gul,limon' }[id] || 'gok', kanal: { a1b2c3d4: 'af-kantin-tatli', e5f6a7b8: 'wa-gzt', c9d0e1f2: 'stant', a3b4c5d6: 'af-giris-gizem', f7a8b9c0: 'ig-hikaye' }[id] || '' });
+      alintiIzni: /a1b2|c9d0|f7a8/.test(id), renk: { a1b2c3d4: 'mavi,mor', e5f6a7b8: 'turuncu', c9d0e1f2: 'gri,lacivert', a3b4c5d6: 'bordo,pembe,sari' }[id] || 'mavi', kanal: { a1b2c3d4: 'af-kantin-tatli', e5f6a7b8: 'wa-gzt', c9d0e1f2: 'stant', a3b4c5d6: 'af-giris-gizem', f7a8b9c0: 'ig-hikaye' }[id] || '' });
   return {
     ayarlar: { muhurTarihi: m.toISOString(), acilisTarihi: a.toISOString(), adminler: ['bozokzamankapsulu@gmail.com'], sahip: 'bozokzamankapsulu@gmail.com', paylasildi: false, kar: 'hafif' },
     kota: 100,
@@ -532,7 +532,7 @@ const KANAL_AD = { stant: 'Stant tableti', 'stant-qr': 'Stant masa QR', sinif: '
   'wa-gzt': 'WhatsApp · Gazetecilik', 'wa-hir': 'WhatsApp · Halkla İlişkiler', 'wa-rts': 'WhatsApp · RTS', 'wa-ym': 'WhatsApp · Yeni Medya', '': 'Kodsuz (doğrudan)' };
 const BOLGE_AD = { giris: 'Giriş holü', kantin: 'Kantin', koridor: 'Derslik koridoru', pano: 'Bölüm panoları' };
 const HIS_AD = { merak: 'Merak', nostalji: 'Nostalji', arkadas: 'Arkadaşım', eglence: 'Eğlenceli göründü', ders: 'Ders / ödev' };
-const RENK_AD = { kehribar: 'Kehribar', gul: 'Gül', bordo: 'Bordo', mercan: 'Mercan', limon: 'Limon', cimen: 'Çimen', zumrut: 'Zümrüt', turkuaz: 'Turkuaz', gok: 'Gök', gece: 'Gece mavisi', mor: 'Mor', kul: 'Kül' };
+const RENK_AD = { kirmizi: 'Kırmızı', turuncu: 'Turuncu', sari: 'Sarı', altin: 'Altın', kahve: 'Kahverengi', pembe: 'Pembe', fusya: 'Fuşya', bordo: 'Bordo', lila: 'Lila', mor: 'Mor', acikyesil: 'Açık yeşil', yesil: 'Yeşil', turkuaz: 'Turkuaz', acikmavi: 'Açık mavi', mavi: 'Mavi', lacivert: 'Lacivert', gri: 'Gri', siyah: 'Siyah', beyaz: 'Beyaz', haki: 'Haki' };
 const STIL_AD = { gizem: 'Gizemli (karanlık)', tatli: 'Tatlı (canlı)' };
 const kanalCoz = k => {
   const m = String(k || '').match(/^af-([a-z0-9-]+?)(?:-(gizem|tatli))?$/);
