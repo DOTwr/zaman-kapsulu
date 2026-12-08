@@ -73,6 +73,8 @@ html.kapi-safak .kapak .hata{color:#b0283f}
 html.kapi-safak .kapak .iab{color:#2b2116;background:#a3243b14}
 html.kapi-safak .kapak .iab .satirB a,html.kapi-safak .kapak .iab .satirB button{color:#2b2116;border-color:#2b211633;background:#ffffff80}
 html.kapi-safak .telefon:has(.kart.kapak.on) .kivilcim i{background:#d99a2b}
+#kar{transition:opacity .6s}
+html.kapi-safak body:has(.kart.kapak.on) #kar{opacity:0}
 </style>
 </head>
 <body>
@@ -616,7 +618,7 @@ const KAR = (function(){
     while(taneler.length < hedef) taneler.push(yeni(taneler.length > 10));
     if(taneler.length > hedef + 20) taneler.length = Math.floor(hedef);
     const ruzgar = -(fırtına > .15 ? .1 + (fırtına - .15) * 3.4 : 0);
-    cx.clearRect(0, 0, W, H); cx.fillStyle = (window.KAPI === 'safak' && document.querySelector('.kart.kapak.on')) ? '#aebdd0' : '#fff';
+    cx.clearRect(0, 0, W, H); cx.fillStyle = '#fff';
     for(const p of taneler){
       const oy = p.y;
       p.s += .02; p.y += p.h * (1 + fırtına * .8); p.x += ruzgar * p.h + Math.sin(p.s) * .3;
