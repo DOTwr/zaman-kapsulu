@@ -538,7 +538,7 @@ const saatAl = d => Number(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour
 const yuzde = (a, b) => b ? '%' + Math.round(100 * a / b) : '–';
 const trTarih = s => { const m = String(s || '').match(/^(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/); return m ? new Date(m[3] + '-' + m[2] + '-' + m[1] + 'T' + m[4] + ':' + m[5] + ':00+03:00') : null };
 const KANAL_AD = { stant: 'Stant tableti', 'stant-qr': 'Stant masa QR', sinif: 'Derste duyuru', canli: 'Sunum ekranı', 'ig-bolum': 'Instagram · bölüm hesabı', 'ig-hikaye': 'Instagram · hikâye kartı',
-  'wa-gzt': 'WhatsApp · Gazetecilik', 'wa-hir': 'WhatsApp · Halkla İlişkiler', 'wa-rts': 'WhatsApp · RTS', 'wa-ym': 'WhatsApp · Yeni Medya', '': 'Kodsuz (doğrudan)' };
+  'wa-gzt': 'WhatsApp · Gazetecilik', 'wa-hir': 'WhatsApp · Halkla İlişkiler', 'wa-rts': 'WhatsApp · RTS', 'wa-ym': 'WhatsApp · Yeni Medya', 'davet-qr': 'Arkadaş daveti · QR', 'davet-link': 'Arkadaş daveti · link', '': 'Kodsuz (doğrudan)' };
 const BOLGE_AD = { giris: 'Giriş holü', kantin: 'Kantin', koridor: 'Derslik koridoru', pano: 'Bölüm panoları' };
 const HIS_AD = { merak: 'Merak', nostalji: 'Nostalji', arkadas: 'Arkadaşım', eglence: 'Eğlenceli göründü', ders: 'Ders / ödev' };
 const RENK_AD = { kirmizi: 'Kırmızı', turuncu: 'Turuncu', sari: 'Sarı', altin: 'Altın', kahve: 'Kahverengi', pembe: 'Pembe', fusya: 'Fuşya', bordo: 'Bordo', lila: 'Lila', mor: 'Mor', acikyesil: 'Açık yeşil', yesil: 'Yeşil', turkuaz: 'Turkuaz', acikmavi: 'Açık mavi', mavi: 'Mavi', lacivert: 'Lacivert', gri: 'Gri', siyah: 'Siyah', beyaz: 'Beyaz', haki: 'Haki' };
@@ -546,7 +546,7 @@ const STIL_AD = { gizem: 'Gizemli (karanlık)', tatli: 'Tatlı (canlı)' };
 const kanalCoz = k => {
   const m = String(k || '').match(/^af-([a-z0-9-]+?)(?:-(gizem|tatli))?$/);
   if(m) return { tur: 'Afiş', bolge: m[1], stil: m[2] || '', ad: 'Afiş · ' + (BOLGE_AD[m[1]] || m[1]) + (m[2] ? ' · ' + STIL_AD[m[2]].split(' ')[0] : '') };
-  const tur = !k ? 'Kodsuz' : /^wa-/.test(k) ? 'WhatsApp' : /^ig-/.test(k) ? 'Instagram' : /^stant/.test(k) ? 'Stant' : k === 'sinif' ? 'Sınıf' : k === 'canli' ? 'Sunum ekranı' : 'Diğer';
+  const tur = !k ? 'Kodsuz' : /^wa-/.test(k) ? 'WhatsApp' : /^ig-/.test(k) ? 'Instagram' : /^stant/.test(k) ? 'Stant' : k === 'sinif' ? 'Sınıf' : k === 'canli' ? 'Sunum ekranı' : /^davet/.test(k) ? 'Arkadaş daveti' : 'Diğer';
   return { tur, bolge: '', stil: '', ad: KANAL_AD[k] || k };
 };
 function oturumlar(satirlar){

@@ -334,7 +334,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
     <p class="hata" data-hata></p>
     <div class="alttaki" id="mevcutActs">
       <button class="dugme" type="button" id="ozetimBtn">2026 özetimi gör</button>
-      <button class="dugme koyu" type="button" id="duzenle">Düzenle</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="dugme koyu" type="button" id="duzenle">Düzenle</button><button class="dugme koyu" type="button" id="davetBtn">Arkadaşını davet et</button></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="dugme koyu" type="button" id="talepBtn">Silme talebi</button><button class="dugme koyu" type="button" id="cikis">Çıkış</button></div>
     </div>
   </section>
@@ -414,10 +414,18 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
 <style>
 .alt-sayfa{position:absolute;inset:0;z-index:40;background:#000a;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s}
 .alt-sayfa.on{opacity:1;pointer-events:auto}
+.davetQr{width:min(72vw,calc(var(--vh)*40),300px);aspect-ratio:1;margin:0 auto 10px;background:#ece5d2;border-radius:16px;box-shadow:0 20px 60px #000a}.davetQr svg{display:block;width:100%;height:100%}.davetAdres{font:600 16px Jost;color:var(--altin);letter-spacing:.02em;margin:0 0 14px}
 .alt-sayfa>div{width:100%;max-height:82%;overflow:auto;background:#151925;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s}
 .alt-sayfa.on>div{transform:none}
 .talepOnay{border:1px solid #ff8a9666;border-radius:14px;padding:12px;font-size:14px;margin-bottom:10px}.alt-sayfa h3{font:700 20px Cinzel;margin:0 0 8px}.alt-sayfa .kurucuAd{font:600 19px Jost;color:var(--krem);letter-spacing:.02em;margin:4px 0 0}.alt-sayfa h4{margin:14px 0 4px;font-size:15px;color:var(--altin)}.alt-sayfa p{margin:0;font-size:14px;color:#d8d2c4}
 </style>
+  <div class="alt-sayfa" id="davetSayfa" role="dialog" aria-modal="true" aria-labelledby="davetBaslik"><div style="text-align:center">
+    <h3 id="davetBaslik">Arkadaşına okut</h3>
+    <p style="margin:0 0 14px;color:var(--sis)">Telefonunun kamerasıyla okutsun, o da yılını kapsüle bıraksın.</p>
+    <div class="davetQr" id="davetQr" role="img" aria-label="Siteye giden QR kod"></div>
+    <p class="davetAdres">yilinkapsulu.github.io</p>
+    <div class="alttaki"><button class="dugme" type="button" id="davetPaylas">Linki paylaş</button><button class="dugme koyu" type="button" id="davetKapat">Kapat</button></div>
+  </div></div>
   <div class="alt-sayfa" id="kurucuSayfa" role="dialog" aria-modal="true" aria-labelledby="kurucuBaslik"><div>
     <h3 id="kurucuBaslik">Kurucular</h3>
     <p class="kurucuAd">Tolgahan Kas</p><p class="kurucuAd">Ömer Faruk Kanıgür</p>
@@ -726,6 +734,7 @@ addEventListener('popstate', () => {
   try{
     if(oynatici){ oynatici.kapat(); if(ben && ben.gonderi) mevcutGoster(); else git('giris'); return }
     if($('kuralSayfa').classList.contains('on')){ $('kuralSayfa').classList.remove('on'); return }
+    if($('davetSayfa').classList.contains('on')){ $('davetSayfa').classList.remove('on'); return }
     if($('kurucuSayfa').classList.contains('on')){ $('kurucuSayfa').classList.remove('on'); return }
     const i = AKIS.indexOf(aktif);
     if(gonderiliyor){ try{ history.pushState({ zk: aktif }, '') }catch(e){} toast('Mühürleniyor, birkaç saniye bekle…'); return }
@@ -965,6 +974,26 @@ $('onay').onchange = muhurHazir; $('riza').onchange = muhurHazir;
 const kuralAc = () => { $('kuralSayfa').classList.add('on'); $('kuralKapat').focus() };
 $('kuralAc1').onclick = $('kuralAc2').onclick = e => { e.preventDefault(); kuralAc() };
 $('kuralKapat').onclick = () => $('kuralSayfa').classList.remove('on');
+/* ───── davet: kayıttan sonra QR göster ya da linki paylaş (afişsiz yayılma) ───── */
+const DAVET_QR = '1fcd2e597f|104b94e541|1742651c5d|174b279e5d|1751e8765d|104bb21841|1fd555557f|001109b300|067fa646d0|0fa8ec0d24|1a7dd50988|052ba76c0f|00d8e4bcff|1e21208b77|1554f4fd26|158550a1d1|0ece3c2b0d|00bf3c16c1|1e7e8acff3|0b084e720b|11eb66c191|0ea24f102e|00d7aa3c1a|0ebd4a8b8f|17ce4c60f4|03bd3f2e7b|08dab81906|1598cd9780|0372ac29f5|00133c791d|1fdd04455b|1042ced118|17474e61f9|1751fc8b54|175b40c876|104745be2c|1fc69ce86f';
+let davetCizildi = false;
+function davetQrCiz(){ if(davetCizildi) return; davetCizildi = true;
+  const satirlar = DAVET_QR.split('|'), M = satirlar.map(h => [...h].map(c => parseInt(c, 16).toString(2).padStart(4, '0')).join('').slice(-satirlar.length));
+  const n = M.length, b = 4, t = n + 2 * b, mr = n >> 1, y = 3, k = '#15181c', d = 0.07;
+  const bul = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7), orta = (r, c) => Math.abs(r - mr) <= y && Math.abs(c - mr) <= y;
+  let g = '';
+  for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) if(M[r][c] === '1' && !bul(r, c) && !orta(r, c)) g += `<rect x="${c + d}" y="${r + d}" width=".86" height=".86" rx=".3" fill="${k}"/>`;
+  [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([r0, c0]) => { g += `<rect x="${c0 + .5}" y="${r0 + .5}" width="6" height="6" fill="none" stroke="${k}" stroke-width="1"/><rect x="${c0 + 2}" y="${r0 + 2}" width="3" height="3" fill="${k}"/>` });
+  const x0 = mr - y, sz = 2 * y + 1;
+  g += `<g transform="translate(${x0},${x0})"><rect x=".6" y="2.2" width="${sz - 1.2}" height="${sz - 4.4}" rx="1.3" fill="${k}"/><rect x="1.6" y="1.8" width=".7" height="${sz - 3.6}" rx=".3" fill="${k}"/><rect x="${sz - 2.3}" y="1.8" width=".7" height="${sz - 3.6}" rx=".3" fill="${k}"/><circle cx="${sz / 2}" cy="${sz / 2}" r=".85" fill="#8a2433"/></g>`;
+  $('davetQr').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t} ${t}"><g transform="translate(${b},${b})">${g}</g></svg>` }
+$('davetBtn').onclick = () => { davetQrCiz(); $('davetSayfa').classList.add('on'); $('davetKapat').focus(); if(OLC){ OLC.ekle('paylas', null, 'davetqr'); OLC.yolla() } };
+$('davetKapat').onclick = () => $('davetSayfa').classList.remove('on');
+$('davetPaylas').onclick = async () => {
+  const url = 'https://yilinkapsulu.github.io/?k=davet-link', metin = "2026'nı tek kelimeyle, renklerinle ve şarkınla kapsüle bırak; yılbaşı gecesi e-postana geri dönsün.";
+  if(OLC){ OLC.ekle('paylas', null, 'davetlink'); OLC.yolla() }
+  if(navigator.share){ try{ await navigator.share({ title: 'Yılın Kapsülü', text: metin, url }); return }catch(e){ if(e && e.name === 'AbortError') return } }
+  try{ await navigator.clipboard.writeText(metin + ' ' + url); toast('Link kopyalandı, istediğin yere yapıştır 🙂') }catch(e){ toast('yilinkapsulu.github.io') } };
 $('kurucuAc').onclick = e => { e.preventDefault(); $('kurucuSayfa').classList.add('on'); $('kurucuKapat').focus() };
 $('kurucuKapat').onclick = () => $('kurucuSayfa').classList.remove('on');
 $('kurucuSayfa').onclick = e => { if(e.target === $('kurucuSayfa')) $('kurucuSayfa').classList.remove('on') };
