@@ -57,6 +57,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
 .ruhAlt{white-space:nowrap;text-align:center;font:500 clamp(10px,2.9vw,12px) Jost;letter-spacing:.12em;text-transform:uppercase;color:var(--altin);margin:0 0 10px}
 .ruhYorum{text-align:center;margin:0 0 8px!important}
 .ruhNot{text-align:center;font-size:12.5px;color:var(--sis);margin:0}
+.ruhUnvan{text-align:center;font:italic 400 clamp(13px,3.6vw,15px) Jost;color:#d8d2c4;margin:0 0 6px}.ruhYorum{font-size:clamp(13px,3.7vw,15px)!important;line-height:1.45!important}.ruhOz{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px}.ruhOz span{font:500 12px Jost;color:var(--altin);border:1px solid #e8c27a55;border-radius:999px;padding:3px 10px}
 .renkSerit{display:flex;height:34px;border-radius:999px;overflow:hidden;margin:14px 0 10px;box-shadow:0 8px 30px #0006}
 .renkSerit i{display:block;height:100%}
 </style>
@@ -1096,16 +1097,32 @@ function bolumHtml(bolumler, benimki){
 function saatYazi(saatler){ const m = Math.max(...saatler); if(!m) return ''; const h = saatler.indexOf(m); return pad(h) + ':00–' + pad((h + 1) % 24) + ':00' }
 /* ───── Kapsül ruhu: cevaplardan (renk, kelime, şarkı, mektup, saat) kişiye özel karakter ───── */
 const RUH_TIP = [
-  { ad: 'Fenerci', kel: ['umut', 'başlangıç', 'ışık', 'inanç'], s: 'Karanlıkta bile yolu gösterenlerden.', ak: 'fener' },
-  { ad: 'Uykucu', kel: ['yorgunluk', 'yorgun', 'uykusuz', 'uyku', 'bitkin'], s: 'Yorgun ama hâlâ ayakta; dinlenmeyi çoktan hak etti.', ak: 'takke' },
-  { ad: 'Gezgin', kel: ['değişim', 'yolculuk', 'yol', 'macera', 'keşif'], s: 'Bir yerde uzun durmaz, her yerden bir iz taşır.', ak: 'atki' },
-  { ad: 'Filiz', kel: ['büyümek', 'büyüme', 'gelişim', 'olgunluk', 'emek'], s: 'Sessizce büyüyor; her gün biraz daha.', ak: 'filiz' },
-  { ad: 'Bekçi', kel: ['sınav', 'final', 'vize', 'ders', 'çalışmak', 'sabır'], s: 'Gecenin nöbetini tutar, kolay kolay pes etmez.', ak: 'gozluk' },
-  { ad: 'Kanatlı', kel: ['özgürlük', 'özgür', 'kaçış', 'hafiflik'], s: 'Hiçbir kutuya sığmaz; kanatları hep açık.', ak: 'kanat' },
-  { ad: 'Kıvılcım', kel: ['aşk', 'tutku', 'heyecan', 'ateş', 'sevgi'], s: 'İçinde sönmeyen küçük bir ateş taşır.', ak: 'alev' },
-  { ad: 'Fırtına', kel: ['kaos', 'karmaşa', 'savaş', 'öfke', 'stres'], s: 'Ortalığı dağıtır ama sonra gökyüzünü temizler.', ak: 'simsek' },
-  { ad: 'Dingin', kel: ['huzur', 'sakin', 'sükûnet', 'denge', 'dinginlik'], s: 'Girdiği her yere biraz sakinlik getirir.', ak: 'hale' },
-  { ad: 'Düşçü', kel: ['hayal', 'rüya', 'düş', 'umutsuzluk', 'özlem'], s: 'Gözleri kapalıyken bile uzakları görür.', ak: 'yildiz' }];
+  { ad: 'Fenerci', iy: 'Fenercisi', kel: ['umut', 'başlangıç', 'ışık', 'inanç'], s: 'Karanlıkta bile yolu gösterenlerden.', ak: 'fener' },
+  { ad: 'Uykucu', iy: 'Uykucusu', kel: ['yorgunluk', 'yorgun', 'uykusuz', 'uyku', 'bitkin'], s: 'Yorgun ama hâlâ ayakta; dinlenmeyi çoktan hak etti.', ak: 'takke' },
+  { ad: 'Gezgin', iy: 'Gezgini', kel: ['değişim', 'yolculuk', 'yol', 'macera', 'keşif'], s: 'Bir yerde uzun durmaz, her yerden bir iz taşır.', ak: 'atki' },
+  { ad: 'Filiz', iy: 'Filizi', kel: ['büyümek', 'büyüme', 'gelişim', 'olgunluk', 'emek'], s: 'Sessizce büyüyor; her gün biraz daha.', ak: 'filiz' },
+  { ad: 'Bekçi', iy: 'Bekçisi', kel: ['sınav', 'final', 'vize', 'ders', 'çalışmak', 'sabır'], s: 'Gecenin nöbetini tutar, kolay kolay pes etmez.', ak: 'gozluk' },
+  { ad: 'Kanatlı', iy: 'Kanatlısı', kel: ['özgürlük', 'özgür', 'kaçış', 'hafiflik'], s: 'Hiçbir kutuya sığmaz; kanatları hep açık.', ak: 'kanat' },
+  { ad: 'Kıvılcım', iy: 'Kıvılcımı', kel: ['aşk', 'tutku', 'heyecan', 'ateş', 'sevgi'], s: 'İçinde sönmeyen küçük bir ateş taşır.', ak: 'alev' },
+  { ad: 'Fırtına', iy: 'Fırtınası', kel: ['kaos', 'karmaşa', 'savaş', 'öfke', 'stres'], s: 'Ortalığı dağıtır ama sonra gökyüzünü temizler.', ak: 'simsek' },
+  { ad: 'Dingin', iy: 'Dingini', kel: ['huzur', 'sakin', 'sükûnet', 'denge', 'dinginlik'], s: 'Girdiği her yere biraz sakinlik getirir.', ak: 'hale' },
+  { ad: 'Düşçü', iy: 'Düşçüsü', kel: ['hayal', 'rüya', 'düş', 'umutsuzluk', 'özlem'], s: 'Gözleri kapalıyken bile uzakları görür.', ak: 'yildiz' }];
+/* kurgusal katman: unvan, kısa hikâye, özellikler (hepsi cevaplardan, cihazda üretilir; dışarı veri gitmez) */
+const RUH_EPITET = ['Yozgat Ayazının', 'Son Servisin', 'Kütüphane Lambasının', 'Kantin Sırasının', 'Uzun Koridorun', 'Soğuk Çayın', 'Açık Pencerenin', 'Yarım Kalan Cümlenin', 'Final Haftasının', 'Bozkır Rüzgârının', 'İlk Karın', 'Gece Otobüsünün', 'Sessiz Amfinin', 'Sabah Dersinin', 'Eski Defterin', 'Kırık Saatin', 'Çay Ocağının', 'Son Sayfanın'];
+const RUH_HIKAYE = {
+  Fenerci: ['En karanlık haftalarda bile cebinden küçük bir ışık çıkardı.', 'Kendi yolunu ararken başkalarına da yol gösterdi.', 'Herkes \'olmaz\' derken o bir kez daha denedi.'],
+  Uykucu: ['Yıl boyunca uykusundan çaldı ama hayallerinden hiç vazgeçmedi.', 'Göz kapakları ağır, kalbi hâlâ uyanık.', 'Bir gün doya doya uyuyacağına dair kendine söz verdi.'],
+  Gezgin: ['Bu yıl çok yer değiştirdi; her durakta bir parçasını bıraktı.', 'Haritası yok ama pusulası hep içinde.', 'Gittiği her yerden bir hikâyeyle döndü.'],
+  Filiz: ['Kimse fark etmeden kök saldı, sessizce büyüdü.', 'Küçük adımların toplamının ne kadar büyük olduğunu gördü.', 'Bu yıl dikilen tohumun meyvesini ileride toplayacak.'],
+  Bekçi: ['Nice uzun gecenin nöbetini tuttu, sabahı hep gördü.', 'Masa lambası onun en sadık dostu oldu.', 'Pes etmek aklından geçti ama hiç yapmadı.'],
+  Kanatlı: ['Bu yıl birkaç kafesin kapısını kendisi açtı.', 'Ayakları yerde, aklı hep bulutların üstünde.', 'Rüzgârı arkasına almayı öğrendi.'],
+  Kıvılcım: ['İçindeki ateş bu yıl birkaç kez harlandı.', 'Dokunduğu şeyleri biraz daha sıcak bıraktı.', 'Heyecanını saklamayı hiç beceremedi, iyi ki de.'],
+  Fırtına: ['Yıl boyunca çok şey savruldu; ayakta kalan o oldu.', 'Gürültüsü çok ama ardından hep berrak bir gökyüzü geldi.', 'Kaosun ortasında kendi düzenini kurdu.'],
+  Dingin: ['Telaşın ortasında nefes almayı unutmadı.', 'Girdiği odaların sesini biraz kıstı.', 'Bu yıl kendine iyi gelen şeyleri seçmeyi öğrendi.'],
+  Düşçü: ['Gözlerini kapatınca başka bir 2026 gördü.', 'Gerçekle hayal arasındaki çizgide yürüdü.', 'Kimsenin göremediği şeyleri not etti.'] };
+const RUH_OZ = { Fenerci: ['yol gösteren', 'inatçı umut', 'sabırlı'], Uykucu: ['yorgun savaşçı', 'hayalci', 'dayanıklı'], Gezgin: ['meraklı', 'yerinde durmaz', 'cesur'],
+  Filiz: ['sessiz güç', 'emekçi', 'sabırlı'], Bekçi: ['azimli', 'gece nöbetçisi', 'çalışkan'], Kanatlı: ['özgür ruh', 'hafif yürekli', 'cesur'],
+  Kıvılcım: ['tutkulu', 'sıcak kalpli', 'heyecanlı'], Fırtına: ['güçlü', 'dağıtıp toparlayan', 'dirençli'], Dingin: ['sakin', 'dengeli', 'iyi dinleyen'], Düşçü: ['hayalperest', 'derin', 'uzakları gören'] };
 const ruhOzet = s => { let h = 2166136261 >>> 0; for(const c of String(s)){ h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0 } return h };
 const ruhRng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
 const karis = (a, b, o) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * o).toString(16).padStart(2, '0')).join('') };
@@ -1121,7 +1138,13 @@ function ruhYap(g, kimlik){
   const sa = ruhSaat(g), zaman = sa < 5 ? 'gece yarısı' : sa < 10 ? 'şafakta' : sa < 17 ? 'gün ortasında' : sa < 21 ? 'alacakaranlıkta' : 'gece';
   const kod = (tohum % 46656).toString(36).toUpperCase().padStart(3, '0') + '-' + ((tohum >>> 16) % 1296).toString(36).toUpperCase().padStart(2, '0');
   const ad = PK[rk[0]][2] + ' ' + tip.ad;
-  return { ad, tip, zaman, kod, rk, c1, c2, c3, alt: zaman.charAt(0).toLocaleUpperCase('tr-TR') + zaman.slice(1) + ' doğdu · №' + kod,
+  const H = ruhRng(tohum ^ 0x5bd1e995), sec = l => l[Math.floor(H() * l.length) % l.length];
+  const unvan = sec(RUH_EPITET) + ' ' + (tip.iy || tip.ad);
+  const sk = String(g.sarki || '').replace(/\s*·?\s*(https?:\/\/)?open\.spotify\.com\S*$/i, '').trim(); const skK = sk.length > 48 ? sk.slice(0, 48).replace(/\s+\S*$/, '') + '…' : sk;
+  const hikaye = (zaman.charAt(0).toLocaleUpperCase('tr-TR') + zaman.slice(1)) + ', ' + anlamYaz(rk.map(k => PK[k][3])) + ' renginde bir yıldan doğdu. ' + sec(RUH_HIKAYE[tip.ad] || ['']) + ' '
+    + (sk ? 'Kulağında hep aynı şarkı çalıyor: “' + skK + '”.' : 'Şarkısını kimseye söylemedi; içinden mırıldanıyor.');
+  const ozellik = [sec(RUH_OZ[tip.ad] || ['benzersiz']), sa < 5 || sa >= 21 ? 'gece kuşu' : sa < 10 ? 'erkenci' : sa < 17 ? 'gündüz insanı' : 'akşamcı', rk.length > 2 ? 'renkli ruh' : rk.length > 1 ? 'iki dünyalı' : 'kararlı'];
+  return { ad, tip, zaman, kod, rk, c1, c2, c3, unvan, hikaye: hikaye.trim(), ozellik, alt: zaman.charAt(0).toLocaleUpperCase('tr-TR') + zaman.slice(1) + ' doğdu · №' + kod,
     anlam: (rk.length > 1 ? 'Renklerin: ' : 'Rengin: ') + anlamYaz(rk.map(k => PK[k][3])) + '.', svg: boyut => ruhSvg({ R: ruhRng(tohum), tip, sa, kod, c1, c2, c3, sarki: g.sarki || '' }, boyut) };
 }
 function ruhSvg(o, boyut){
@@ -1184,7 +1207,7 @@ function ruhSvg(o, boyut){
 }
 function ruhKarti(g){
   const r = ruhYap(g);
-  return { r1: karis(r.c1, '#0b0d12', .62), html: `<p class="ust">Sana özel · kapsül ruhun</p><div class="ruhKutu">${r.svg()}</div><h2 class="ruhAd" style="--r:${r.c1}">${esc(r.ad)}</h2><p class="ruhAlt">${esc(r.alt)}</p><p class="alt ruhYorum">${esc(r.tip.s)} ${esc(r.anlam)}</p><p class="ruhNot">Cevaplarından doğdu; bir eşi daha yok.</p>` };
+  return { r1: karis(r.c1, '#0b0d12', .62), html: `<p class="ust">Sana özel · kapsül ruhun</p><div class="ruhKutu">${r.svg()}</div><h2 class="ruhAd" style="--r:${r.c1}">${esc(r.ad)}</h2><p class="ruhUnvan">${esc(r.unvan)}</p><p class="ruhAlt">${esc(r.alt)}</p><p class="alt ruhYorum">${esc(r.hikaye)}</p><div class="ruhOz">${r.ozellik.map(x => `<span>${esc(x)}</span>`).join('')}</div><p class="ruhNot">Cevaplarından doğdu; bir eşi daha yok.</p>` };
 }
 function kisiselWrapped(o, guncelleme){
   if(!o){ mevcutGoster(); return }
