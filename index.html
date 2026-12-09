@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0d12">
 <title>Bozok 2026 · Yılın Kapsülü</title>
-<meta name="description" content="Bozok Üniversitesi İletişim Fakültesi · 2026'yı tek kelimeyle bırak, mühürle; bir yıl sonra e-postana dönsün.">
+<meta name="description" content="Bozok Üniversitesi İletişim Fakültesi · 2026'yı tek kelimeyle bırak, mühürle; yılbaşı gecesi e-postana dönsün.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="config.js"></script>
@@ -142,7 +142,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
     </svg></div></div>
     <div class="yil" id="yilT">2026 → 2027</div>
     <h1 id="kapakH">Yılın Kapsülü</h1>
-    <p class="alt" id="kapakP">Bozok İletişim'in 2026'sı bir kapsülde toplanıyor. Sen de yılını bırak; bir yıl sonra e-postana dönsün.</p>
+    <p class="alt" id="kapakP">Bozok İletişim'in 2026'sı bir kapsülde toplanıyor. Sen de yılını bırak; yılbaşı gecesi e-postana dönsün.</p>
     <div class="adimlar" id="adimlar"><span><em>1</em>Kelimeni seç</span><span><em>2</em>Mühürle</span><span><em>3</em>2027'de aç</span></div>
     <div class="geri"><small><span id="geriL">MÜHÜRE KALAN</span> <button class="sesK" id="sesK" type="button" aria-label="Tik-tak sesini aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11" opacity=".3"/></svg></button></small><b id="geri">–</b></div>
 </div>
@@ -213,8 +213,8 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
 <div class="govde">
     <p class="ust">3 / 4</p>
     <h2>Yılın şarkın?</h2>
-    <input class="arama" id="sarki" maxlength="150" placeholder="Şarkı ya da sanatçı ara" autocomplete="off" enterkeyhint="search" aria-label="Şarkı ara">
-    <p class="ipucu">Spotify'dan şarkı linkini de yapıştırabilirsin. ▶ ile dinle.</p>
+    <input class="arama" id="sarki" maxlength="150" placeholder="Sanatçı – şarkı (örn. Duman – Bu Akşam)" autocomplete="off" enterkeyhint="search" aria-label="Sanatçı ve şarkı">
+    <p class="ipucu">Sanatçıyı ve şarkıyı birlikte yaz ya da listeden seç. Spotify linki de olur. ▶ ile dinle.</p>
     <div class="secili" id="sarkiSecili" hidden><img class="kapakR" alt=""><div><b></b><small></small></div><button class="oynat" type="button" aria-label="Önizlemeyi dinle">▶</button></div>
     <ul class="sonuc" id="sarkiSonuc" style="padding:0"></ul>
 </div>
@@ -240,7 +240,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
   <section class="kart" data-k="cumle">
 <div class="govde">
     <p class="ust">4 / 4 · isteğe bağlı</p>
-    <h2>Bir yıl sonraki sana ne söylemek istersin?</h2>
+    <h2>2027'deki sana ne söylemek istersin?</h2>
     <div class="ilham" id="ilham"><button type="button">Şu an seni en çok ne yoruyor?</button><button type="button">Bu yıl öğrendiğin en önemli şey</button><button type="button">Bir yıl sonra nerede olmak istersin?</button><button type="button">Şu an kime teşekkür etmek istersin?</button><button type="button">Unutmak istemediğin bir an</button></div>
     <textarea class="mektup" id="mektup" maxlength="10000" placeholder="Sevgili ben, umarım…" aria-label="Gelecekteki sana mektup"></textarea>
     <div class="sayac" id="lc">0 / 10000</div>
@@ -879,7 +879,11 @@ $('sarki').addEventListener('input', () => {
   sarkiZaman = setTimeout(() => sarkiAra(q), 350); taslakKaydet();
 });
 $('sarki').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); const ilk = $('sarkiSonuc').querySelector('button.sec'); if(ilk) ilk.click(); else git('cumle') } });
-$('sarkiIleri').onclick = () => git('cumle');
+/* sadece şarkı adı yazılıp geçilirse bir kez sanatçıyı hatırlat (listeden seçilen ve Spotify linki zaten tam) */
+let sarkiUyari = '';
+$('sarkiIleri').onclick = () => { const v = $('sarki').value.trim();
+  if(v && !/[–—-]|spotify/i.test(v) && sarkiUyari !== v){ sarkiUyari = v; toast('Sanatçıyı da ekler misin? Örn. Duman – Bu Akşam. Böyle kalsın diyorsan tekrar Devam\'a bas.'); $('sarki').focus(); return }
+  git('cumle') };
 
 /* ───── 3: cümle + fotoğraf / ses / belge ───── */
 const cumleDugme = () => { $('cumleIleri').textContent = $('mektup').value.trim() || secilen.length ? 'Devam' : 'Boş geç' };
@@ -1214,7 +1218,7 @@ function rozetler(o){
   if(o.sarki && !o.sarkiAyni) r.push(['🎧', 'Kendi frekansın', 'Bu şarkıyı seçen tek kişi sensin.']);
   r.push(sa < 6 ? ['🌙', 'Gece kuşu', 'Yılını gece yarısından sonra bıraktın.'] : sa < 10 ? ['🌅', 'Erkenci', 'Günün ilk saatlerinde bıraktın.'] : sa < 17 ? ['☀️', 'Gündüz katılımcısı', 'Kampüsün en hareketli saatlerinde.'] : ['🌆', 'Akşamcı', 'Günü kapsüle bırakarak kapattın.']);
   if(g.mektup && g.mektup.length > 280) r.push(['✉️', 'Uzun mektup', 'Gelecekteki sana içini döktün.']);
-  if((g.dosyalar || []).some(f => /^ses-kaydi|\.(webm|m4a|ogg)$/i.test(f.ad))) r.push(['🎙', 'Sesini bıraktın', 'Bir yıl sonra kendi sesini duyacaksın.']);
+  if((g.dosyalar || []).some(f => /^ses-kaydi|\.(webm|m4a|ogg)$/i.test(f.ad))) r.push(['🎙', 'Sesini bıraktın', 'Yılbaşı gecesi kendi sesini duyacaksın.']);
   else if((g.dosyalar || []).length) r.push(['📎', 'Anı bıraktın', 'Kapsülde bir dosyan var.']);
   return r.slice(0, 4);
 }
@@ -1230,7 +1234,7 @@ function ortakWrapped(){
   if(O.bolumler.length) kartlar.push({ html: `<p class="ust">Bölüm yarışı</p><h2>${esc(KISA(O.bolumler[0][0]))} önde.</h2>${bolumHtml(O.bolumler, ben && ben.gonderi ? ben.gonderi.bolum : '')}` });
   const sy = saatYazi(O.saatler || []);
   if(sy) kartlar.push({ html: `<p class="ust">Kapsülün saati</p><h2>En çok ${sy} arası bırakıldı.</h2><p class="alt">Katılanların %${O.anonimYuzde} kadarı isimsiz katıldı.</p>` });
-  kartlar.push({ son: true, html: `<p class="ust">Mühür</p><h2>${kalan ? 'Kapsül ' + kalan + ' gün sonra mühürleniyor.' : 'Kapsül mühürlendi.'}</h2><p class="alt">Sonra bir yıl boyunca kimse açamayacak.</p><div class="alttaki" style="width:100%"><button class="dugme" type="button" id="basaD">${ben && ben.gonderi ? 'Kapsüldeki yerim' : 'Sen de bırak'}</button></div>`, bagla: K => { K.querySelector('#basaD').onclick = () => { if(oynatici) oynatici.kapat(); ben && ben.gonderi ? mevcutGoster() : token ? formuDoldur(null) : git('giris') } } });
+  kartlar.push({ son: true, html: `<p class="ust">Mühür</p><h2>${kalan ? 'Kapsül ' + kalan + ' gün sonra mühürleniyor.' : 'Kapsül mühürlendi.'}</h2><p class="alt">Yılbaşı gecesine kadar kimse açamayacak.</p><div class="alttaki" style="width:100%"><button class="dugme" type="button" id="basaD">${ben && ben.gonderi ? 'Kapsüldeki yerim' : 'Sen de bırak'}</button></div>`, bagla: K => { K.querySelector('#basaD').onclick = () => { if(oynatici) oynatici.kapat(); ben && ben.gonderi ? mevcutGoster() : token ? formuDoldur(null) : git('giris') } } });
   oynat(kartlar, 'ortak');
 }
 $('ortakAc').onclick = () => ortakWrapped();
@@ -1342,7 +1346,7 @@ function genelUygula(j){
   genel = j; muhur = new Date(j.muhurTarihi); acilis = new Date(j.acilisTarihi);
   $('sayK').textContent = j.sayi; $('yilT').textContent = ONIZ ? '2026 → 2027' : muhur.getFullYear() + ' → ' + acilis.getFullYear();
   digerAcik = j.digerSecenegi !== false; KAR.seviye(j.kar || 'hafif');
-  if(j.acik){ $('kapakH').textContent = 'Kapsül açıldı'; $('kapakP').textContent = 'Bir yıl önce bırakılanlar geri döndü. Giriş yaparak kendi bıraktığını, aşağıdan herkese açık olanları görebilirsin.'; $('adimlar').hidden = true; galeri(j.girdiler || []); $('galeriAc').hidden = false }
+  if(j.acik){ $('kapakH').textContent = 'Kapsül açıldı'; $('kapakP').textContent = '2026\'da bırakılanlar geri döndü. Giriş yaparak kendi bıraktığını, aşağıdan herkese açık olanları görebilirsin.'; $('adimlar').hidden = true; galeri(j.girdiler || []); $('galeriAc').hidden = false }
   else if(Date.now() >= muhur){ $('kapakP').textContent = 'Kapsül mühürlendi. Açılışa kadar kimse açamayacak; bıraktıkların o gün e-postana dönecek.'; $('adimlar').hidden = true }
   sayac();
 }

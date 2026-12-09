@@ -207,6 +207,7 @@ main,header{position:relative;z-index:2}
       <h2>Açılış ve mailler</h2>
       <p class="not" id="acilisDurum"></p>
       <div class="satir">
+        <button class="btn" id="ornekMailBtn">Bana örnek açılış maili gönder</button>
         <button class="btn koyu" id="mailBtn">Açılış maillerini şimdi gönder</button>
         <button class="btn kirmizi" id="acBtn">Kapsülü şimdi aç</button>
       </div>
@@ -297,6 +298,7 @@ async function api(islem, v){
     if(islem === 'yonetimAyar'){ Object.assign(demo.ayarlar, { muhurTarihi: v.muhurTarihi, acilisTarihi: v.acilisTarihi, adminler: v.adminler.split(/[\s,;]+/).filter(Boolean), digerSecenegi: v.digerSecenegi }); return JSON.parse(JSON.stringify(demo)) }
     if(islem === 'yonetimAc'){ if(v.onay !== 'KAPSULU AC') throw new Error('Onay metni hatalı.'); const n = new Date().toISOString(); demo.ayarlar.muhurTarihi = n; demo.ayarlar.acilisTarihi = n; demo.ayarlar.paylasildi = true; return JSON.parse(JSON.stringify(demo)) }
     if(islem === 'yonetimMail') return { gonderilen: 0, kalan: 0, kota: 100 };
+    if(islem === 'yonetimOrnekMail') return { gonderildi: 'bozokzamankapsulu@gmail.com', kendi: false, kota: 99 };
     if(islem === 'yonetimRapor') return { olcum: demoOlcum, gunluk: demoGunluk.slice() };
     if(islem === 'yonetimGunluk'){ if(v.sil) demoGunluk = demoGunluk.filter(x => x.id !== v.sil); else { if(!v.olay) throw new Error('Olayı yaz.'); demoGunluk.push({ id: new Date().toISOString(), tarih: v.tarih, olay: v.olay }); demoGunluk.sort((a, b) => a.tarih < b.tarih ? -1 : 1) } return { gunluk: demoGunluk.slice() } }
     if(islem === 'yonetimKar'){ demo.ayarlar.kar = v.kar; return { kar: v.kar } }
@@ -456,6 +458,12 @@ $('acVazgec').onclick = () => { $('acOnay').hidden = true };
 $('acEvet').onclick = async () => {
   try{ veri = await api('yonetimAc', { onay: $('acYazi').value.trim() }); $('acOnay').hidden = true; ciz(); mesaj('acMesaj', 'Kapsül açıldı.', 'i') }
   catch(e){ mesaj('acMesaj', e.message, 'h') }
+};
+$('ornekMailBtn').onclick = async () => {
+  $('ornekMailBtn').disabled = true;
+  try{ const r = await api('yonetimOrnekMail'); mesaj('acMesaj', 'Örnek açılış maili ' + r.gonderildi + ' adresine gönderildi' + (r.kendi ? ' (kendi gönderinle).' : ' (örnek verilerle).') + ' Katılımcılara hiçbir şey gitmedi.', 'i') }
+  catch(e){ mesaj('acMesaj', e.message, 'h') }
+  finally{ $('ornekMailBtn').disabled = false }
 };
 $('mailBtn').onclick = async () => {
   $('mailBtn').disabled = true;
