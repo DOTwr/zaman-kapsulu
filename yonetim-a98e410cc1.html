@@ -354,7 +354,7 @@ function ciz(){
   L.append(lamba('Gönderim açık', now < muhur), lamba('Mühürlendi', now >= muhur && now < acilis), lamba('Açıldı', now >= acilis), lamba('Dosyalar paylaşıldı', a.paylasildi));
   const S = $('sayilar'); S.textContent = '';
   [['Toplam gönderi', G.length], ['Alıntı izni', G.filter(x => x.alintiIzni).length], ['Herkese açık', G.filter(x => x.gorunurluk === 'herkes').length], ['Anonim', G.filter(x => x.gorunum === 'anonim').length],
-   ['Dosyalı', G.filter(x => x.dosyalar.length).length], ['Mail izni', G.filter(x => x.mailIzni).length], ['Gizlenen', G.filter(x => x.durum === 'gizli').length],
+   ['Dosyalı', G.filter(x => x.dosyalar.length).length], ['Mail izni', G.filter(x => x.mailIzni).length], ['Gizlenen', G.filter(x => x.durum === 'gizli').length], ['Silme talebi', G.filter(x => x.silmeTalebi).length],
    ['Mail gönderildi', G.filter(x => x.mailGonderildi && !String(x.mailGonderildi).startsWith('HATA')).length], ['Mail hatası', G.filter(x => String(x.mailGonderildi || '').startsWith('HATA')).length]]
     .forEach(([t, n]) => { const d = el('div','sayi'); d.append(el('b',null,n), el('span',null,t)); S.append(d) });
   dagilim('dagBolum', G.map(x => x.bolum || 'Belirtilmemiş')); dagilim('dagSinif', G.map(x => kanalCoz(x.kanal || '').tur));
@@ -392,6 +392,7 @@ function liste(){
     const c4 = el('div');
     if(x.gorunum === 'anonim') c4.append(el('span','etiket','anonim'));
     c4.append(el('span','etiket' + (x.gorunurluk === 'herkes' ? ' y' : ''), x.gorunurluk === 'herkes' ? 'herkese açık' : 'özel'));
+    if(x.silmeTalebi) c4.append(el('span','etiket k','silme talebi · ' + x.silmeTalebi.slice(0, 10)));
     if(x.durum === 'gizli') c4.append(el('span','etiket k','gizli'));
     if(x.dosyalar.length) c4.append(el('span','etiket', x.dosyalar.length + ' dosya'));
     if(x.alintiIzni) c4.append(el('span','etiket a','alıntı izni'));

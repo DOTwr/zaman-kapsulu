@@ -295,7 +295,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
     <label class="onayK"><input type="checkbox" id="riza"> <span><b>Bıraktıklarımın işlenmesine ve Google sunucularında (yurt dışı) saklanmasına açık rıza veriyorum.</b></span></label>
     <label class="onayK"><input type="checkbox" id="mailIzni" checked> <span>Açılış günü bıraktıklarım e-postama gelsin.</span></label>
     <label class="onayK" id="alintiSatir"><input type="checkbox" id="alintiIzni"> <span>İsteğe bağlı: yazdığım cümle ders sunumunda <b>isimsiz</b> alıntılanabilir.</span></label>
-    <p class="dersNot">Etkinlik Yönetimi dersi kapsamında öğrencilerin hazırladığı bir ders projesidir; üniversitenin resmî uygulaması değildir. Katılım gönüllüdür, not etkilemez. Mühürlenene kadar düzenleyip silebilirsin; sonrasında silme talebi, şikâyet ya da önerin için: <b class="iletisimY"></b></p>
+    <p class="dersNot">Etkinlik Yönetimi dersi kapsamında öğrencilerin hazırladığı bir ders projesidir; üniversitenin resmî uygulaması değildir. Katılım gönüllüdür, not etkilemez. Mühürlenene kadar düzenleyebilirsin; silinmesini istersen giriş yaptıktan sonra talep gönderebilirsin; şikâyet ya da önerin için: <b class="iletisimY"></b></p>
     <p class="hata" data-hata></p>
     <div class="kuyruk" id="kuyruk" role="status" aria-live="polite" hidden></div>
 </div>
@@ -317,7 +317,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
 .mevcut .ozetK{border:1px solid #ffffff22;background:#ffffff08;border-radius:16px;padding:14px;margin:0 0 14px}
 .mevcut dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:15px}
 .mevcut dt{color:var(--sis)}.mevcut dd{margin:0;overflow-wrap:anywhere}
-.silOnay{border:1px solid #ff8a9666;border-radius:14px;padding:12px;font-size:14px}
+
 </style>
   <section class="kart mevcut" data-k="mevcut">
 <div class="govde">
@@ -326,12 +326,12 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
     <p class="alt" id="mevcutP"></p>
     <div class="ozetK"><dl id="mevcutOzet"></dl></div>
 </div>
-    <div class="silOnay" id="silOnay" hidden>Gönderin ve dosyaların kalıcı olarak silinecek. Emin misin?<div class="alttaki" style="grid-template-columns:1fr 1fr"><button class="dugme koyu" type="button" id="silVazgec">Vazgeç</button><button class="dugme" type="button" id="silEvet" style="background:var(--hata)">Evet, sil</button></div></div>
+    <div class="talepOnay" id="talepOnay" hidden>Gönderinin ve dosyalarının silinmesi için yöneticiye talep gönderilecek. Talep kayda geçer, en geç 30 gün içinde ücretsiz yerine getirilir ve sonucu e-postana bildirilir; bu aynı zamanda açık rızanı geri alman demektir. Gönderelim mi?<div class="alttaki" style="grid-template-columns:1fr 1fr"><button class="dugme koyu" type="button" id="talepVazgec">Vazgeç</button><button class="dugme" type="button" id="talepEvet">Talebi gönder</button></div></div>
     <p class="hata" data-hata></p>
     <div class="alttaki" id="mevcutActs">
       <button class="dugme" type="button" id="ozetimBtn">2026 özetimi gör</button>
       <button class="dugme koyu" type="button" id="duzenle">Düzenle</button>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="dugme koyu" type="button" id="silBtn">Sil</button><button class="dugme koyu" type="button" id="cikis">Çıkış</button></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="dugme koyu" type="button" id="talepBtn">Silme talebi</button><button class="dugme koyu" type="button" id="cikis">Çıkış</button></div>
     </div>
   </section>
 
@@ -412,7 +412,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
 .alt-sayfa.on{opacity:1;pointer-events:auto}
 .alt-sayfa>div{width:100%;max-height:82%;overflow:auto;background:#151925;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s}
 .alt-sayfa.on>div{transform:none}
-.alt-sayfa h3{font:700 20px Cinzel;margin:0 0 8px}.alt-sayfa .kurucuAd{font:600 19px Jost;color:var(--krem);letter-spacing:.02em;margin:4px 0 0}.alt-sayfa h4{margin:14px 0 4px;font-size:15px;color:var(--altin)}.alt-sayfa p{margin:0;font-size:14px;color:#d8d2c4}
+.talepOnay{border:1px solid #ff8a9666;border-radius:14px;padding:12px;font-size:14px;margin-bottom:10px}.alt-sayfa h3{font:700 20px Cinzel;margin:0 0 8px}.alt-sayfa .kurucuAd{font:600 19px Jost;color:var(--krem);letter-spacing:.02em;margin:4px 0 0}.alt-sayfa h4{margin:14px 0 4px;font-size:15px;color:var(--altin)}.alt-sayfa p{margin:0;font-size:14px;color:#d8d2c4}
 </style>
   <div class="alt-sayfa" id="kurucuSayfa" role="dialog" aria-modal="true" aria-labelledby="kurucuBaslik"><div>
     <h3 id="kurucuBaslik">Kurucular</h3>
@@ -427,7 +427,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
     <h4>3. Kim görür?</h4><p>İçeriğini yalnızca kapsül yöneticisi görebilir. İsimsiz katılsan bile yönetici kimliğini görebilir; bu, kötüye kullanıma karşı bir güvenlik önlemidir. "Sadece ben" seçersen açılışta içeriğin yalnızca sana döner.</p>
     <h4>4. Kurallar</h4><p>Hakaret, nefret söylemi, taciz, başkasına ait kişisel bilgi ya da izinsiz fotoğraf ve yasa dışı içerik yasaktır. Kurallara aykırı içerik silinir; gerekli durumlarda kimlik bilgisi üniversite yönetimiyle paylaşılabilir.</p>
     <h4>5. Saklama ve yurt dışına aktarım</h4><p>Veriler kapsülün kendi Google hesabında (Drive ve E-Tablolar) gizli olarak saklanır ve açılıştan 3 ay sonra silinir. Google'ın sunucuları yurt dışında olabildiği için verilerin yurt dışında saklanır; bunun için KVKK m.9 uyarınca ayrıca <b>açık rızanı</b> istiyoruz. Satılmaz, reklamda kullanılmaz.</p>
-    <h4>6. Hakların (KVKK m.11)</h4><p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme, itiraz etme ve zararın giderilmesini talep etme hakların var. Mühürlenene kadar gönderini kendin düzenleyebilir ya da silebilirsin; açık rızanı da geri alabilirsin. Sonrası için <b class="iletisimY"></b> adresine yaz; en geç 30 gün içinde yanıtlarız. Kişisel Verileri Koruma Kurulu'na şikâyet hakkın saklıdır. <a href="gizlilik.html" target="_blank" rel="noopener">Metnin tamamı</a></p>
+    <h4>6. Hakların (KVKK m.11)</h4><p>Verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme, itiraz etme ve zararın giderilmesini talep etme hakların var. Mühürlenene kadar gönderini düzenleyebilirsin. Gönderinin silinmesini ya da açık rızanı geri almayı giriş yaptıktan sonra <b>Silme talebi</b> düğmesiyle veya <b class="iletisimY"></b> adresine yazarak istediğin an isteyebilirsin; talebin en geç 30 gün içinde ücretsiz yerine getirilir ve sonucu e-postana bildirilir. Kişisel Verileri Koruma Kurulu'na şikâyet hakkın saklıdır. <a href="gizlilik.html" target="_blank" rel="noopener">Metnin tamamı</a></p>
     <div class="alttaki"><button class="dugme" type="button" id="kuralKapat">Tamam</button></div>
   </div></div>
 </div></div>
@@ -667,7 +667,7 @@ async function api(islem, veri, secenek){
       const ayni = (demoDB.kelimeler.find(x => x[0] === (veri.kelime || '').toLocaleLowerCase('tr-TR')) || [0, 0])[1];
       return { gonderi: demoDB.gonderi, sira: yeni ? demoDB.sayi : null, ozet: { sira: demoDB.sayi, toplam: demoDB.sayi, kelime: veri.kelime, kelimeAyni: ayni, sarki: (veri.sarki || '').replace(/\s*·?\s*open\.spotify\.com\S*$/i, ''), sarkiAyni: 2, bolum: veri.bolum, bolumSirasi: 2, bolumler: demoDB.ortak.bolumler, ortak: demoDB.ortak } } }
     if(islem === 'ozetim') return { ozet: { sira: 12, toplam: demoDB.sayi, kelime: demoDB.gonderi.kelime, kelimeAyni: 3, sarki: demoDB.gonderi.sarki, sarkiAyni: 1, bolum: demoDB.gonderi.bolum, bolumSirasi: 1, bolumler: demoDB.ortak.bolumler, ortak: demoDB.ortak } };
-    if(islem === 'sil'){ demoDB.gonderi = null; demoDB.sayi--; return { silindi: true } }
+    if(islem === 'sil' || islem === 'silTalep'){ return { talep: new Date().toLocaleString('tr-TR'), sonGun: new Date(Date.now() + 30 * 864e5).toLocaleDateString('tr-TR'), yeni: true } }
   }
   try{
     const govde = JSON.stringify({ islem, token, veri });
@@ -1037,14 +1037,19 @@ function mevcutGoster(){
   const ekle = (a, b) => { if(!b) return; box.appendChild(el('dt', null, a)); box.appendChild(el('dd', null, b)) };
   ekle('Kelime', g.kelime); ekle('Renkler', renkListe(g.renk).map(k => PK[k][2]).join(', ')); ekle('Kapsül ruhun', renkListe(g.renk).length || g.kelime ? ruhYap(g).ad : ''); ekle('Şarkı', (g.sarki || '').replace(/\s*·?\s*open\.spotify\.com\S*$/i, '')); ekle('Mektup', g.mektup ? (g.mektup.length > 160 ? g.mektup.slice(0, 160) + '…' : g.mektup) : '');
   ekle('Dosyalar', (g.dosyalar || []).map(f => f.ad).join(', ')); ekle('Bölüm', KISA(g.bolum || '')); ekle('Görünüm', g.gorunum === 'anonim' ? 'İsimsiz' : 'Adınla'); ekle('Açılışta', g.gorunurluk === 'herkes' ? 'Herkes görebilir' : 'Sadece sen');
-  $('mevcutP').textContent = (g.tarih ? 'Son güncelleme: ' + g.tarih + '. ' : '') + (kapali ? 'Kapsül mühürlendi. Silinmesini istersen ' + (C.ILETISIM || '') + ' adresine yaz.' : 'Mühürlenene kadar düzenleyebilir ya da silebilirsin.');
-  $('duzenle').hidden = $('silBtn').hidden = kapali; $('silOnay').hidden = true;
+  $('mevcutP').textContent = (g.tarih ? 'Son güncelleme: ' + g.tarih + '. ' : '') + (kapali ? 'Kapsül mühürlendi. Silinmesini istersen aşağıdan talep gönderebilirsin.' : 'Mühürlenene kadar düzenleyebilirsin. Silinmesini istersen aşağıdan talep gönderebilirsin.'); talepCiz(g);
+  $('duzenle').hidden = kapali; $('talepOnay').hidden = true;
   git('mevcut');
 }
 $('duzenle').onclick = () => formuDoldur(ben.gonderi);
-$('silBtn').onclick = () => { $('silOnay').hidden = false };
-$('silVazgec').onclick = () => { $('silOnay').hidden = true };
-$('silEvet').onclick = async () => { try{ await api('sil'); ben.gonderi = null; toast('Gönderin silindi.'); genelYenile(); await formuDoldur(null) }catch(err){ hataYaz(err.message) } };
+/* KVKK m.11: katılımcı anında silemez, silme talebi gönderir; yönetici 30 gün içinde panelden siler */
+$('talepBtn').onclick = () => { $('talepOnay').hidden = false };
+$('talepVazgec').onclick = () => { $('talepOnay').hidden = true };
+$('talepEvet').onclick = async () => { $('talepEvet').disabled = true;
+  try{ const r = await api('silTalep'); ben.gonderi.silmeTalebi = r.talep; $('talepOnay').hidden = true; talepCiz(ben.gonderi); toast('Silme talebin alındı. En geç ' + r.sonGun + ' tarihine kadar yerine getirilecek.') }
+  catch(err){ hataYaz(err.message) } finally{ $('talepEvet').disabled = false } };
+function talepCiz(g){ const t = g && g.silmeTalebi; $('talepBtn').disabled = !!t; $('talepBtn').textContent = t ? 'Talep alındı' : 'Silme talebi';
+  if(t) $('mevcutP').textContent = 'Silme talebin ' + t + ' tarihinde alındı; en geç 30 gün içinde yerine getirilip e-postana bildirilecek.' }
 $('cikis').onclick = () => cikis();
 $('ozetimBtn').onclick = async () => { $('ozetimBtn').disabled = true; try{ const r = await api('ozetim'); kisiselWrapped(r.ozet, false) }catch(e){ hataYaz(e.message) } finally{ $('ozetimBtn').disabled = false } };
 
