@@ -28,6 +28,7 @@ a{color:var(--altin)}
 .cubuklar b i{display:block;height:100%;width:0;background:var(--krem)}
 .ses{position:absolute;top:max(18px,calc(env(safe-area-inset-top) + 8px));right:12px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff22;background:#ffffff0d;display:grid;place-items:center;cursor:pointer;z-index:6;padding:0}
 .ses svg,.sesK svg{width:18px;height:18px}
+.wrKapat{position:absolute;top:max(18px,calc(env(safe-area-inset-top) + 8px));left:12px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff22;background:#ffffff14;color:var(--krem);display:grid;place-items:center;cursor:pointer;z-index:7;padding:0}.wrKapat[hidden]{display:none}.wrKapat svg{width:18px;height:18px}
 .telefon:has(.kart.kapak.on) .ses{display:none}
 .kart{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:calc(58px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));opacity:0;transform:translateY(24px) scale(.985);transition:opacity .45s,transform .45s;pointer-events:none;overflow-y:auto}
 .kart.on{opacity:1;transform:none;pointer-events:auto}
@@ -66,6 +67,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
 <div class="sahne"><div class="telefon" id="tel">
   <div class="kivilcim" id="kv"></div>
   <div class="cubuklar" id="cub"></div>
+  <button class="wrKapat" id="wrKapat" type="button" aria-label="Hikâyeyi kapat, ana ekrana dön" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="ses" id="sesB" type="button" aria-label="Tik-tak sesini aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11" opacity=".3"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -717,6 +719,8 @@ function git(k){
   if(token && AKIS.includes(k)) taslakKaydet();
 }
 /* Telefonun geri tuşu: siteden çıkmak yerine bir önceki adıma döner */
+$('wrKapat').onclick = e => { e.stopPropagation(); if(!oynatici) return;
+  if(history.state && history.state.zk === 'wrapped') history.back(); else { oynatici.kapat(); if(ben && ben.gonderi) mevcutGoster(); else git('giris') } };
 addEventListener('popstate', () => {
   geriTusu = true;
   try{
@@ -1087,7 +1091,8 @@ function oynat(kartlar, tur){
   W.addEventListener('pointerdown', bas); W.addEventListener('pointerup', kaldir); W.addEventListener('pointercancel', kaldir); W.addEventListener('pointerleave', kaldir);
   const tus = e => { if(e.key === 'ArrowRight') ileri(); if(e.key === 'ArrowLeft') geri(); if(e.key === ' '){ e.preventDefault(); duruk = !duruk } };
   addEventListener('keydown', tus);
-  oynatici = { kapat: () => { cancelAnimationFrame(anim); removeEventListener('keydown', tus); W.removeEventListener('pointerdown', bas); W.removeEventListener('pointerup', kaldir); W.removeEventListener('pointercancel', kaldir); W.removeEventListener('pointerleave', kaldir); W.textContent = ''; oynatici = null } };
+  $('wrKapat').hidden = false;
+  oynatici = { kapat: () => { $('wrKapat').hidden = true; cancelAnimationFrame(anim); removeEventListener('keydown', tus); W.removeEventListener('pointerdown', bas); W.removeEventListener('pointerup', kaldir); W.removeEventListener('pointercancel', kaldir); W.removeEventListener('pointerleave', kaldir); W.textContent = ''; oynatici = null } };
   ciz(); anim = requestAnimationFrame(kare);
 }
 const kapakRengi = s => { let h = 0; for(const c of s) h = (h * 31 + c.charCodeAt(0)) % 360; return `linear-gradient(135deg,hsl(${h} 60% 42%),hsl(${(h + 50) % 360} 55% 22%))` };
