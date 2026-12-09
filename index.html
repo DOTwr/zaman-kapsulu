@@ -147,7 +147,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
     <div class="yil" id="yilT">2026 → 2027</div>
     <h1 id="kapakH">Yılın Kapsülü</h1>
     <p class="alt" id="kapakP">Bozok İletişim'in 2026'sı bir kapsülde toplanıyor. Sen de yılını bırak; yılbaşı gecesi e-postana dönsün.</p>
-    <div class="adimlar" id="adimlar"><span><em>1</em>Kelimeni seç</span><span><em>2</em>Mühürle</span><span><em>3</em>2027'de aç</span></div>
+    <div class="adimlar" id="adimlar"><span><em>1</em>Yılını bırak</span><span><em>2</em>Karakterini al</span><span><em>3</em>Yılbaşında aç</span></div>
     <div class="geri"><small><span id="geriL">MÜHÜRE KALAN</span> <button class="sesK" id="sesK" type="button" aria-label="Tik-tak sesini aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="dalga" d="M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11" opacity=".3"/></svg></button></small><b id="geri">–</b></div>
 </div>
     <div class="alttaki">
@@ -732,9 +732,9 @@ $('wrKapat').onclick = e => { e.stopPropagation(); if(!oynatici) return;
 addEventListener('popstate', () => {
   geriTusu = true;
   try{
+    if($('davetSayfa').classList.contains('on')){ $('davetSayfa').classList.remove('on'); if(!oynatici) return }
     if(oynatici){ oynatici.kapat(); if(ben && ben.gonderi) mevcutGoster(); else git('giris'); return }
     if($('kuralSayfa').classList.contains('on')){ $('kuralSayfa').classList.remove('on'); return }
-    if($('davetSayfa').classList.contains('on')){ $('davetSayfa').classList.remove('on'); return }
     if($('kurucuSayfa').classList.contains('on')){ $('kurucuSayfa').classList.remove('on'); return }
     const i = AKIS.indexOf(aktif);
     if(gonderiliyor){ try{ history.pushState({ zk: aktif }, '') }catch(e){} toast('Mühürleniyor, birkaç saniye bekle…'); return }
@@ -988,6 +988,7 @@ function davetQrCiz(){ if(davetCizildi) return; davetCizildi = true;
   g += `<g transform="translate(${x0},${x0})"><rect x=".6" y="2.2" width="${sz - 1.2}" height="${sz - 4.4}" rx="1.3" fill="${k}"/><rect x="1.6" y="1.8" width=".7" height="${sz - 3.6}" rx=".3" fill="${k}"/><rect x="${sz - 2.3}" y="1.8" width=".7" height="${sz - 3.6}" rx=".3" fill="${k}"/><circle cx="${sz / 2}" cy="${sz / 2}" r=".85" fill="#8a2433"/></g>`;
   $('davetQr').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t} ${t}"><g transform="translate(${b},${b})">${g}</g></svg>` }
 $('davetBtn').onclick = () => { davetQrCiz(); $('davetSayfa').classList.add('on'); $('davetKapat').focus(); if(OLC){ OLC.ekle('paylas', null, 'davetqr'); OLC.yolla() } };
+document.addEventListener('click', e => { if(e.target.closest('#davet2')){ e.stopPropagation(); $('davetBtn').click() } });
 $('davetKapat').onclick = () => $('davetSayfa').classList.remove('on');
 $('davetPaylas').onclick = async () => {
   const url = 'https://yilinkapsulu.github.io/?k=davet-link', metin = "2026'nı tek kelimeyle, renklerinle ve şarkınla kapsüle bırak; yılbaşı gecesi e-postana geri dönsün.";
@@ -1300,7 +1301,7 @@ function kisiselWrapped(o, guncelleme){
       K.querySelector('#yildiz').onclick = e => { const b = e.target.closest('button'); if(!b || K.dataset.puan) return; K.dataset.puan = b.dataset.p; [...K.querySelectorAll('#yildiz button')].forEach(x => x.classList.toggle('on', +x.dataset.p <= +b.dataset.p)); if(OLC){ OLC.ekle('puan', null, b.dataset.p); OLC.yolla() } toast('Teşekkürler! ✨') };
       K.querySelector('#his').onclick = e => { const b = e.target.closest('button[data-his]'); if(!b || K.dataset.his) return; K.dataset.his = b.dataset.his; [...K.querySelectorAll('#his button')].forEach(x => x.setAttribute('aria-pressed', String(x === b))); if(OLC){ OLC.ekle('his', null, b.dataset.his); OLC.yolla() } };
     } });
-  kartlar.push({ son: true, html: `<p class="ust">Hikâyende paylaş</p><img class="paylasK" id="paylasImg" alt="Paylaşılacak hikâye kartı"><div class="alttaki" style="width:100%"><button class="dugme" type="button" id="payBtn">Hikâyende paylaş</button><button class="dugme koyu" type="button" id="ortak2">Bozok'un 2026'sını gör</button><button class="dugme koyu" type="button" id="bitir">Kapsüldeki yerim</button></div><div class="kuyruk" id="stantNot" hidden></div><p class="not" id="payNot"></p>`,
+  kartlar.push({ son: true, html: `<p class="ust">Hikâyende paylaş</p><img class="paylasK" id="paylasImg" alt="Paylaşılacak hikâye kartı"><div class="alttaki" style="width:100%"><button class="dugme" type="button" id="payBtn">Hikâyende paylaş</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="dugme koyu" type="button" id="davet2" style="font-size:14.5px;padding-left:6px;padding-right:6px;white-space:nowrap">QR ile davet et</button><button class="dugme koyu" type="button" id="ortak2" style="font-size:14.5px;padding-left:6px;padding-right:6px;white-space:nowrap">Bozok'un 2026'sı</button></div><button class="dugme koyu" type="button" id="bitir">Kapsüldeki yerim</button></div><div class="kuyruk" id="stantNot" hidden></div><p class="not" id="payNot"></p>`,
     bagla: K => {
       hikayeKarti(o).then(c => { const im = K.querySelector('#paylasImg'); if(im) im.src = c.toDataURL('image/png') });
       K.querySelector('#payBtn').onclick = () => paylas(o, K);
@@ -1357,7 +1358,7 @@ async function hikayeKarti(o){
   x.fillStyle = '#9aa1ad'; x.font = '400 34px Jost, sans-serif'; x.fillText('Yılımı tek kelimeyle kapsüle bıraktım:', W / 2, ruhum ? 1080 : 1010);
   x.fillStyle = '#f3ead8'; let fs = 150; x.font = `700 ${fs}px Cinzel, serif`; while(x.measureText(o.kelime || '2026').width > 900 && fs > 60){ fs -= 8; x.font = `700 ${fs}px Cinzel, serif` } x.fillText(o.kelime || '2026', W / 2, ruhum ? 1220 : 1180);
   if(o.sira){ x.fillStyle = '#e8c27a'; x.font = '300 60px Jost, sans-serif'; x.fillText('Kapsüle giren ' + o.sira + '. kişiyim', W / 2, ruhum ? 1340 : 1320) }
-  x.fillStyle = '#9aa1ad'; x.font = '400 36px Jost, sans-serif'; x.fillText((acilis ? acilis.getFullYear() : 2027) + "'de açılıyor · Sen de bırak", W / 2, ruhum ? 1430 : 1420);
+  x.fillStyle = '#9aa1ad'; x.font = '400 36px Jost, sans-serif'; x.fillText((!acilis || (acilis.getMonth() === 0 && acilis.getDate() === 1) ? 'Yılbaşı gecesi açılıyor' : acilis.getFullYear() + "'de açılıyor") + ' · Sen de bırak', W / 2, ruhum ? 1430 : 1420);
   x.fillStyle = '#f3ead8'; x.font = '500 40px Jost, sans-serif'; x.fillText('yilinkapsulu.github.io', W / 2, 1600);
   x.fillStyle = '#9aa1ad'; x.font = '400 28px Jost, sans-serif'; x.fillText('Bozok Üniversitesi İletişim Fakültesi', W / 2, 1660);
   return c;

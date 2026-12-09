@@ -539,7 +539,7 @@ const yuzde = (a, b) => b ? '%' + Math.round(100 * a / b) : '–';
 const trTarih = s => { const m = String(s || '').match(/^(\d\d)\.(\d\d)\.(\d{4}) (\d\d):(\d\d)/); return m ? new Date(m[3] + '-' + m[2] + '-' + m[1] + 'T' + m[4] + ':' + m[5] + ':00+03:00') : null };
 const KANAL_AD = { stant: 'Stant tableti', 'stant-qr': 'Stant masa QR', sinif: 'Derste duyuru', canli: 'Sunum ekranı', 'ig-bolum': 'Instagram · bölüm hesabı', 'ig-hikaye': 'Instagram · hikâye kartı',
   'wa-gzt': 'WhatsApp · Gazetecilik', 'wa-hir': 'WhatsApp · Halkla İlişkiler', 'wa-rts': 'WhatsApp · RTS', 'wa-ym': 'WhatsApp · Yeni Medya', 'davet-qr': 'Arkadaş daveti · QR', 'davet-link': 'Arkadaş daveti · link', '': 'Kodsuz (doğrudan)' };
-const BOLGE_AD = { giris: 'Giriş holü', kantin: 'Kantin', koridor: 'Derslik koridoru', pano: 'Bölüm panoları' };
+const BOLGE_AD = { giris: 'Giriş holü', kantin: 'Kantin', koridor: 'Derslik koridoru', pano: 'Bölüm panoları', genel: 'genel', n1: '1', n2: '2', n3: '3', n4: '4', n5: '5', n6: '6' };
 const HIS_AD = { merak: 'Merak', nostalji: 'Nostalji', arkadas: 'Arkadaşım', eglence: 'Eğlenceli göründü', ders: 'Ders / ödev' };
 const RENK_AD = { kirmizi: 'Kırmızı', turuncu: 'Turuncu', sari: 'Sarı', altin: 'Altın', kahve: 'Kahverengi', pembe: 'Pembe', fusya: 'Fuşya', bordo: 'Bordo', lila: 'Lila', mor: 'Mor', acikyesil: 'Açık yeşil', yesil: 'Yeşil', turkuaz: 'Turkuaz', acikmavi: 'Açık mavi', mavi: 'Mavi', lacivert: 'Lacivert', gri: 'Gri', siyah: 'Siyah', beyaz: 'Beyaz', haki: 'Haki' };
 const STIL_AD = { gizem: 'Gizemli (karanlık)', tatli: 'Tatlı (canlı)' };
@@ -777,7 +777,7 @@ function raporCiz(){
     R.append(figur('Memnuniyet puanı', yatay(pr, '#e8c27a'), puanlar.length + ' kişi puan verdi (isteğe bağlı, isimsiz). Ortalama ' + (puanlar.reduce((a, b) => a + b, 0) / puanlar.length).toFixed(1).replace('.', ',') + ' / 5.')); ozet('Puan', pr.map(x => [x[0], x[1], ''])) }
   const his = sirala(sayac(O.filter(s => s.his), s => HIS_AD[s.his] || s.his));
   if(his.length){ R.append(figur('Seni buraya ne getirdi?', yatay(his, '#d9a7ae'), O.filter(s => s.his).length + ' kişi cevapladı (isteğe bağlı).')); ozet('His', his.map(x => [x[0], x[1], ''])) }
-  R.append(haritaKur(O));
+  if(O.some(s => s.kc.stil)) R.append(haritaKur(O)); // harita yalnızca bölge/tasarım kodlu afişler varsa anlamlı
   const zc = zamanCizgisi(O, G, gun); if(zc) R.append(figur('Günlere göre katılım ve tanıtım hamleleri', zc, 'Gri: ziyaret, bordo: yeni gönderi. Numaralı işaretler etkinlik günlüğündeki olaylar.'));
   R.append(figur('Saatlere göre (İstanbul saati)', saatGrafigi(O, G), 'Gri: ziyaret, bordo: gönderi. Hangi saatlerde insanlar daha çok katılıyor?'));
   const cihaz = sirala(sayac(O, s => guzel(s.cihaz))), sis = sirala(sayac(O, s => guzel(s.sistem))), tar = sirala(sayac(O, s => guzel(s.tarayici)));
