@@ -1106,23 +1106,41 @@ const RUH_TIP = [
   { ad: 'Kıvılcım', iy: 'Kıvılcımı', kel: ['aşk', 'tutku', 'heyecan', 'ateş', 'sevgi'], s: 'İçinde sönmeyen küçük bir ateş taşır.', ak: 'alev' },
   { ad: 'Fırtına', iy: 'Fırtınası', kel: ['kaos', 'karmaşa', 'savaş', 'öfke', 'stres'], s: 'Ortalığı dağıtır ama sonra gökyüzünü temizler.', ak: 'simsek' },
   { ad: 'Dingin', iy: 'Dingini', kel: ['huzur', 'sakin', 'sükûnet', 'denge', 'dinginlik'], s: 'Girdiği her yere biraz sakinlik getirir.', ak: 'hale' },
-  { ad: 'Düşçü', iy: 'Düşçüsü', kel: ['hayal', 'rüya', 'düş', 'umutsuzluk', 'özlem'], s: 'Gözleri kapalıyken bile uzakları görür.', ak: 'yildiz' }];
+  { ad: 'Düşçü', iy: 'Düşçüsü', kel: ['hayal', 'rüya', 'düş', 'umutsuzluk', 'özlem'], s: 'Gözleri kapalıyken bile uzakları görür.', ak: 'yildiz' },
+  { ad: 'Kitap Kurdu', iy: 'Kitap Kurdu', kel: ['kitap', 'okumak', 'bilgi', 'öğrenmek', 'merak', 'okul'], s: 'Sayfaların arasında kaybolmayı sever.', ak: 'kitap' },
+  { ad: 'Neşeli', iy: 'Neşelisi', kel: ['mutluluk', 'neşe', 'sevinç', 'mutlu', 'gülmek', 'kahkaha'], s: 'Gülüşü bulaşıcıdır; girdiği yeri aydınlatır.', ak: 'cicek' },
+  { ad: 'Ezgici', iy: 'Ezgicisi', kel: ['müzik', 'şarkı', 'ritim', 'konser', 'melodi', 'dans'], s: 'Hayatı bir şarkı listesi gibi yaşar.', ak: 'kulaklik' },
+  { ad: 'Kahveci', iy: 'Kahvecisi', kel: ['kahve', 'çay', 'sabah', 'uykusuzluk', 'kafein', 'mesai'], s: 'Bir fincan sıcak şey olmadan güne başlamaz.', ak: 'fincan' },
+  { ad: 'Can Dostu', iy: 'Can Dostu', kel: ['dostluk', 'arkadaşlık', 'aile', 'birlikte', 'arkadaş', 'dost'], s: 'Kalabalıkta bile kimseyi yalnız bırakmaz.', ak: 'kalp' },
+  { ad: 'Gölge', iy: 'Gölgesi', kel: ['yalnızlık', 'sessizlik', 'boşluk', 'kayıp', 'veda', 'hüzün'], s: 'Sessizdir ama her şeyi duyar.', ak: 'bulut' }];
 /* kurgusal katman: unvan, kısa hikâye, özellikler (hepsi cevaplardan, cihazda üretilir; dışarı veri gitmez) */
-const RUH_EPITET = ['Yozgat Ayazının', 'Son Servisin', 'Kütüphane Lambasının', 'Kantin Sırasının', 'Uzun Koridorun', 'Soğuk Çayın', 'Açık Pencerenin', 'Yarım Kalan Cümlenin', 'Final Haftasının', 'Bozkır Rüzgârının', 'İlk Karın', 'Gece Otobüsünün', 'Sessiz Amfinin', 'Sabah Dersinin', 'Eski Defterin', 'Kırık Saatin', 'Çay Ocağının', 'Son Sayfanın'];
+const RUH_EPITET = ['Yozgat Ayazının', 'Son Servisin', 'Kütüphane Lambasının', 'Kantin Sırasının', 'Uzun Koridorun', 'Soğuk Çayın', 'Açık Pencerenin', 'Yarım Kalan Cümlenin', 'Final Haftasının', 'Bozkır Rüzgârının', 'İlk Karın', 'Gece Otobüsünün', 'Sessiz Amfinin', 'Sabah Dersinin', 'Eski Defterin', 'Kırık Saatin', 'Çay Ocağının', 'Son Sayfanın',
+  'Yağmurlu Salının', 'Bitmeyen Ödevin', 'Kayıp Şemsiyenin', 'Gece Yarısı Mesajının', 'Sınav Sabahının', 'Uzak Bir Şehrin', 'Kaybolan Kulaklığın', 'Son Dakikanın',
+  'Sıcak Simidin', 'Boş Sıranın', 'Yanıp Sönen İmlecin', 'Unutulan Alarmın', 'Pazartesi Sabahının', 'Sonbahar Yaprağının', 'Çatı Katının', 'Dolunay Gecesinin',
+  'Eski Bir Fotoğrafın', 'Yarım Fincanın', 'Kampüs Yokuşunun', 'Sessiz Mesajın', 'Kar Tanesinin', 'Ilık Rüzgârın', 'Yolda Kalan Otobüsün', 'Kırmızı Işığın',
+  'Sabahçı Kuşların', 'Bitmeyen Playlistin', 'Gizli Defterin', 'Son Trenin', 'Mum Işığının', 'Uzun Bir Günün', 'Yeni Bir Sayfanın', 'Tozlu Rafın'];
 const RUH_HIKAYE = {
-  Fenerci: ['En karanlık haftalarda bile cebinden küçük bir ışık çıkardı.', 'Kendi yolunu ararken başkalarına da yol gösterdi.', 'Herkes \'olmaz\' derken o bir kez daha denedi.'],
-  Uykucu: ['Yıl boyunca uykusundan çaldı ama hayallerinden hiç vazgeçmedi.', 'Göz kapakları ağır, kalbi hâlâ uyanık.', 'Bir gün doya doya uyuyacağına dair kendine söz verdi.'],
-  Gezgin: ['Bu yıl çok yer değiştirdi; her durakta bir parçasını bıraktı.', 'Haritası yok ama pusulası hep içinde.', 'Gittiği her yerden bir hikâyeyle döndü.'],
-  Filiz: ['Kimse fark etmeden kök saldı, sessizce büyüdü.', 'Küçük adımların toplamının ne kadar büyük olduğunu gördü.', 'Bu yıl dikilen tohumun meyvesini ileride toplayacak.'],
-  Bekçi: ['Nice uzun gecenin nöbetini tuttu, sabahı hep gördü.', 'Masa lambası onun en sadık dostu oldu.', 'Pes etmek aklından geçti ama hiç yapmadı.'],
-  Kanatlı: ['Bu yıl birkaç kafesin kapısını kendisi açtı.', 'Ayakları yerde, aklı hep bulutların üstünde.', 'Rüzgârı arkasına almayı öğrendi.'],
-  Kıvılcım: ['İçindeki ateş bu yıl birkaç kez harlandı.', 'Dokunduğu şeyleri biraz daha sıcak bıraktı.', 'Heyecanını saklamayı hiç beceremedi, iyi ki de.'],
-  Fırtına: ['Yıl boyunca çok şey savruldu; ayakta kalan o oldu.', 'Gürültüsü çok ama ardından hep berrak bir gökyüzü geldi.', 'Kaosun ortasında kendi düzenini kurdu.'],
-  Dingin: ['Telaşın ortasında nefes almayı unutmadı.', 'Girdiği odaların sesini biraz kıstı.', 'Bu yıl kendine iyi gelen şeyleri seçmeyi öğrendi.'],
-  Düşçü: ['Gözlerini kapatınca başka bir 2026 gördü.', 'Gerçekle hayal arasındaki çizgide yürüdü.', 'Kimsenin göremediği şeyleri not etti.'] };
+  Fenerci: ['En karanlık haftalarda bile cebinden küçük bir ışık çıkardı.', 'Kendi yolunu ararken başkalarına da yol gösterdi.', 'Herkes \'olmaz\' derken o bir kez daha denedi.', 'Söndüğünü sandığı anlarda bile içinde bir kıvılcım buldu.', 'Yolu kaybedenlere hep bir işaret bıraktı.'],
+  Uykucu: ['Yıl boyunca uykusundan çaldı ama hayallerinden hiç vazgeçmedi.', 'Göz kapakları ağır, kalbi hâlâ uyanık.', 'Bir gün doya doya uyuyacağına dair kendine söz verdi.', 'Alarmla arası hiç iyi olmadı ama yine de her sabah kalktı.', 'En güzel fikirleri uykuya dalmadan hemen önce geldi.'],
+  Gezgin: ['Bu yıl çok yer değiştirdi; her durakta bir parçasını bıraktı.', 'Haritası yok ama pusulası hep içinde.', 'Gittiği her yerden bir hikâyeyle döndü.', 'Çantası hep yarı hazır, kalbi hep yolda.', 'Bu yıl tanımadığı yerlerde kendini buldu.'],
+  Filiz: ['Kimse fark etmeden kök saldı, sessizce büyüdü.', 'Küçük adımların toplamının ne kadar büyük olduğunu gördü.', 'Bu yıl dikilen tohumun meyvesini ileride toplayacak.', 'Güneşe doğru eğilmeyi bu yıl öğrendi.', 'Fırtınalarda eğildi ama kırılmadı.'],
+  Bekçi: ['Nice uzun gecenin nöbetini tuttu, sabahı hep gördü.', 'Masa lambası onun en sadık dostu oldu.', 'Pes etmek aklından geçti ama hiç yapmadı.', 'Sabahı kaç kez kitap başında karşıladığını unuttu.', 'Kimse bakmazken bile görevini yaptı.'],
+  Kanatlı: ['Bu yıl birkaç kafesin kapısını kendisi açtı.', 'Ayakları yerde, aklı hep bulutların üstünde.', 'Rüzgârı arkasına almayı öğrendi.', 'Bu yıl ilk kez yükseklikten korkmadı.', 'Gökyüzüne bakıp plan yapmayı sevdi.'],
+  Kıvılcım: ['İçindeki ateş bu yıl birkaç kez harlandı.', 'Dokunduğu şeyleri biraz daha sıcak bıraktı.', 'Heyecanını saklamayı hiç beceremedi, iyi ki de.', 'Bir fikre tutulunca gece gündüz demedi.', 'Soğuk günlerde etrafını ısıttı.'],
+  Fırtına: ['Yıl boyunca çok şey savruldu; ayakta kalan o oldu.', 'Gürültüsü çok ama ardından hep berrak bir gökyüzü geldi.', 'Kaosun ortasında kendi düzenini kurdu.', 'Sesini yükseltmesi gerektiğinde çekinmedi.', 'Rüzgârın yönünü bu yıl o değiştirdi.'],
+  Dingin: ['Telaşın ortasında nefes almayı unutmadı.', 'Girdiği odaların sesini biraz kıstı.', 'Bu yıl kendine iyi gelen şeyleri seçmeyi öğrendi.', 'Herkes koşarken o yürümeyi seçti.', 'Sakinliğiyle birkaç fırtınayı dindirdi.'],
+  Düşçü: ['Gözlerini kapatınca başka bir 2026 gördü.', 'Gerçekle hayal arasındaki çizgide yürüdü.', 'Kimsenin göremediği şeyleri not etti.', 'Defterinin kenarları çizimlerle doldu.', 'Bir gün gerçek olacak hayallerin listesini tuttu.'],
+  'Kitap Kurdu': ['Bu yıl birkaç kitabın son sayfasında ağladı, birkaçında güldü.', 'Merak ettiği her şeyin peşine düştü.', 'Kütüphanenin en sessiz köşesini kendine ayırdı.', 'Altını çizdiği cümleler onun haritası oldu.'],
+  Neşeli: ['Kötü günlerde bile gülecek bir şey buldu.', 'Kahkahası koridorda yankılandı.', 'Arkadaşlarının moral deposu oldu.', 'Küçük şeylerden büyük mutluluklar çıkardı.'],
+  Ezgici: ['Her anına bir şarkı eşlik etti.', 'Kulaklığı takınca dünya biraz daha katlanılır oldu.', 'Yılını şarkılarla işaretledi.', 'Ritmi kaybettiği anlarda bile dans etmeyi bırakmadı.'],
+  Kahveci: ['Sabahları fincanı ısıtmadan konuşmaya başlamadı.', 'Uzun gecelerin yakıtını fincanda buldu.', 'En iyi sohbetler hep bir bardak çayın başında oldu.', 'Kafeinle umudu aynı fincanda karıştırdı.'],
+  'Can Dostu': ['Bu yıl birilerinin en zor anında yanındaydı.', 'Yalnız kalmamak için değil, kimse yalnız kalmasın diye uğraştı.', 'Mesajlarına hep \'ben buradayım\' diye cevap verdi.', 'Sevdiklerini sofrasında topladı.'],
+  Gölge: ['Kalabalığın içinde sessizce izledi.', 'Kaybettiklerini içinde güzel bir yerde sakladı.', 'Gürültüye değil, sessizliğe kulak verdi.', 'Hüznü bile yumuşak taşımayı öğrendi.'] };
 const RUH_OZ = { Fenerci: ['yol gösteren', 'inatçı umut', 'sabırlı'], Uykucu: ['yorgun savaşçı', 'hayalci', 'dayanıklı'], Gezgin: ['meraklı', 'yerinde durmaz', 'cesur'],
   Filiz: ['sessiz güç', 'emekçi', 'sabırlı'], Bekçi: ['azimli', 'gece nöbetçisi', 'çalışkan'], Kanatlı: ['özgür ruh', 'hafif yürekli', 'cesur'],
-  Kıvılcım: ['tutkulu', 'sıcak kalpli', 'heyecanlı'], Fırtına: ['güçlü', 'dağıtıp toparlayan', 'dirençli'], Dingin: ['sakin', 'dengeli', 'iyi dinleyen'], Düşçü: ['hayalperest', 'derin', 'uzakları gören'] };
+  Kıvılcım: ['tutkulu', 'sıcak kalpli', 'heyecanlı'], Fırtına: ['güçlü', 'dağıtıp toparlayan', 'dirençli'], Dingin: ['sakin', 'dengeli', 'iyi dinleyen'], Düşçü: ['hayalperest', 'derin', 'uzakları gören'],
+  'Kitap Kurdu': ['meraklı', 'derin düşünen', 'kelime avcısı'], Neşeli: ['güler yüzlü', 'moral kaynağı', 'iyimser'], Ezgici: ['ritim tutkunu', 'playlist ustası', 'duygusal'],
+  Kahveci: ['sabah ritüelci', 'sohbet ustası', 'gece mesaisi'], 'Can Dostu': ['vefalı', 'sıcak kalpli', 'yanında olan'], Gölge: ['sessiz gözlemci', 'içe dönük', 'derin'] };
 const ruhOzet = s => { let h = 2166136261 >>> 0; for(const c of String(s)){ h ^= c.codePointAt(0); h = Math.imul(h, 16777619) >>> 0 } return h };
 const ruhRng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
 const karis = (a, b, o) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * o).toString(16).padStart(2, '0')).join('') };
@@ -1143,14 +1161,21 @@ function ruhYap(g, kimlik){
   const sk = String(g.sarki || '').replace(/\s*·?\s*(https?:\/\/)?open\.spotify\.com\S*$/i, '').trim(); const skK = sk.length > 48 ? sk.slice(0, 48).replace(/\s+\S*$/, '') + '…' : sk;
   const hikaye = (zaman.charAt(0).toLocaleUpperCase('tr-TR') + zaman.slice(1)) + ', ' + anlamYaz(rk.map(k => PK[k][3])) + ' renginde bir yıldan doğdu. ' + sec(RUH_HIKAYE[tip.ad] || ['']) + ' '
     + (sk ? 'Kulağında hep aynı şarkı çalıyor: “' + skK + '”.' : 'Şarkısını kimseye söylemedi; içinden mırıldanıyor.');
-  const ozellik = [sec(RUH_OZ[tip.ad] || ['benzersiz']), sa < 5 || sa >= 21 ? 'gece kuşu' : sa < 10 ? 'erkenci' : sa < 17 ? 'gündüz insanı' : 'akşamcı', rk.length > 2 ? 'renkli ruh' : rk.length > 1 ? 'iki dünyalı' : 'kararlı'];
+  const EK_OZ = ['meraklı', 'inatçı', 'sabırsız', 'hayalci', 'esprili', 'sessiz', 'cesur', 'nazik', 'dağınık', 'titiz', 'plancı', 'son dakikacı', 'romantik', 'gözlemci', 'sevecen'];
+  const ozellik = [sec(RUH_OZ[tip.ad] || ['benzersiz']), sec(EK_OZ), sa < 5 || sa >= 21 ? 'gece kuşu' : sa < 10 ? 'erkenci' : sa < 17 ? 'gündüz insanı' : 'akşamcı', rk.length > 2 ? 'renkli ruh' : rk.length > 1 ? 'iki dünyalı' : 'kararlı'].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4);
   return { ad, tip, zaman, kod, rk, c1, c2, c3, unvan, hikaye: hikaye.trim(), ozellik, alt: zaman.charAt(0).toLocaleUpperCase('tr-TR') + zaman.slice(1) + ' doğdu · №' + kod,
-    anlam: (rk.length > 1 ? 'Renklerin: ' : 'Rengin: ') + anlamYaz(rk.map(k => PK[k][3])) + '.', svg: boyut => ruhSvg({ R: ruhRng(tohum), tip, sa, kod, c1, c2, c3, sarki: g.sarki || '' }, boyut) };
+    anlam: (rk.length > 1 ? 'Renklerin: ' : 'Rengin: ') + anlamYaz(rk.map(k => PK[k][3])) + '.', svg: boyut => ruhSvg({ R: ruhRng(tohum), tip, sa, kod, c1, c2, c3, sarki: g.sarki || '', bicim: (Array.from(kel).length + rk.length + (g.mektup ? 1 : 0)) % 4 }, boyut) };
 }
 function ruhSvg(o, boyut){
   const { R, tip, sa, c1, c2, c3 } = o, id = 'r' + o.kod.replace('-', ''), ak = tip.ak;
   const cx = 100, cy = 128, rr = 58 + R() * 6, n = 9, P = [];
   for(let i = 0; i < n; i++){ const a = -Math.PI / 2 + i * 2 * Math.PI / n, k = (i === 0 ? 1.02 : .9 + R() * .16) * (Math.sin(a) > .3 ? .96 : 1); P.push([cx + Math.cos(a) * rr * k * (1.02 + R() * .06), cy + Math.sin(a) * rr * k]) }
+  /* gövde biçimi cevaplardan: 0 yuvarlak, 1 uzun, 2 basık, 3 damla */
+  const bc = o.bicim || 0;
+  if(bc) for(const p of P){ const dx = p[0] - cx, dy = p[1] - cy;
+    if(bc === 1){ p[0] = cx + dx * .88; p[1] = cy + dy * 1.08 }
+    else if(bc === 2){ p[0] = cx + dx * 1.1; p[1] = cy + dy * .9 + 6 }
+    else { const t = dy < 0 ? 1 + dy / rr * .32 : 1; p[0] = cx + dx * t; p[1] = cy + dy * (dy < 0 ? 1.1 : 1) } }
   let d = 'M' + P[0].map(v => v.toFixed(1)).join(' ');
   for(let i = 0; i < n; i++){ const p0 = P[(i - 1 + n) % n], p1 = P[i], p2 = P[(i + 1) % n], p3 = P[(i + 2) % n];
     d += ' C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].map(v => v.toFixed(1)).join(' ') }
@@ -1172,6 +1197,13 @@ function ruhSvg(o, boyut){
   for(let i = 0; i < ys; i++){ const x = 14 + yr() * 172, y = 12 + yr() * 70, r = 1.2 + yr() * 2.4; if(x < 66 && y < 66) continue; s += `<path d="M${x} ${y - r * 2}L${x + r * .6} ${y - r * .6}L${x + r * 2} ${y}L${x + r * .6} ${y + r * .6}L${x} ${y + r * 2}L${x - r * .6} ${y + r * .6}L${x - r * 2} ${y}L${x - r * .6} ${y - r * .6}Z" fill="${i % 2 ? c2 : '#f3ead8'}" opacity="${(.5 + yr() * .5).toFixed(2)}"/>` }
   /* kanatlar gövdenin arkasında */
   if(ak === 'kanat') s += `<g fill="${karis(c3, '#ffffff', .55)}" opacity=".92"><path d="M48 118c-30-22-40-4-38 10c10-6 20-2 26 6c-12 2-16 12-12 18c10-8 18-8 28-6z"/><path d="M152 118c30-22 40-4 38 10c-10-6-20-2-26 6c12 2 16 12 12 18c-10-8-18-8-28-6z"/></g>`;
+  /* kulak / boynuz / anten: kişiye göre (ayrı rastgele dizi; desen ve yüz aynı kalır) */
+  const KR = ruhRng(ruhOzet(o.kod + '|kulak')), kt = ['takke', 'kulaklik'].includes(ak) ? 0 : Math.floor(KR() * 6), ku = Math.min(...P.map(p => p[1])), kk = karis(c1, '#0b0d12', .3);
+  if(kt === 1) s += `<path d="M${cx - 44} ${ku + 22}L${cx - 40} ${ku - 16}L${cx - 14} ${ku + 6}z" fill="${kk}"/><path d="M${cx + 44} ${ku + 22}L${cx + 40} ${ku - 16}L${cx + 14} ${ku + 6}z" fill="${kk}"/><path d="M${cx - 36} ${ku + 12}L${cx - 36} ${ku - 4}L${cx - 22} ${ku + 8}z" fill="#ff9aa8" opacity=".7"/><path d="M${cx + 36} ${ku + 12}L${cx + 36} ${ku - 4}L${cx + 22} ${ku + 8}z" fill="#ff9aa8" opacity=".7"/>`;
+  else if(kt === 2) s += `<ellipse cx="${cx - 24}" cy="${ku - 18}" rx="10" ry="28" fill="${kk}" transform="rotate(-14 ${cx - 24} ${ku - 18})"/><ellipse cx="${cx + 24}" cy="${ku - 18}" rx="10" ry="28" fill="${kk}" transform="rotate(14 ${cx + 24} ${ku - 18})"/><ellipse cx="${cx - 24}" cy="${ku - 16}" rx="4.5" ry="18" fill="#ff9aa8" opacity=".6" transform="rotate(-14 ${cx - 24} ${ku - 16})"/><ellipse cx="${cx + 24}" cy="${ku - 16}" rx="4.5" ry="18" fill="#ff9aa8" opacity=".6" transform="rotate(14 ${cx + 24} ${ku - 16})"/>`;
+  else if(kt === 3) s += `<g stroke="${kk}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${cx - 18} ${ku + 8}q-6 -20 -18 -28"/><path d="M${cx + 18} ${ku + 8}q6 -20 18 -28"/></g><circle cx="${cx - 36}" cy="${ku - 20}" r="5.5" fill="${c2}"/><circle cx="${cx + 36}" cy="${ku - 20}" r="5.5" fill="${c2}"/>`;
+  else if(kt === 4) s += `<path d="M${cx - 34} ${ku + 14}q-12 -18 -4 -34q4 14 18 26z" fill="#f3ead8"/><path d="M${cx + 34} ${ku + 14}q12 -18 4 -34q-4 14 -18 26z" fill="#f3ead8"/>`;
+  else if(kt === 5) s += `<circle cx="${cx - 40}" cy="${ku + 10}" r="15" fill="${kk}"/><circle cx="${cx + 40}" cy="${ku + 10}" r="15" fill="${kk}"/><circle cx="${cx - 40}" cy="${ku + 10}" r="7" fill="#ff9aa8" opacity=".6"/><circle cx="${cx + 40}" cy="${ku + 10}" r="7" fill="#ff9aa8" opacity=".6"/>`;
   /* ayaklar */
   s += `<ellipse cx="80" cy="${alt + 2}" rx="13" ry="7" fill="${koyu}"/><ellipse cx="120" cy="${alt + 2}" rx="13" ry="7" fill="${koyu}"/>`;
   /* gövde + desen */
@@ -1203,6 +1235,12 @@ function ruhSvg(o, boyut){
   else if(ak === 'simsek') s += `<path d="M${cx + 4} ${tep - 40}l-16 26h12l-8 22l22 -30h-12l10 -18z" fill="#f2d64b" stroke="#3a2c1a" stroke-width="1.5" stroke-linejoin="round"/><path d="M${cx - 36} ${tep - 14}q-8 -14 6 -18q2 -12 16 -8q10 -10 20 0" fill="none" stroke="#c9d2de" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
   else if(ak === 'hale') s += `<ellipse cx="${cx}" cy="${tep - 14}" rx="30" ry="8" fill="none" stroke="#ffd36e" stroke-width="4"/><ellipse cx="${cx}" cy="${tep - 14}" rx="30" ry="8" fill="none" stroke="#fff6d8" stroke-width="1.2" opacity=".8"/>`;
   else if(ak === 'yildiz') s += `<path d="M${cx} ${tep + 4}q4 -16 -2 -26" stroke="${koyu}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M${cx - 2} ${tep - 40}l4.5 9.5l10.5 1.5l-7.6 7.3l1.8 10.4l-9.2 -4.9l-9.2 4.9l1.8 -10.4l-7.6 -7.3l10.5 -1.5z" fill="#ffd36e"/>`;
+  else if(ak === 'kitap') s += `<g transform="translate(${cx + 30} ${cy + 14}) rotate(-10)"><path d="M0 0q16 -7 30 0v30q-14 -7 -30 0z" fill="#f3ead8" stroke="#3a2c1a" stroke-width="2"/><path d="M30 0q14 -7 30 0v30q-16 -7 -30 0z" fill="#e6d8b8" stroke="#3a2c1a" stroke-width="2"/><path d="M6 9h18M6 15h15M6 21h17M36 9h18M36 15h15" stroke="#9a8a70" stroke-width="1.6"/></g>`;
+  else if(ak === 'cicek') s += `<path d="M${cx + 14} ${tep + 6}q-2 -12 2 -22" stroke="#4f9a4a" stroke-width="3" fill="none" stroke-linecap="round"/>${[0, 1, 2, 3, 4].map(i => { const a = i * 2 * Math.PI / 5 - Math.PI / 2; return `<circle cx="${(cx + 16 + Math.cos(a) * 9).toFixed(1)}" cy="${(tep - 20 + Math.sin(a) * 9).toFixed(1)}" r="7" fill="#ff9ac0"/>` }).join('')}<circle cx="${cx + 16}" cy="${tep - 20}" r="6" fill="#ffd36e"/>`;
+  else if(ak === 'kulaklik') s += `<path d="M${cx - 58} ${gy + 2}C${cx - 62} ${tep - 34} ${cx + 62} ${tep - 34} ${cx + 58} ${gy + 2}" stroke="#2a2530" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="${cx - 72}" y="${gy - 14}" width="20" height="30" rx="9" fill="${c2}" stroke="#2a2530" stroke-width="3"/><rect x="${cx + 52}" y="${gy - 14}" width="20" height="30" rx="9" fill="${c2}" stroke="#2a2530" stroke-width="3"/><path d="M${cx + 82} ${gy - 30}v-14l10 -3v14" stroke="#f3ead8" stroke-width="2.4" fill="none"/><circle cx="${cx + 79}" cy="${gy - 29}" r="3.5" fill="#f3ead8"/><circle cx="${cx + 89}" cy="${gy - 32}" r="3.5" fill="#f3ead8"/>`;
+  else if(ak === 'fincan') s += `<g stroke="#f3ead8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".75"><path d="M${cx - 70} ${cy + 2}q-5 -8 0 -16q5 -8 0 -16"/><path d="M${cx - 60} ${cy + 2}q-5 -8 0 -16q5 -8 0 -16"/></g><path d="M${cx - 80} ${cy + 8}h30v14a12 12 0 0 1 -12 12h-6a12 12 0 0 1 -12 -12z" fill="#f3ead8" stroke="#3a2c1a" stroke-width="2.4"/><path d="M${cx - 50} ${cy + 12}a7 7 0 0 1 0 14" stroke="#3a2c1a" stroke-width="2.4" fill="none"/><path d="M${cx - 78} ${cy + 13}h26" stroke="#8a5a3c" stroke-width="3"/>`;
+  else if(ak === 'kalp') s += `<path d="M${cx + 52} ${tep - 4}c-4 -8 -16 -8 -16 2c0 8 10 12 16 18c6 -6 16 -10 16 -18c0 -10 -12 -10 -16 -2z" fill="#ff6b81"/><path d="M${cx - 60} ${tep + 10}c-2 -4 -8 -4 -8 1c0 4 5 6 8 9c3 -3 8 -5 8 -9c0 -5 -6 -5 -8 -1z" fill="#ff9aa8"/>`;
+  else if(ak === 'bulut') s += `<g transform="translate(${cx + 40} ${tep - 34})"><path d="M0 18a10 10 0 0 1 4 -19a13 13 0 0 1 24 -2a10 10 0 0 1 8 21z" fill="#c9d2de"/><g stroke="#8cc8f2" stroke-width="2.4" stroke-linecap="round"><path d="M8 24l-2 7M18 24l-2 7M28 24l-2 7"/></g></g>`;
   return s + '</svg>';
 }
 function ruhKarti(g){
