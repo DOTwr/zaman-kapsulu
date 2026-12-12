@@ -157,7 +157,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
       <button class="dugme koyu" id="ortakAc" type="button">Bozok'un 2026'sını gör</button>
       <button class="dugme koyu" id="galeriAc" type="button" hidden>Kapsülü aç: bırakılanları gör</button>
       <p class="hata" id="girisHata" role="alert"></p>
-      <div class="altLink"><button type="button" id="kuralAc1">Aydınlatma metni</button><a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik</a><button type="button" id="kurucuAc">Kurucular</button><span>İletişim Fakültesi · Etkinlik Yönetimi</span></div>
+      <div class="altLink"><button type="button" id="kuralAc1">Aydınlatma metni</button><a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik</a><button type="button" id="kurucuAc">Hakkımızda</button><span>İletişim Fakültesi · Etkinlik Yönetimi</span></div>
     </div>
   </section>
 
@@ -417,7 +417,14 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
 .davetQr{width:min(72vw,calc(var(--vh)*40),300px);aspect-ratio:1;margin:0 auto 10px;background:#ece5d2;border-radius:16px;box-shadow:0 20px 60px #000a}.davetQr svg{display:block;width:100%;height:100%}.davetAdres{font:600 16px Jost;color:var(--altin);letter-spacing:.02em;margin:0 0 14px}
 .alt-sayfa>div{width:100%;max-height:82%;overflow:auto;background:#151925;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s}
 .alt-sayfa.on>div{transform:none}
-.talepOnay{border:1px solid #ff8a9666;border-radius:14px;padding:12px;font-size:14px;margin-bottom:10px}.alt-sayfa h3{font:700 20px Cinzel;margin:0 0 8px}.alt-sayfa .kurucuAd{font:600 19px Jost;color:var(--krem);letter-spacing:.02em;margin:4px 0 0}.alt-sayfa h4{margin:14px 0 4px;font-size:15px;color:var(--altin)}.alt-sayfa p{margin:0;font-size:14px;color:#d8d2c4}
+.talepOnay{border:1px solid #ff8a9666;border-radius:14px;padding:12px;font-size:14px;margin-bottom:10px}.alt-sayfa h3{font:700 20px Cinzel;margin:0 0 8px}.alt-sayfa .kurucuAd{font:600 19px Jost;color:var(--krem);letter-spacing:.02em;margin:4px 0 0}
+.ekipKartlar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.ekipKart{background:#ffffff0b;border:1px solid #e8c27a33;border-radius:16px;padding:16px 12px 14px;text-align:center}
+.ekipHarf{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font:600 17px Cinzel,serif;letter-spacing:.05em;color:#15181c;background:linear-gradient(145deg,#f3d79c,#c9963f);box-shadow:0 6px 18px #0006}
+.ekipKart .kurucuAd{font-size:clamp(14px,4vw,16.5px);line-height:1.25;margin:0!important}
+.ekipRol{font:500 11px Jost,sans-serif!important;color:var(--altin)!important;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 8px!important}
+.ekipIs{font-size:13px!important;line-height:1.45!important;color:#d8d2c4;margin:0!important}
+.ekipAlt{text-align:center;font:italic 12.5px Jost;color:var(--sis);letter-spacing:.04em;margin:4px 0 0}.alt-sayfa h4{margin:14px 0 4px;font-size:15px;color:var(--altin)}.alt-sayfa p{margin:0;font-size:14px;color:#d8d2c4}
 </style>
   <div class="alt-sayfa" id="davetSayfa" role="dialog" aria-modal="true" aria-labelledby="davetBaslik"><div style="text-align:center">
     <h3 id="davetBaslik">Arkadaşına okut</h3>
@@ -427,9 +434,13 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
     <div class="alttaki"><button class="dugme" type="button" id="davetPaylas">Linki paylaş</button><button class="dugme koyu" type="button" id="davetKapat">Kapat</button></div>
   </div></div>
   <div class="alt-sayfa" id="kurucuSayfa" role="dialog" aria-modal="true" aria-labelledby="kurucuBaslik"><div>
-    <h3 id="kurucuBaslik">Kurucular</h3>
-    <p class="kurucuAd">Tolgahan Kas</p><p class="kurucuAd">Ömer Faruk Kanıgür</p>
-    <p style="margin-top:10px">Bozok Üniversitesi İletişim Fakültesi · Etkinlik Yönetimi dersi projesi</p>
+    <h3 id="kurucuBaslik">Hakkımızda</h3>
+    <p style="margin:0 0 14px">Yılın Kapsülü, Bozok Üniversitesi İletişim Fakültesi Etkinlik Yönetimi dersi için iki öğrencinin hayata geçirdiği bir projedir.</p>
+    <div class="ekipKartlar">
+      <div class="ekipKart"><div class="ekipHarf">TK</div><p class="kurucuAd">Tolgahan Kas</p><p class="ekipRol">Kurucu · Geliştirici</p><p class="ekipIs">Sitenin, yönetim panelinin ve sistemin tasarımı ve kodlanması; Kapsül Ruhu, açılış mektubu ve afiş.</p></div>
+      <div class="ekipKart"><div class="ekipHarf">ÖK</div><p class="kurucuAd">Ömer Faruk Kanıgür</p><p class="ekipRol">Kurucu · Sunum</p><p class="ekipIs">Projenin sınıfa sunulması ve anlatımı.</p></div>
+    </div>
+    <p class="ekipAlt">Developed by Tolgahan Kas</p>
     <div class="alttaki"><button class="dugme" type="button" id="kurucuKapat">Tamam</button></div>
   </div></div>
   <div class="alt-sayfa" id="kuralSayfa" role="dialog" aria-modal="true" aria-labelledby="kuralBaslik"><div>
