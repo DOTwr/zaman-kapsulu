@@ -424,7 +424,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
 .ekipKart .kurucuAd{font-size:clamp(14px,4vw,16.5px);line-height:1.25;margin:0!important}
 .ekipRol{font:500 11px Jost,sans-serif!important;color:var(--altin)!important;letter-spacing:.04em;text-transform:uppercase;margin:6px 0 8px!important}
 .ekipIs{font-size:13px!important;line-height:1.45!important;color:#d8d2c4;margin:0!important}
-.ekipAlt{text-align:center;font:italic 12.5px Jost;color:var(--sis);letter-spacing:.04em;margin:4px 0 0}.alt-sayfa h4{margin:14px 0 4px;font-size:15px;color:var(--altin)}.alt-sayfa p{margin:0;font-size:14px;color:#d8d2c4}
+.ekipImza{font:italic 12px Jost,sans-serif!important;color:var(--sis)!important;letter-spacing:.03em;margin:10px 0 0!important;padding-top:8px;border-top:1px solid #e8c27a22}.alt-sayfa h4{margin:14px 0 4px;font-size:15px;color:var(--altin)}.alt-sayfa p{margin:0;font-size:14px;color:#d8d2c4}
 </style>
   <div class="alt-sayfa" id="davetSayfa" role="dialog" aria-modal="true" aria-labelledby="davetBaslik"><div style="text-align:center">
     <h3 id="davetBaslik">Arkadaşına okut</h3>
@@ -437,10 +437,9 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
     <h3 id="kurucuBaslik">Hakkımızda</h3>
     <p style="margin:0 0 14px">Yılın Kapsülü, Bozok Üniversitesi İletişim Fakültesi Etkinlik Yönetimi dersi için iki öğrencinin hayata geçirdiği bir projedir.</p>
     <div class="ekipKartlar">
-      <div class="ekipKart"><div class="ekipHarf">TK</div><p class="kurucuAd">Tolgahan Kas</p><p class="ekipRol">Kurucu · Geliştirici ve tasarım</p><p class="ekipIs">Sitenin, yönetim panelinin ve sistemin tasarımı ve kodlanması; Kapsül Ruhu, açılış mektubu ve afiş.</p></div>
-      <div class="ekipKart"><div class="ekipHarf">ÖK</div><p class="kurucuAd">Ömer Faruk Kanıgür</p><p class="ekipRol">Kurucu · Sunum ve tanıtım</p><p class="ekipIs">Projenin sınıfa sunulması; etkinliğin duyurulması, sitenin test edilip geri bildirim verilmesi ve etkinlik raporu.</p></div>
+      <div class="ekipKart"><p class="kurucuAd">Tolgahan Kas</p><p class="ekipRol">Kurucu · Geliştirici ve tasarım</p><p class="ekipIs">Sitenin, yönetim panelinin ve sistemin tasarımı ve kodlanması; Kapsül Ruhu, açılış mektubu ve afiş.</p><p class="ekipImza">Developed by Tolgahan Kas</p></div>
+      <div class="ekipKart"><p class="kurucuAd">Ömer Faruk Kanıgür</p><p class="ekipRol">Kurucu · Sunum ve tanıtım</p><p class="ekipIs">Projenin sınıfa sunulması; etkinliğin duyurulması, sitenin test edilip geri bildirim verilmesi ve etkinlik raporu.</p></div>
     </div>
-    <p class="ekipAlt">Developed by Tolgahan Kas</p>
     <div class="alttaki"><button class="dugme" type="button" id="kurucuKapat">Tamam</button></div>
   </div></div>
   <div class="alt-sayfa" id="kuralSayfa" role="dialog" aria-modal="true" aria-labelledby="kuralBaslik"><div>
