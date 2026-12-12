@@ -120,6 +120,7 @@ main,header{position:relative;z-index:2}
 @media(max-width:760px){.canli{grid-template-columns:minmax(0,1fr)}}
 .demo{background:var(--bordo);color:#fff;font-size:13px;padding:8px 12px;border-radius:6px;margin-bottom:16px}
 @media(max-width:760px){.dag,.form3,.filtre{grid-template-columns:minmax(0,1fr)}.g>button{grid-template-columns:fit-content(45%) minmax(0,1fr)}.g>button>div:last-child{text-align:right;min-width:0}.g .etiket{white-space:normal;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}.g .ad{overflow-wrap:anywhere}.g .gercek,.g .tarih{display:none}.kayitlar div{grid-template-columns:minmax(0,1fr)}}
+.imza{text-align:center;font:italic 300 12px Jost,sans-serif;color:#8a8f99;letter-spacing:.05em;margin:28px 0 8px}
 </style>
 </head>
 <body>
@@ -206,6 +207,7 @@ main,header{position:relative;z-index:2}
     <section class="card">
       <h2>Açılış ve mailler</h2>
       <p class="not" id="acilisDurum"></p>
+      <p class="not" id="saklamaNot"></p>
       <div class="satir">
         <button class="btn" id="ornekMailBtn">Bana örnek açılış maili gönder</button>
         <button class="btn koyu" id="mailBtn">Açılış maillerini şimdi gönder</button>
@@ -222,7 +224,7 @@ main,header{position:relative;z-index:2}
       <h2>Gönderiler</h2>
       <div class="filtre">
         <input id="ara" placeholder="Ad, e-posta, mektup içinde ara" aria-label="Ara">
-        <select id="fDurum" aria-label="Durum"><option value="">Tüm durumlar</option><option value="aktif">Aktif</option><option value="gizli">Gizli</option><option value="alinti">Alıntı izni verenler</option></select>
+        <select id="fDurum" aria-label="Durum"><option value="">Tüm durumlar</option><option value="aktif">Aktif</option><option value="gizli">Gizli</option><option value="alinti">Alıntı izni verenler</option><option value="talep">Silme talebi bekleyenler</option></select>
         <select id="fGor" aria-label="Görünürlük"><option value="">Herkes + özel</option><option value="herkes">Herkese açık</option><option value="ozel">Sadece sahibi</option></select>
         <select id="fKim" aria-label="Görünüm"><option value="">Tüm görünümler</option><option value="ad">Adıyla</option><option value="takma">Takma ad</option><option value="anonim">Anonim</option></select>
       </div>
@@ -237,6 +239,7 @@ main,header{position:relative;z-index:2}
       <div class="kayitlar" id="kayitlar"></div>
     </section>
   </div>
+  <p class="imza">Developed by Tolgahan Kas</p>
 </main>
 
 <script>
@@ -365,6 +368,7 @@ function ciz(){
   $('acilisDurum').textContent = now < acilis
     ? 'Kapsül ' + fmt(a.acilisTarihi) + ' tarihinde kendiliğinden açılacak; mailler saatte bir otomatik gönderilir. Bugünkü mail kotası: ' + veri.kota + '.'
     : 'Kapsül açıldı. Bekleyen mailler saatte bir otomatik gönderilir (günde en fazla 100). Bugünkü kalan kota: ' + veri.kota + '.';
+  { const sg = new Date(acilis); sg.setMonth(sg.getMonth() + 3); $('saklamaNot').textContent = 'Saklama süresi: aydınlatma metni gereği tüm gönderiler ve dosyalar en geç ' + sg.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' tarihinde silinmeli (açılıştan 3 ay sonra). Sistem bunu kendiliğinden yapmaz; o gün tabloyu ve Drive klasörünü elle temizle.' }
   $('mailBtn').disabled = now < acilis; $('acBtn').disabled = now >= acilis;
   liste();
 }
@@ -379,7 +383,7 @@ function dagilim(id, arr){
 }
 function liste(){
   const q = $('ara').value.trim().toLocaleLowerCase('tr-TR'), fd = $('fDurum').value, fg = $('fGor').value, fk = $('fKim').value;
-  const G = veri.girdiler.filter(x => (!fd || (fd === 'alinti' ? x.alintiIzni : x.durum === fd)) && (!fg || x.gorunurluk === fg) && (!fk || x.gorunum === fk) &&
+  const G = veri.girdiler.filter(x => (!fd || (fd === 'alinti' ? x.alintiIzni : fd === 'talep' ? !!x.silmeTalebi : x.durum === fd)) && (!fg || x.gorunurluk === fg) && (!fk || x.gorunum === fk) &&
     (!q || [x.gorunenAd, x.googleAd, x.email, x.mektup, x.sarki, x.kelime, x.bolum, x.id, x.kanal].join(' ').toLocaleLowerCase('tr-TR').includes(q)));
   $('listeSayi').textContent = G.length + ' / ' + veri.girdiler.length + ' gönderi gösteriliyor';
   const box = $('liste'); box.textContent = '';
