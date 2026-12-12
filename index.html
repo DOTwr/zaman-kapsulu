@@ -157,7 +157,7 @@ body:has(.alt-sayfa.on) #kar{opacity:0} /* metin açıkken kar yazının üstün
       <button class="dugme koyu" id="ortakAc" type="button">Bozok'un 2026'sını gör</button>
       <button class="dugme koyu" id="galeriAc" type="button" hidden>Kapsülü aç: bırakılanları gör</button>
       <p class="hata" id="girisHata" role="alert"></p>
-      <div class="altLink"><button type="button" id="kuralAc1">Aydınlatma metni</button><a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik</a><button type="button" id="kurucuAc">Hakkımızda</button><span>İletişim Fakültesi · Etkinlik Yönetimi</span></div>
+      <div class="altLink"><button type="button" id="acilisTekrar" hidden>▶ Açılışı tekrar izle</button><button type="button" id="kuralAc1">Aydınlatma metni</button><a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik</a><button type="button" id="kurucuAc">Hakkımızda</button><span>İletişim Fakültesi · Etkinlik Yönetimi</span></div>
     </div>
   </section>
 
@@ -1413,10 +1413,10 @@ function galeri(list){
     if(ek.childNodes.length) k.appendChild(ek); g.appendChild(k) });
 }
 /* ───── açılış animasyonu: ilk açılışta bir kez, dokununca geçer ───── */
-function acilisOynat(sonra){
+function acilisOynat(sonra, zorla){
   const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let gordu = false; try{ gordu = localStorage.getItem('zk-acilis') === '1' }catch(e){}
-  if(az || (gordu && !ONIZ)){ sonra(); return }
+  if(!zorla && (az || (gordu && !ONIZ))){ sonra(); return }
   try{ localStorage.setItem('zk-acilis', '1') }catch(e){}
   const svg = $('kapsulKapak').querySelector('svg');
   const o = el('div'); o.id = 'acilisA'; o.setAttribute('role', 'presentation');
@@ -1440,6 +1440,7 @@ function acilisAkor(){ if(!sesAcik || !ac) return; const t0 = ac.currentTime + .
     g.gain.setValueAtTime(.0001, t0 + d); g.gain.exponentialRampToValueAtTime(.055, t0 + d + .06); g.gain.exponentialRampToValueAtTime(.0001, t0 + d + 1.8); o.connect(g).connect(ac.destination); o.start(t0 + d); o.stop(t0 + d + 1.9) });
   setTimeout(cin, 900) }
 $('galeriAc').onclick = () => acilisOynat(() => git('galeri'));
+$('acilisTekrar').onclick = () => acilisOynat(() => git('galeri'), true);
 
 /* ───── kapak: sayaç, canlı rozet ───── */
 const kv = $('kv'); for(let i = 0; i < 30; i++){ const s = document.createElement('i'); s.style.left = Math.random() * 100 + '%'; s.style.top = 30 + Math.random() * 70 + '%'; s.style.animationDelay = (Math.random() * 6).toFixed(2) + 's'; s.style.animationDuration = (4 + Math.random() * 4).toFixed(2) + 's'; kv.append(s) }
@@ -1459,7 +1460,7 @@ function genelUygula(j){
   genel = j; muhur = new Date(j.muhurTarihi); acilis = new Date(j.acilisTarihi);
   $('sayK').textContent = j.sayi; $('yilT').textContent = ONIZ ? '2026 → 2027' : muhur.getFullYear() + ' → ' + acilis.getFullYear();
   digerAcik = j.digerSecenegi !== false; KAR.seviye(j.kar || 'hafif');
-  if(j.acik){ $('kapakH').textContent = 'Kapsül açıldı'; $('kapakP').textContent = '2026\'da bırakılanlar geri döndü. Giriş yaparak kendi bıraktığını, aşağıdan herkese açık olanları görebilirsin.'; $('adimlar').hidden = true; galeri(j.girdiler || []); $('galeriAc').hidden = false }
+  if(j.acik){ $('kapakH').textContent = 'Kapsül açıldı'; $('kapakP').textContent = '2026\'da bırakılanlar geri döndü. Giriş yaparak kendi bıraktığını, aşağıdan herkese açık olanları görebilirsin.'; $('adimlar').hidden = true; galeri(j.girdiler || []); $('galeriAc').hidden = false; $('acilisTekrar').hidden = false }
   else if(Date.now() >= muhur){ $('kapakP').textContent = 'Kapsül mühürlendi. Açılışa kadar kimse açamayacak; bıraktıkların o gün e-postana dönecek.'; $('adimlar').hidden = true }
   sayac();
 }
